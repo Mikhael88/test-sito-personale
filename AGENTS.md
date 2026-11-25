@@ -1,65 +1,48 @@
-# AGENTS.md — Sito personale Michele Faccoli
+# AGENTS.md — Nuovo Sito Michele Faccoli (Astro + Pages CMS)
 
-Istruzioni per agenti AI (Roo Code, Cline, ecc.) che lavorano su questo repository.
+Istruzioni operative per gli agenti AI che lavorano su questo repository.
 
-## Cosa è questo sito
+## Progetto e Posizionamento
 
-- Sito statico personale di Michele Faccoli — "Consulente Digitalizzazione Prodotto"
-- Deploy: **GitHub Pages** (`https://mikhael88.github.io/test-sito-personale/`)
-- Repo: `Mikhael88/test-sito-personale` (branch `main`)
-- Niente framework, niente build: **HTML/CSS/JS puri** — le modifiche vanno fatte direttamente sui file
+- Sito personale di **Michele Faccoli** (`https://michelefaccoli.com`) — Poliglotta digitale & Collaboratore continuativo a giornate fisse a settimana per PMI (Brescia / Nord Italia in presenza + ibrido).
+- Fonte di verità strategica e tecnica: [SPEC-NUOVO-SITO.md](file:///c:/Users/morga/dev/SITO-STATICO/SPEC-NUOVO-SITO.md).
+- Repo GitHub: `Mikhael88/test-sito-personale` (branch di sviluppo v2: `feat/sito-v2-astro`; backup v1 locale: `archive/v1-static-3d`).
 
-## REGOLE CRITICHE (non violare)
+## Stack Tecnico
 
-1. **MAI eseguire `build.py`**: il deploy è statico puro. Il workflow GH Actions copia i file così come sono. `build.py` esiste solo come check locale (inutilizzato dal deploy).
-2. **MAI committare** questi file:
-   - `assets/img/card-ai-picco.svg`, `assets/img/card-ai-test.svg` (test utente)
-   - `modelli-3d.blend`, `modelli-3d.blend1` (sorgenti Blender)
-   - `.env` (segreti)
-3. **Cache-buster**: quando sostituisci un GLB in `assets/models/`, incrementa `MODEL_VERSION` in `assets/js/glb-hero-1.js` (es. `'6'` → `'7'`) E in `index.html` e `template/index.template.html` (`glb-hero-1.js?v=N`). Senza questo, GitHub Pages (cache 10 min) mostra il modello vecchio.
-4. **`template/index.template.html` è fonte di verità** per la struttura della home: quando modifichi `index.html`, allinea anche il template.
+- **Astro statico**: zero framework JS lato client (niente React/Vue/Svelte). Solo HTML semantico, CSS editoriale e minimo JS vanilla per il toggle tema chiaro/scuro e il menu mobile.
+- **Pages CMS** (`.pages.yml`): pannello web visuale per modificare testi delle pagine, foto/video e pubblicare *Appunti dal campo* senza toccare codice.
+- **Deploy**: GitHub Pages tramite GitHub Actions (`npm run build` -> `dist/`) sul dominio personalizzato `michelefaccoli.com` (`public/CNAME`).
 
-## Struttura
+## Regole Critiche (NON VIOLARE)
 
-- `index.html` — home (hero 3D + servizi + progetti + blog + approccio)
-- `servizio/*.html` — 4 pagine servizio (configuratori-3d, video-animazioni-tecniche, ai-applicata, ricostruzione-3d)
-- `case-study/*.html` — case history (altrenotti, marmogranito, dnd-martinelli, robosan, heltyair, bausola-3d, bausola-landing)
-- `blog/*.html` — articoli
-- `assets/css/style-12.css` — tutti gli stili (variabili CSS in `:root`)
-- `assets/js/main-11.js` — marquee, carousel progetti (con drag mouse/touch), helper
-- `assets/js/glb-hero-1.js` — hero 3D (three.js r128, GLTF + DRACO + HDR)
-- `assets/models/hero3D1.glb / hero3D2.glb / hero3D3.glb` — modelli 3D hero
-- `assets/materials/` — mini-GLB finitura (finish-1/2/3.glb) + README
-- `case-history.html`, `servizi.html`, `contatti.html`, `blog.html` — pagine elenco
+1. **Separazione Contenuti / Codice:** tutti i testi editabili delle 4 pagine principali e gli *Appunti dal campo* devono vivere in `src/content/` (Markdown / YAML / JSON), **MAI** cablati dentro componenti `.astro`.
+2. **File vietati in git (INVIOLABILI — mantenere in `.gitignore`):**
+   - `assets/img/card-ai-picco.svg`
+   - `assets/img/card-ai-test.svg`
+   - `modelli-3d.blend`
+   - `modelli-3d.blend1`
+   - `.env`
+3. **Branch archivio v1:** `archive/v1-static-3d` (locale) conserva lo snapshot completo del vecchio sito statico 3D — non modificarlo né eliminarlo.
+4. **Asset e Design System:**
+   - Font locali GDPR-safe: `Funnel Display` e `Funnel Sans` in `public/fonts/*.woff2`.
+   - Favicon e dominio: `public/favicon.svg` e `public/CNAME` (`michelefaccoli.com`).
+   - Tema chiaro/scuro sobrio basato sui token WCAG AA (`#161616` dark / `#FAF7F6` light, accenti usati con misura editoriale).
+   - **Elementi eliminati / vietati:** Hero 3D (`three.js` / GLB), marquee scorrevoli, animazioni Lottie, card neon giganti impilate, menu a tendina budget/preventivatore nel form.
+5. **Dati legali e servizi preservati:**
+   - P.IVA `03695740989` · Email `info@michelefaccoli.com` · Tel `+39 328 619 1696` · Sede `Brescia, Italia`
+   - LinkedIn: `https://www.linkedin.com/in/michelefaccoli`
+   - Form contatti: `https://formsubmit.co/info@michelefaccoli.com` (honeypot `_honey` + consenso privacy obbligatorio verso `/privacy`, massimo 3–4 campi umani).
+   - Analytics no-cookie: `<script data-goatcounter="https://michelefaccoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
+6. **Architettura Pagine & SEO/GEO automatici:**
+   - Pagine pubbliche: `/`, `/come-lavoro`, `/appunti`, `/appunti/[slug]`, `/chi-sono-contatti`, `/privacy`, `/404`.
+   - Generazione automatica in build: `sitemap-index.xml` / `sitemap.xml`, `robots.txt`, JSON-LD (`Person` + `ProfessionalService` Brescia), OpenGraph e endpoint `/llms.txt` (`src/pages/llms.txt.ts`) con posizionamento + elenco e sintesi di tutti gli Appunti.
+7. **Verifica obbligatoria e igiene git:**
+   - Prima di consegnare codice eseguire sempre `npm run build` (exit `0`) e verificare gli output generati in `dist/` (link interni, `CNAME`, `sitemap`, `llms.txt`, JSON-LD).
+   - File con CRLF warning su Windows/OneDrive: innocui, non eseguire conversioni di massa.
+8. **Lavoro a Cancelli:** seguire le fasi e gli Stage Gates richiesti dall'utente; non anticipare codice Astro prima dell'approvazione dei contenuti.
 
-## Hero 3D — comportamento per modello (IMPORTANTE)
+## Stile e Lingua
 
-| Modello | Funzione |
-|---|---|
-| **hero3D1** (maniglia) | Cambio materiale SI — Esplodi NO |
-| **hero3D2** (ventilatore) | Esplodi SI (mappa direzionata `EXPLODE_MAP` in glb-hero-1.js: ventola indietro, cilindri avanti con fattore 0.55, spirometro 1/30) — cambio materiale NO |
-| **hero3D3** | Invariato: materiale + esplodo |
-
-- Se un GLB contiene un'**animazione**, il bottone Esplodi la riproduce (play/pausa avanti/indietro). L'animazione è la fonte di verità per l'esploso.
-- Selezione materiali: per **gruppo materiale** (mesh con stessa finitura visiva = colore+metalness+roughness), non per singola mesh.
-- La voce "Standard" ripristina il materiale originale del gruppo.
-- Il bottone Esplodi segue l'oggetto in focus; la X chiude e riallinea le fasi a 120° (parabola).
-
-## Stile
-
-- Lingua: **italiano** (contenuti e commenti)
-- Colori brand: lime `#DDF160`, lavanda `#9F8BE7`
-- Tema scuro con toggle (`data-theme` su `<html>`)
-- Font display per titoli, sans per testo
-- Niente framework CSS: variabili + classi semplici
-
-## Workflow git
-
-- Lavora nel repo locale, committa con messaggi chiari in italiano
-- Push su `main` con token GitHub (vedi `.env` esterno, non committare mai il token)
-- Dopo il push, il deploy GH Actions impiega ~70-80s; verificare su `https://mikhael88.github.io/test-sito-personale/`
-- File con CRLF warning (OneDrive): innocui, non "fixarli" con conversione di massa
-
-## Pagine esistenti (non duplicare)
-
-Robosan (animazione + 3D realtime e-commerce), Heltyair (configuratore manutenzione/montaggio), Bausola (landing 3D + video), Altrenotti, Marmogranito, DND Martinelli — tutte già esistenti in `case-study/`.
+- Lingua: **italiano** (contenuti, UI, commenti essenziali, commit).
+- Tono dei testi: italiano parlato-scritto lucido, diretto, onesto, zero gergo da agenzia o parole vuote.
