@@ -4,7 +4,7 @@ Istruzioni operative per gli agenti AI che lavorano su questo repository.
 
 ## Progetto e Posizionamento
 
-- Sito personale di **Michele Faccoli** (`https://michelefaccoli.com`) — Poliglotta digitale & Collaboratore continuativo a giornate fisse a settimana per PMI (Brescia / Nord Italia in presenza + ibrido).
+- Sito personale di **Michele Faccoli** (`https://michelefaccoli.com`) — Poliglotta digitale per PMI manifatturiere e B2B (Brescia / Nord Italia in presenza + ibrido).
 - Fonte di verità strategica e tecnica: [SPEC-NUOVO-SITO.md](file:///c:/Users/morga/dev/SITO-STATICO/SPEC-NUOVO-SITO.md).
 - Repo GitHub: `Mikhael88/test-sito-personale` (branch di sviluppo v2: `feat/sito-v2-astro`; backup v1 locale: `archive/v1-static-3d`).
 
@@ -24,23 +24,26 @@ Istruzioni operative per gli agenti AI che lavorano su questo repository.
    - `modelli-3d.blend1`
    - `.env`
 3. **Branch archivio v1:** `archive/v1-static-3d` (locale) conserva lo snapshot completo del vecchio sito statico 3D — non modificarlo né eliminarlo.
-4. **Asset e Design System:**
+4. **Asset e Design System (Anti-AI-Slop):**
    - Font locali GDPR-safe: `Funnel Display` e `Funnel Sans` in `public/fonts/*.woff2`.
    - Favicon e dominio: `public/favicon.svg` e `public/CNAME` (`michelefaccoli.com`).
-   - Tema chiaro/scuro sobrio basato sui token WCAG AA (`#161616` dark / `#FAF7F6` light, accenti usati con misura editoriale).
-   - **Elementi eliminati / vietati:** Hero 3D (`three.js` / GLB), marquee scorrevoli, animazioni Lottie, card neon giganti impilate, menu a tendina budget/preventivatore nel form.
-5. **Dati legali e servizi preservati:**
+   - Estetica editoriale industriale: griglia asimmetrica `30/70` con filetti `1px`, raggi quasi vivi (`2px–4px`), contrasti WCAG AA (light `#F6F4EF` / `#141414` / `#3E339B`; dark `#121212` / `#F3F2EE` / `#DDF160` chirurgico).
+   - **Elementi eliminati / vietati:** Hero 3D (`three.js` / GLB), marquee scorrevoli, animazioni Lottie, card neon o arrotondate ripetitive, griglie a 3 box simmetrici, badge pillola decorativi, menu a tendina budget/preventivatore nel form.
+5. **Strategia Pull implicita e rispetto clienti attivi (INVIOLABILI):**
+   - **Mai chiedere esplicitamente** nel copy pubblico contratti part-time, retainer, giornate fisse a settimana, *"niente lavori spot"* o *"giornata di prova"*. La continuità nel tempo deve emergere come scelta ovvia dell'imprenditore grazie alla scarsità reale (poche aziende seguite in profondità) e alla natura continua dei flussi di lavoro in reparto.
+   - **Mai contrapporre** il lavoro svolto con clienti reali (es. DND Martinelli, Bausola, Heltyair) a presunti metodi *"nuovi con l'AI"* che possano sminuire o far apparire superati flussi tuttora attivi. Il ruolo dell'AI va raccontato separatamente in positivo.
+6. **Dati legali e servizi preservati:**
    - P.IVA `03695740989` · Email `info@michelefaccoli.com` · Tel `+39 328 619 1696` · Sede `Brescia, Italia`
    - LinkedIn: `https://www.linkedin.com/in/michelefaccoli`
-   - Form contatti: `https://formsubmit.co/info@michelefaccoli.com` (honeypot `_honey` + consenso privacy obbligatorio verso `/privacy`, massimo 3–4 campi umani).
+   - Form contatti: `https://formsubmit.co/info@michelefaccoli.com` (honeypot `_honey` + consenso privacy obbligatorio verso `/privacy`, massimo 4 campi umani).
    - Analytics no-cookie: `<script data-goatcounter="https://michelefaccoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
-6. **Architettura Pagine & SEO/GEO automatici:**
+7. **Architettura Pagine & SEO/GEO automatici:**
    - Pagine pubbliche: `/`, `/come-lavoro`, `/appunti`, `/appunti/[slug]`, `/chi-sono-contatti`, `/privacy`, `/404`.
    - Generazione automatica in build: `sitemap-index.xml` / `sitemap.xml`, `robots.txt`, JSON-LD (`Person` + `ProfessionalService` Brescia), OpenGraph e endpoint `/llms.txt` (`src/pages/llms.txt.ts`) con posizionamento + elenco e sintesi di tutti gli Appunti.
-7. **Verifica obbligatoria e igiene git:**
+8. **Verifica obbligatoria e igiene git:**
    - Prima di consegnare codice eseguire sempre `npm run build` (exit `0`) e verificare gli output generati in `dist/` (link interni, `CNAME`, `sitemap`, `llms.txt`, JSON-LD).
    - File con CRLF warning su Windows/OneDrive: innocui, non eseguire conversioni di massa.
-8. **Lavoro a Cancelli:** seguire le fasi e gli Stage Gates richiesti dall'utente; non anticipare codice Astro prima dell'approvazione dei contenuti.
+9. **Lavoro a Cancelli:** seguire le fasi e gli Stage Gates richiesti dall'utente; non anticipare codice Astro prima dell'approvazione dei contenuti.
 
 ## Stile e Lingua
 

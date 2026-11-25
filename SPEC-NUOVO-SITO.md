@@ -1,29 +1,36 @@
 # SPEC-NUOVO-SITO — Michele Faccoli (michelefaccoli.com)
 
 ## 1. Posizionamento e Offerta (NON negoziabili)
-- **Chi è Michele:** Poliglotta digitale con 15+ anni tra prodotto fisico, 3D, media e AI. Non è un programmatore software e lo dichiara come valore di onestà: risolve i colli di bottiglia reali con gli strumenti già esistenti più furbi e fa da filtro indipendente quando serve codice pesante/ERP.
-- **Modello di lavoro:** Collaboratore continuativo a contratto per *tot* giorni fissi a settimana dedicati all'azienda (target: 2–4 aziende attive tra Brescia, Nord Italia in presenza + ibrido). Niente lavori spot a cottimo.
-- **Reparti dove opera:** Marketing, Grafica, Prodotto e Ufficio quotidiano (velocizzare cataloghi, visual/video/3D, contenuti + uso pratico dell'AI alla scrivania su documenti, manuali, presentazioni; rendere autonomo anche il personale interno sulle operazioni base).
-- **Porta d'ingresso:** Chiacchierata conoscitiva o prima sessione/giornata di prova in azienda senza vincoli lunghi.
+- **Chi è Michele:** Poliglotta digitale con 15+ anni tra prodotto fisico, 3D, media e AI. Non è un programmatore software e lo dichiara come valore di onestà: risolve i colli di bottiglia reali con gli strumenti già esistenti più adatti e fa da filtro indipendente quando serve codice pesante/ERP.
+- **Obiettivo di business & Strategia "Pull" implicita:** Michele lavora nel tempo con **pochissime aziende in parallelo** (target: 2–4 PMI tra Brescia, Nord Italia in presenza + ibrido), con una presenza continuativa part-time / a giornate. **Regola di comunicazione critica:** il sito **NON** chiede, **NON** propone e **NON** nomina mai formule commerciali esplicite (*"contratto a giornate fisse"*, *"part-time"*, *"retainer"*, *"niente lavori spot"*, *"giornata di prova"*). Il sito guida l'imprenditore a desiderare naturalmente quel rapporto continuativo facendo emergere tre fatti concreti:
+  1. Prodotto, cataloghi, materiali visivi e strumenti AI evolvono continuamente dentro l'azienda;
+  2. Michele segue poche realtà alla volta per conoscerne davvero archivi, prodotti, file e persone di reparto;
+  3. Lavorare fianco a fianco con chi è già in ufficio scioglie nodi operativi che un fornitore chiamato una volta l'anno non può vedere.
+- **Reparti dove opera:** Grafica, Marketing, Prodotto e Ufficio quotidiano (cataloghi, visual/video/3D, documentazione tecnica, uso pratico dell'AI alla scrivania e affiancamento diretto del personale interno).
+- **Porta d'ingresso:** Un primo confronto operativo diretto sui colli di bottiglia reali dell'azienda.
 
-## 2. Asset del repo attuale da PRESERVARE (non rigenerare da zero)
+## 2. Asset del repo attuale e Direzione Visiva (Anti-AI-Slop)
 - **Dominio:** `CNAME` (`michelefaccoli.com`)
 - **Font locali GDPR-safe:** `assets/fonts/funnel-display-*.woff2` e `assets/fonts/funnel-sans-*.woff2` -> spostare in `public/fonts/`
 - **Favicon:** `assets/img/favicon.svg` -> spostare in `public/`
-- **Token colore/contrasto WCAG AA:** vedi `:root` e `[data-theme="light"]` in `assets/css/style-12.css` (base `#161616` / `#FAF7F6`, testo `#FFFFFF` / `#161616`, accenti usati con sobrietà editoriale). **Eliminare:** Hero 3D (`three.js`/GLB), marquee scorrevoli, card giganti impilate stile Rayo, icone Lottie.
+- **Direzione visiva editoriale industriale (anti-"AI-slop"):**
+  - Griglia asimmetrica `30/70` scandita da filetti sottili (`1px`), con colonna indice/etichetta a sinistra e contenuto a destra.
+  - Tipografia scultorea (`Funnel Display` + `Funnel Sans`), raggi quasi vivi (`2px–4px`), zero card arrotondate tutte uguali, zero griglie a 3 box simmetrici, zero badge pillola decorativi e zero box CTA grigi generici.
+  - Palette carta calda / grafite con contrasti WCAG AA (light `#F6F4EF` / `#141414` / `#3E339B`; dark `#121212` / `#F3F2EE` / `#DDF160` usato solo in modo chirurgico su micro-accenti).
+  - **Eliminare:** Hero 3D (`three.js`/GLB), marquee scorrevoli, card giganti impilate stile Rayo, icone Lottie.
 - **Dati legali, form e analytics:**
   - P.IVA `03695740989` · Email `info@michelefaccoli.com` · Tel `+39 328 619 1696` · Sede `Brescia, Italia`
   - LinkedIn: `https://www.linkedin.com/in/michelefaccoli`
-  - Form contatti: `https://formsubmit.co/info@michelefaccoli.com` (honeypot `_honey` + consenso privacy obbligatorio, solo 3-4 campi umani: Nome, Azienda, Email/Tel, "Dove sentite di perdere più tempo oggi?", zero menu preventivi/budget!)
+  - Form contatti: `https://formsubmit.co/info@michelefaccoli.com` (honeypot `_honey` + consenso privacy obbligatorio, solo 4 campi umani: Nome, Azienda, Email o telefono, "Dove sentite di perdere più tempo oggi?", zero menu preventivi/budget!)
   - Analytics no-cookie: `<script data-goatcounter="https://michelefaccoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
   - Testi legali: recuperare la base GDPR già validata in `privacy.html`
 - **File vietati in git (mantenere in `.gitignore`):** `assets/img/card-ai-picco.svg`, `assets/img/card-ai-test.svg`, `modelli-3d.blend`, `modelli-3d.blend1`, `.env`.
 
 ## 3. Architettura Pagine & Content Collections (Astro)
-1. `/` (`Home`): ritratto reale 4:5 (con fallback elegante se assente) + slot video embed attivabile da frontmatter booleano/URL; posizionamento schietto; lista/loghi clienti storici (Altrenotti, DND Martinelli, Marmogranito, Heltyair, Intimissimi, Prussiani Engineering); le 3 storie "Problema -> Ieri vs Oggi con l'AI"; ultimi 3 Appunti dal campo; CTA primo incontro.
-2. `/come-lavoro`: metodo a giornate fisse, esempi pratici in grafica/marketing/ufficio, cosa NON faccio (confini onesti), come funziona la giornata di prova.
+1. `/` (`Home`): apertura tipografica scultorea + posizionamento schietto (senza formule commerciali esplicite) + ritratto reale `4:5` a taglio vivo (con fallback elegante se assente) e slot video embed opzionale attivabile da frontmatter booleano/URL; elenco editoriale clienti storici (`DND Martinelli`, `Altrenotti`, `Heltyair`, `Marmogranito`, `Prussiani Engineering`, `Intimissimi`); **3 storie di mestiere e tenuta nel tempo** (`DND Martinelli`, `Bausola`, `Heltyair`) — **regola critica: nessuna contrapposizione o critica verso il lavoro svolto con clienti attivi** (niente *"Ieri vs Oggi con l'AI"* sui nomi clienti); sezione ponte dedicata a come convivono 3D di precisione, media e AI; ultimi 3 *Appunti dal campo*; chiusura diretta al primo confronto.
+2. `/come-lavoro`: perché seguire poche aziende alla volta, dove intervengo nei reparti, come convivono 3D di precisione e strumenti AI (separato dai clienti storici), confini onesti (cosa non faccio), come nasce una collaborazione.
 3. `/appunti` + `/appunti/[slug]`: Content Collection `src/content/appunti/*.md` (campi: `title`, `date`, `excerpt`, `tags`, `videoUrl` opzionale YouTube/LinkedIn, `image` opzionale — **nessuna immagine obbligatoria!**).
-4. `/chi-sono-contatti`: percorso da poliglotta digitale, territorio Brescia/Nord Italia, contatti diretti (Tel, Email, LinkedIn) + form snello FormSubmit.
+4. `/chi-sono-contatti`: percorso da poliglotta digitale, territorio Brescia/Nord Italia + ibrido, contatti diretti (Tel, Email, LinkedIn) + form essenziale FormSubmit.
 5. `/privacy` + `/404`: pagine di servizio accessibili.
 
 ## 4. SEO, GEO & Pannello CMS Autonomo

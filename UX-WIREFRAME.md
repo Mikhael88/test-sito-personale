@@ -1,191 +1,113 @@
 # UX-WIREFRAME — Nuovo Sito Michele Faccoli (`michelefaccoli.com`)
 
-Documento di architettura UX e scheletro delle sezioni per le 4 pagine principali (più le 2 pagine di servizio `/privacy` e `/404`). Nessun componente Astro viene ancora scritto in questa fase: questo documento fissa gerarchia, obiettivi di blocco, comportamenti interattivi e percorso di conversione.
+Documento di architettura UX, estetica editoriale e scheletro delle sezioni per le 4 pagine principali (più le 2 pagine di servizio `/privacy` e `/404`). Nessun codice Astro viene ancora scritto in questa fase.
 
 ---
 
-## 1. Sistema di Navigazione, Header & Footer (Condivisi)
+## 1. Principi Strategici ed Estetici (Anti-AI-Slop & Pull Implicito)
 
-### Header (1 riga, fisso o sticky sobrio)
-- **Desktop (`>= 768px`):** griglia pulita su 3 zone:
-  1. **Sinistra:** Wordmark testuale `Michele Faccoli` (link a `/`, niente logo finto).
-  2. **Centro/Destra:** 3 voci di navigazione dirette + 1 micro-CTA:
-     - `Come lavoro` (`/come-lavoro`)
-     - `Appunti` (`/appunti`)
-     - `Chi sono & Contatti` (`/chi-sono-contatti`)
-     - Pillola/bottone sobrio `Parliamone` (`/chi-sono-contatti#contatto`)
-  3. **Estrema destra:** Toggle tema chiaro/scuro (`button` accessibile con `aria-pressed`, icona sole/luna essenziale, zero dipendenze esterne).
-- **Mobile (`< 768px`):**
-  - Barra superiore con Wordmark `Michele Faccoli` a sinistra, toggle tema + pulsante `Menu` (`aria-expanded`, `aria-controls`) a destra.
-  - Al tap su `Menu`, pannello a discesa/overlay pulito con i 3 link principali, la CTA `Parliamone`, email e telefono cliccabili. Chiusura su click di un link, click esterno o tasto `Esc` (solo JS vanilla minimale).
-- **Accessibilità trasversale:** skip-link iniziale `Vai al contenuto`, focus ring visibile WCAG AA in entrambi i temi (`#161616` dark / `#FAF7F6` light), rispetto completo di `prefers-reduced-motion`.
-
-### Footer (sobrio, uguale su tutte le pagine)
-- Riga superiore a 2–3 colonne leggere:
-  - Identità sintetica: **Michele Faccoli** · Consulenza operativa su media, 3D e AI per PMI · Brescia, Nord Italia e ibrido.
-  - Link rapidi: `Home`, `Come lavoro`, `Appunti dal campo`, `Chi sono & Contatti`.
-  - Contatti diretti: `info@michelefaccoli.com` · `+39 328 619 1696` · `LinkedIn`.
-- Riga inferiore legale: `P.IVA 03695740989` · link a `Privacy` (`/privacy`).
+1. **Strategia "Pull" implicita (zero vendita esplicita di formule orarie):**
+   - L'obiettivo commerciale resta seguire poche aziende nel tempo in modo continuativo, ma il sito **non nomina e non chiede mai** *"contratti part-time"*, *"giornate fisse"*, *"retainer"* o *"giornata di prova"*.
+   - L'imprenditore arriva a desiderare quella presenza continuativa da solo perché vede: (a) che Michele segue pochissime aziende in parallelo per conoscerne davvero archivi, prodotti e persone; (b) che cataloghi, materiali e strumenti cambiano ogni mese; (c) che chi siede accanto al reparto risolve al volo ciò che un fornitore esterno non vede nemmeno.
+2. **Rispetto assoluto per i clienti attivi:**
+   - I casi reali (`DND Martinelli`, `Bausola`, `Heltyair`) mostrano **mestiere e tenuta industriale nel tempo**, mai una contrapposizione *"Ieri vs Oggi con l'AI"* che rischi di criticare flussi tuttora operativi. Il tema AI vive positivamente e separatamente come parte naturale del lavoro quotidiano.
+3. **Linguaggio visivo editoriale industriale:**
+   - Griglia asimmetrica `30/70` scandita da filetti sottili (`1px`), con colonna indice/etichetta a sinistra (sticky su desktop dove utile) e contenuto a destra.
+   - Tipografia scultorea (`Funnel Display` / `Funnel Sans`), raggi quasi vivi (`2px–4px`), **nessuna card arrotondata ripetitiva**, **nessuna griglia simmetrica a 3 box**, **nessun badge pillola colorato**, **nessun box CTA grigio**.
+   - Palette carta calda (`#F6F4EF` / `#141414`, accento `#3E339B`) e grafite profonda (`#121212` / `#F3F2EE`, accento chirurgico `#DDF160` solo su micro-segnali).
 
 ---
 
-## 2. Pagina 1 — Home (`/`)
+## 2. Sistema di Navigazione, Header & Footer (Condivisi)
 
-**Obiettivo della pagina:** far capire in 20 secondi chi è Michele, perché il suo modello a giornate fisse è diverso da un fornitore spot, quali risultati concreti porta (ieri e oggi con l'AI) e invitare al primo incontro conoscitivo.
+### Header (1 riga nitida con filetto inferiore `1px`)
+- **Desktop (`>= 820px`):**
+  - **Sinistra:** Wordmark `Michele Faccoli` + micro-coordinata `Brescia` in corpo minuto.
+  - **Centro/Destra:** 3 link ariosi (`Come lavoro`, `Appunti`, `Chi sono & Contatti`), con micro-punto accento `6px` sulla voce attiva (`aria-current="page"`) e sottolineatura fine in hover.
+  - **Estrema destra:** Toggle tema chiaro/scuro minimale (basato su `<meta name="color-scheme">` + `light-dark()`) + link diretto sobrio `Parliamone →` (`/chi-sono-contatti#contatto`).
+- **Mobile (`< 820px`):**
+  - Wordmark a sinistra, toggle tema + pulsante `Menu` a destra, che apre un `<dialog>` nativo (`showModal()`, zero scroll-lock forzato su `body`, chiusura con `Esc`, click esterno o tap sui link).
+- **Accessibilità:** skip-link `Vai al contenuto`, focus ring WCAG AA, rispetto completo di `prefers-reduced-motion`.
+
+### Footer (a filetti sottili, uguale su tutte le pagine)
+- Struttura asimmetrica pulita: identità sintetica (Brescia, Nord Italia e ibrido), link alle 4 pagine, contatti diretti in chiaro (`info@michelefaccoli.com`, `+39 328 619 1696`, `LinkedIn`).
+- Riga legale finale: `P.IVA 03695740989` · `/privacy`.
+
+---
+
+## 3. Pagina 1 — Home (`/`)
+
+**Obiettivo della pagina:** far capire in 20 secondi l'affidabilità tecnica e pratica di Michele, mostrare solidità su aziende manifatturiere reali e rendere evidente che avere una figura così accanto ai propri reparti è un vantaggio raro.
 
 ### Gerarchia sezioni (dall'alto in basso)
 
-1. **Hero Umano (2 colonne su desktop `~60/40`, stack verticale su mobile con foto subito visibile):**
-   - **Obiettivo:** presentare subito persona reale, ruolo e territorio senza barriere 3D o slogan astratti.
-   - **Colonna testo (sinistra):**
-     - Kicker: `Brescia · Nord Italia e ibrido`
-     - `H1`: titolo diretto e umano sul lavoro a fianco dell'azienda (es. affiancamento settimanale su grafica, marketing, prodotto e AI pratica).
-     - Sottotitolo (2–3 righe): chi sei (15+ anni tra prodotto, 3D e media), modello a giornate fisse a settimana per 2–4 aziende, onestà da non-programmatore.
-     - Azioni: CTA primaria `Fissiamo un primo incontro` (`/chi-sono-contatti#contatto`) + link testuale secondario `Come funziona il lavoro a giornate →` (`/come-lavoro`).
-   - **Colonna media (destra) — Gestione Slot "Foto subito + Video opzionale":**
-     - **Stato default (`videoEnabled: false` oppure `videoUrl` vuoto in frontmatter):** mostra il ritratto reale in formato `4:5` (bordi editoriali sobri, `loading="eager"`, `fetchpriority="high"`). Se il file foto non è ancora presente, mostra un **fallback elegante** in CSS (riquadro 4:5 coerente con la palette, monogramma/didascalia discreta, nessun placeholder rotto né testo "video in arrivo").
-     - **Stato video attivo (`videoEnabled: true` + `videoUrl` compilato da Pages CMS):** mantiene il ritratto 4:5 come poster visivo iniziale e sovrappone in basso un pulsante pulito `Guarda la presentazione in 60s ▶` (senza caricare iframe YouTube/Vimeo/Loom al page load — tecnica **facade leggera**). Al click, sostituisce il poster o apre un `<dialog>` nativo accessibile con l'embed `16:9` pronto a partire e chiusura tramite `Esc` o pulsante `Chiudi`.
+1. **Hero Scultoreo (Apertura tipografica + griglia asimmetrica `60/40`):**
+   - **Sopra il filetto:** `H1` grande e asciutto sul lavorare dentro i problemi reali di prodotto, grafica, marketing e ufficio.
+   - **Sotto il filetto, a sinistra:** dichiarazione di mestiere schietta (15+ anni tra prodotto fisico, 3D, media e AI; non programmatore software; pochissime aziende seguite in parallelo per entrare davvero nei flussi interni), micro-dati separati da punti (`15+ anni · Prodotto, 3D, Media, AI · Poche aziende in parallelo`) e link d'azione sobrio `Parliamo del vostro caso →`.
+   - **Sotto il filetto, a destra — Slot "Foto subito + Video opzionale":**
+     - Ritratto reale `4:5` a taglio vivo (`border-radius: 3px`) con didascalia tecnica sobria in calce (`Ritratto · Brescia`). Se la foto non è ancora caricata, fallback elegante con monogramma.
+     - Quando in CMS `videoEnabled: true` e `videoUrl` è compilato: compare il trigger discreto `▶ Presentazione · 01:00` (facade leggera, zero iframe al caricamento), che apre `<dialog>` nativo `16:9`.
 
-2. **Striscia di fiducia statica (Aziende seguite):**
-   - **Obiettivo:** dare prova immediata di esperienza industriale reale senza animazioni invasive (niente marquee scorrevoli).
-   - **Contenuto:** etichetta discreta *"Aziende con cui ho lavorato negli anni"* + griglia statica pulita di loghi/nomi tipografici: `Altrenotti`, `DND Martinelli`, `Marmogranito`, `Heltyair`, `Intimissimi`, `Prussiani Engineering`.
+2. **Aziende seguite (Elenco editoriale statico, NO marquee):**
+   - Griglia a filetti sottili con 6 aziende reali e relativo settore in tono neutro: `DND Martinelli — Maniglie e ferramenta`, `Altrenotti — Sistemi letto`, `Heltyair — Ventilazione VMC`, `Marmogranito — Settore lapideo`, `Prussiani Engineering — Macchine CNC`, `Intimissimi — Retail & Visual`.
 
-3. **Le 3 Storie Oneste ("Problema → Ieri → Oggi con l'AI"):**
-   - **Obiettivo:** dimostrare concretezza ed evoluzione del metodo senza mantenere pesanti gallerie portfolio.
-   - **Struttura:** titolo sezione + 3 blocchi editoriali ordinati (`01`, `02`, `03`), leggibili anche su mobile senza slider:
-     1. **DND Martinelli** *(Cataloghi e varianti)*: il collo di bottiglia delle 20.000+ immagini prodotto -> ieri pipeline semi-automatica 3D -> oggi base 3D essenziale + varianti/ambientazioni AI dove il millimetro non serve.
-     2. **Bausola** *(Azienda senza file digitali)*: partire dal campione fisico -> ieri ricostruzione 3D manuale da foto e misure -> oggi acquisizione rapida/AI e uso del 3D solo dove aiuta davvero a vendere o spiegare.
-     3. **Heltyair** *(Spiegare prodotti tecnici e manualistica)*: ridurre errori e richieste di assistenza -> ieri configuratore 3D interattivo per montaggio e manutenzione -> oggi combinazione di pillole visive veloci e assistenti AI sui manuali aziendali.
-   - Ogni storia espone esattamente 4 etichette fisse: **Contesto** · **Problema** · **Come l'abbiamo risolto ieri** · **Come lo farei oggi con l'AI**.
+3. **3 Casi Reali di Mestiere e Tenuta (`01`, `02`, `03` — Layout asimmetrico `30/70`):**
+   - **Zero critiche o confronti svalutanti:** ogni banda ha colonna indice a sinistra (numero + cliente + settore) e a destra una lettura asciutta per 3 voci: **Il nodo**, **Il lavoro**, **Perché regge nel tempo**.
+   - `01 · DND Martinelli` — Coerenza industriale su scala (`20.000+` varianti prodotto gestite con pipeline 3D strutturata).
+   - `02 · Bausola` — Dal campione fisico agli asset digitali (ricostruzione precisa da oggetto reale e misure per dare a marketing e vendite materiale riutilizzabile).
+   - `03 · Heltyair` — Rendere leggibile un prodotto tecnico (configuratore 3D interattivo per spiegare montaggio e manutenzione a installatori e clienti).
 
-4. **Ultimi 3 Appunti dal campo:**
-   - **Obiettivo:** mostrare pensiero vivo, approccio pratico e continuità con LinkedIn, senza creare attesa di "articoli da rivista".
-   - **Layout:** lista tipografica essenziale (massimo 3 voci, ordinate per data decrescente). Ogni riga mostra: data in `tabular-nums`, titolo cliccabile (`/appunti/[slug]`), estratto di 1 riga e eventuale etichetta discreta `[Video]` se `videoUrl` è presente. Nessuna miniatura obbligatoria.
-   - Link di chiusura sezione: `Leggi tutti gli appunti →` (`/appunti`).
+4. **Sezione ponte "Un unico tavolo, strumenti diversi" (`30/70`):**
+   - Spiega in modo naturale che un'azienda manifatturiera ha un flusso vivo (schede, varianti, video, manuali, nuovi strumenti AI) e che avere un'unica persona che capisce sia il prodotto rigoroso sia gli strumenti veloci evita di dover gestire dieci fornitori scollegati. *(Nessuna richiesta commerciale esplicita: pianta il seme della continuità.)*
 
-5. **Invito diretto al primo incontro (Chiusura Home):**
-   - **Obiettivo:** trasformare la lettura in contatto umano a bassa frizione.
-   - **Contenuto:** 2–3 righe chiare (chiacchierata conoscitiva di 20–30 minuti o prima giornata di prova in azienda, senza vincoli) + bottone primario `Fissiamo un primo incontro` (`/chi-sono-contatti#contatto`) + telefono ed email copiabili/cliccabili direttamente.
+5. **Ultimi 3 Appunti dal campo:**
+   - Lista tipografica scandita da filetti orizzontali: data `tabular-nums`, titolo con micro-spostamento hover, estratto di 1 riga, categoria e dicitura `Video` testuale solo se presente. Nessuna immagine richiesta.
+
+6. **Chiusura diretta (senza box grigi):**
+   - Invito semplice al confronto sui problemi operativi reali (`Scrivimi due righe →`), affiancato da email e telefono in chiaro.
 
 ---
 
-## 3. Pagina 2 — Come lavoro (`/come-lavoro`)
+## 4. Pagina 2 — Come lavoro (`/come-lavoro`)
 
-**Obiettivo della pagina:** spiegare chiaramente come funziona la collaborazione continuativa a giornate fisse, cosa succede in reparto e dove si ferma il perimetro di Michele.
+**Obiettivo della pagina:** far capire all'imprenditore come lavora Michele nei reparti, perché segue pochissime aziende alla volta e dove si ferma con onestà.
 
-### Gerarchia sezioni (dall'alto in basso)
+### Gerarchia sezioni (`30/70` a sezioni numerate `01–05`)
 
-1. **Intestazione pagina (`Page Header`):**
-   - Kicker `Metodo di lavoro`, `H1` diretto sul modello a giornate fisse a settimana (2–4 aziende attive tra Brescia, Nord Italia e ibrido), lead breve che chiarisce perché non lavora più a preventivi spot.
-2. **Il modello a giornate fisse vs lavori a progetto:**
-   - Confronto concreto: perché avere una persona che conosce prodotti, file e colleghi ogni settimana sblocca molto più lavoro rispetto a commissionare un singolo render o catalogo una volta l'anno.
-3. **Dove metto le mani in azienda (Esempi pratici per reparto):**
-   - 3 blocchi ordinati per area reale:
-     - **Grafica & Cataloghi:** velocizzare impaginati, varianti prodotto, schede tecniche, visual ripetitivi.
-     - **Marketing & Commerciale:** video brevi, presentazioni, materiali per fiera/rete vendita, uso di 3D e AI dove accorciano i tempi.
-     - **Ufficio quotidiano & Formazione sul campo:** documenti, manuali, prompt utili alla scrivania; insegnare al team interno a fare in autonomia ciò che prima richiedeva giorni.
-4. **La regola pratica sull'AI (85% veloce vs 15 anni di mestiere):**
-   - Spiegazione schietta di quando conviene adattare il problema a ciò che fa già l'AI in 5 minuti (e lasciarlo al team interno) e quando invece serve competenza tecnica/3D per non perdere coerenza, tolleranze e qualità.
-5. **Cosa NON faccio (Confini onesti):**
-   - Blocco ad alta leggibilità e valore fiduciario: niente sviluppo software custom, niente ERP o gestionali, niente infrastruttura IT pesante. Quando serve codice vero, Michele aiuta l'imprenditore a capire cosa chiedere a una software house ed evitare spese inutili.
-6. **Come si parte (3 passi semplici):**
-   - `01` Chiacchierata conoscitiva (20–30 min per capire dove si perde tempo oggi).
-   - `02` Prima giornata di prova in azienda (si lavora su un problema reale, senza vincoli lunghi).
-   - `03` Eventuale affiancamento continuativo (1 o più giornate fisse a settimana finché ha senso per entrambi).
-7. **CTA finale:** invito alla pagina contatti (`/chi-sono-contatti#contatto`).
+1. **Intestazione:** `H1` diretto sul lavorare accanto ai reparti e scegliere lo strumento più adatto, senza vendere ore di fumo.
+2. **`01 · Perché seguo poche aziende alla volta`:** spiega il valore pratico della continuità e della conoscenza interna (archivi, prodotti, linguaggio dei colleghi) senza mai chiedere formule part-time o criticare il cliente.
+3. **`02 · Dove intervengo nei reparti`:** lista a filetti per *Grafica & Cataloghi*, *Marketing & Vendite*, *Ufficio & Operatività quotidiana*.
+4. **`03 · 3D di precisione e strumenti AI: quando serve cosa`:** spiega positivamente la distinzione tra ciò che l'AI accelera subito in ufficio e ciò che richiede geometrie/tolleranze 3D rigorose — senza collegarlo a critiche sui clienti storici.
+5. **`04 · Dove mi fermo (Confini onesti)`:** niente codice software custom, niente ERP o gestionali, ruolo di filtro indipendente quando serve una software house.
+6. **`05 · Come nasce una collaborazione`:** 3 righe essenziali dal primo confronto su un problema reale fino al lavoro fianco a fianco con il team, poi chiusura verso `/chi-sono-contatti#contatto`.
 
 ---
 
-## 4. Pagina 3 — Appunti dal campo (`/appunti` + `/appunti/[slug]`)
+## 5. Pagina 3 — Appunti dal campo (`/appunti` + `/appunti/[slug]`)
 
-**Obiettivo della pagina:** permettere a Michele di pubblicare note pratiche, riflessioni viste in azienda e video LinkedIn/YouTube in 2 minuti dal pannello Pages CMS, mantenendo un design impeccabile **anche con zero immagini**.
-
-### Layout Tipografico Indice (`/appunti`)
-- **Intestazione:** `H1` `Appunti dal campo` + sottotitolo breve (cosa sono: note brevi di lavoro reale, strumenti provati, nessun articolo riempitivo).
-- **Lista cronologica editoriale (zero card fotografiche, zero griglie asimmetriche):**
-  - Ogni voce è separata da un filetto sottile (`1px solid var(--border)`).
-  - Struttura a 2 colonne fluide su desktop (`data` a sinistra in `tabular-nums`, testo a destra):
-    - **Meta:** Data (es. `24 Nov 2026`) · badge `[Video]` solo se `videoUrl` è valorizzato · max 2–3 tag testuali discreti.
-    - **Titolo (`H2`):** link diretto a `/appunti/[slug]`.
-    - **Estratto (`excerpt`):** 1–2 righe max (`~65ch`), leggibile a colpo d'occhio.
-  - Se l'appunto non ha né immagine né video, la riga resta comunque equilibrata e completa.
-
-### Layout Articolo Singolo (`/appunti/[slug]`)
-- **Colonna singola centrata o allineata a griglia editoriale (`max-width: 68ch`):**
-  1. Breadcrumb minimo: `← Tutti gli appunti` (`/appunti`).
-  2. Testata: Data · eventuali tag · `H1` titolo · eventuale lead/estratto.
-  3. **Media opzionali (renderizzati SOLO se presenti nel frontmatter):**
-     - Se `videoUrl` è presente: player embed `16:9` pulito (YouTube/LinkedIn) subito sotto la testata o prima del testo.
-     - Else/e se `image` è presente: `<figure>` sobria con `alt` e didascalia opzionale.
-     - Se entrambi sono assenti: il testo parte subito dopo un separatore sottile, senza alcuno spazio vuoto o box segnaposto.
-  4. Corpo Markdown (`prose` leggibile, `line-height: 1.65`, link sottolineati, citazioni sobrie, niente tabelle pesanti).
-  5. Chiusura articolo: nota di confronto aperta (*"Succede qualcosa di simile anche da voi? Scrivimi o parlamone su LinkedIn"*) + navigazione `Appunto precedente / successivo`.
+- **Indice (`/appunti`):** elenco cronologico puramente tipografico a filetti sottili (data `tabular-nums`, titolo, estratto `1–2` righe, tag testuali separati da `·`, indicazione `Video` solo se presente). Funziona perfettamente con zero immagini.
+- **Articolo (`/appunti/[slug]`):** colonna singola `~68ch`. Se `videoUrl` è presente mostra l'embed `16:9` (YouTube/LinkedIn); se `image` è presente mostra `<figure>` con didascalia; se entrambi sono vuoti parte subito sul testo senza alcuno spazio morto.
 
 ---
 
-## 5. Pagina 4 — Chi sono & Contatti (`/chi-sono-contatti`)
+## 6. Pagina 4 — Chi sono & Contatti (`/chi-sono-contatti`)
 
-**Obiettivo della pagina:** raccontare chi c'è dietro al metodo, radicare la presenza sul territorio (Brescia e Nord Italia) e offrire un punto di contatto immediato senza barriere da preventivatore.
-
-### Gerarchia sezioni (dall'alto in basso)
-
-1. **Profilo & Ritratto ("Poliglotta digitale"):**
-   - Ritratto reale (con lo stesso fallback pulito della Home se necessario) affiancato alla storia essenziale: 15+ anni tra prodotto fisico, 3D, grafica, video e AI; perché un profilo trasversale oggi sblocca le PMI più velocemente di dieci micro-specialisti scollegati.
-2. **Territorio e modalità di lavoro:**
-   - Presenza fisica a **Brescia e nel Nord Italia** (Lombardia, Veneto, Emilia) per sedersi davvero accanto ai reparti + continuità ibrida da remoto tra una giornata in sede e l'altra.
-3. **Sezione `#contatto` (2 colonne desktop, stack mobile):**
-   - **Colonna sinistra — Contatti diretti:**
-     - Email: `info@michelefaccoli.com`
-     - Telefono / WhatsApp: `+39 328 619 1696`
-     - LinkedIn: `linkedin.com/in/michelefaccoli`
-     - Indicazione chiara di tempi di risposta e di cosa aspettarsi dalla prima telefonata.
-   - **Colonna destra — Form essenziale FormSubmit (`https://formsubmit.co/info@michelefaccoli.com`):**
-     - Campo nascosto honeypot `_honey` + `_subject` / `_template` puliti.
-     - **Solo 4 campi umani** (zero menu budget, zero selezione pacchetti):
-       1. `Nome` (testo, obbligatorio)
-       2. `Azienda` (testo, opzionale o consigliato)
-       3. `Email o telefono` (testo, obbligatorio — per farsi richiamare come preferisce l'utente)
-       4. `Dove sentite di perdere più tempo oggi?` (textarea breve, obbligatoria)
-     - Checkbox consenso privacy obbligatoria con link a `/privacy`.
-     - Bottone invio: `Invia e fissiamo una chiacchierata`.
-
-### Pagine di servizio collegate
-- `/privacy`: informativa GDPR completa recuperata da `privacy.html` (Titolare Michele Faccoli, P.IVA `03695740989`, FormSubmit, analytics no-cookie GoatCounter).
-- `/404`: pagina errore sobria nello stesso stile, con link diretti a `/`, `/come-lavoro`, `/appunti`, `/chi-sono-contatti`.
+1. **Profilo & Ritratto (`60/40`):** i 15+ anni tra prodotto fisico, 3D, media e AI raccontati come percorso da *poliglotta digitale*, con presenza in sede a **Brescia e Nord Italia** + lavoro ibrido.
+2. **Sezione `#contatto` (`30/70`):**
+   - Contatti diretti in chiaro (`+39 328 619 1696`, `info@michelefaccoli.com`, LinkedIn).
+   - Form essenziale FormSubmit (`https://formsubmit.co/info@michelefaccoli.com`) con bordo inferiore nitido e soli **4 campi umani** (`Nome`, `Azienda`, `Email o telefono`, `Dove sentite di perdere più tempo oggi?`), honeypot `_honey`, checkbox consenso verso `/privacy`. Zero menu budget.
+3. **Pagine di servizio:** `/privacy` (testo GDPR da `privacy.html`) e `/404`.
 
 ---
 
-## 6. Flusso di Conversione (Primo Incontro / Giornata di Prova)
+## 7. Flusso di Conversione Implicito ("Pull")
 
 ```mermaid
 flowchart LR
-    H["Home / (Foto + Posizionamento + 3 Storie)"] -->|"CTA: Fissiamo un primo incontro"| C["/chi-sono-contatti#contatto"]
-    H -->|"Link: Come funziona"| M["/come-lavoro (Giornate fisse + Confini)"]
-    H -->|"Lettura Appunti"| A["/appunti/[slug]"]
-    M -->|"Chiariti metodo e confini"| C
-    A -->|"Riconoscimento del problema reale"| C
-    C -->|"Tel / Email / Form 4 campi"| K["Chiacchierata conoscitiva (20-30 min)"]
-    K -->|"Se c'è incastro"| G["Giornata di prova in azienda (senza vincoli)"]
-    G -->|"Verifica sul campo"| R["Collaborazione a giornate fisse/settimana"]
+    H["Home / (Autorevolezza tecnica + Poche aziende seguite)"] -->|"Riconosce la scala e il metodo"| CL["/come-lavoro (Reparti + AI/3D + Confini onesti)"]
+    H -->|"Legge riflessioni reali"| A["/appunti/[slug]"]
+    H -->|"Contatto diretto"| C["/chi-sono-contatti#contatto"]
+    CL -->|"Capisce che la continuita' interna conviene"| C
+    A -->|"Vede l'approccio sul campo"| C
+    C -->|"Primo confronto operativo su un nodo reale"| R["L'imprenditore chiede una presenza continuativa"]
 ```
-
-| Punto di ingresso | Cosa convince l'imprenditore / responsabile | Azione successiva (max 1 clic) |
-|---|---|---|
-| **Home (`/`)** | Persona reale + 6 clienti industriali + 3 casi onesti *Ieri vs Oggi* | `/chi-sono-contatti#contatto` oppure `/come-lavoro` |
-| **Come lavoro (`/come-lavoro`)** | Chiarezza su giornate fisse, AI pratica e cosa NON viene toccato | `/chi-sono-contatti#contatto` |
-| **Appunti (`/appunti/[slug]`)** | Competenza vissuta sul campo senza fuffa | `/chi-sono-contatti#contatto` o contatto diretto |
-| **Contatti (`#contatto`)** | Zero preventivatori rigidi: 4 campi umani o chiamata diretta | Invio richiesta / telefonata per chiacchierata e giornata di prova |
-
----
-
-## 7. Mappa Separazione Contenuti → `src/content/` & Pages CMS
-
-Tutti i testi editabili vivranno fuori dai file `.astro`:
-
-| File contenuto (`src/content/`) | Pagina servita | Campi principali editabili in Pages CMS |
-|---|---|---|
-| `src/content/pages/home.md` | `/` | `seo`, `hero` (`kicker`, `title`, `subtitle`, `ctaLabel`), `media` (`photo`, `photoAlt`, `videoEnabled`, `videoUrl`, `videoButtonLabel`), `clients[]`, `stories[3]` (`client`, `tag`, `context`, `problem`, `yesterday`, `todayWithAi`), `closingCta` |
-| `src/content/pages/come-lavoro.md` | `/come-lavoro` | `seo`, `header`, `modelComparison`, `areas[]` (`title`, `items[]`), `aiRule`, `boundaries[]` (Cosa NON faccio), `steps[3]`, `closingCta` |
-| `src/content/pages/chi-sono-contatti.md` | `/chi-sono-contatti` | `seo`, `bio` (`title`, `photo`, `paragraphs[]`), `territory`, `directContacts`, `formLabels` |
-| `src/content/pages/privacy.md` | `/privacy` | `seo`, `title`, `updatedAt`, corpo Markdown informativa GDPR |
-| `src/content/appunti/*.md` | `/appunti` e `/appunti/[slug]` | `title`, `date`, `excerpt`, `tags[]`, `videoUrl` (opzionale), `image` (opzionale), `draft` (opzionale), corpo Markdown |
