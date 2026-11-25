@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900"><rect width="720" height="900" fill="#161616"/><circle cx="360" cy="330" r="120" fill="#DDF160" opacity=".9"/><rect x="180" y="500" width="360" height="220" rx="110" fill="#9F8BE7" opacity=".75"/><text x="360" y="830" font-family="Arial,Helvetica,sans-serif" font-size="30" fill="#DDF160" text-anchor="middle">La tua foto qui</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" fill="none">
+  <rect width="720" height="900" fill="#1C1C1C"/>
+  <!-- Cornice geometrica editoriale -->
+  <rect x="40" y="40" width="640" height="820" rx="36" stroke="#2E2E2E" stroke-width="2"/>
+  <path d="M40 160H680M40 740H680" stroke="#2E2E2E" stroke-width="1"/>
+  <!-- Mirini angolari minimalisti -->
+  <path d="M84 116V84H116M604 84H636V116M84 784V816H116M604 816H636V784" stroke="#9F8BE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+  <!-- Accento geometrico di profondità -->
+  <circle cx="360" cy="400" r="210" stroke="#2E2E2E" stroke-width="1.5"/>
+  <circle cx="495" cy="245" r="10" fill="#DDF160"/>
+  <!-- Silhouette editoriale minimalista (busto e testa) -->
+  <path d="M168 740C178 584 252 512 360 512C468 512 542 584 552 740H168Z" fill="#262626" stroke="#9F8BE7" stroke-width="2" stroke-opacity=".45"/>
+  <path d="M242 740C256 632 302 588 360 588C418 588 464 632 478 740" stroke="#DDF160" stroke-width="2" stroke-opacity=".55" stroke-linecap="round"/>
+  <circle cx="360" cy="348" r="106" fill="#262626" stroke="#DDF160" stroke-width="2" stroke-opacity=".8"/>
+  <circle cx="360" cy="348" r="78" stroke="#9F8BE7" stroke-width="1.5" stroke-dasharray="6 8" stroke-opacity=".55"/>
+</svg>

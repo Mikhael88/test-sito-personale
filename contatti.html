@@ -7,9 +7,6 @@
 <title>Contatti — Raccontami il tuo progetto di digitalizzazione prodotto | Faccoli</title>
 <meta name="description" content="Contatta Faccoli, consulente per la digitalizzazione del prodotto manifatturiero. Raccontami il tuo progetto, riceverai una consulenza di orientamento senza impegno.">
 <link rel="canonical" href="https://michelefaccoli.com/contatti.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Funnel+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style-12.css">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <meta property="og:type" content="website">
@@ -20,20 +17,22 @@
 <meta property="og:image" content="https://michelefaccoli.com/assets/img/hero-configuratore.webp">
 </head>
 <body>
+<a class="skip-link" href="#main">Salta al contenuto</a>
 
-<nav class="nav">
+<nav class="nav" aria-label="Principale">
   <div class="brand"><a href="index.html">Michele Faccoli <b>-</b> Consulente Digitale</a></div>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="index.html">Home</a>
     <a href="servizi.html">Servizi</a>
     <a href="case-history.html">Case history</a>
     <a href="blog.html">Blog</a>
     <a href="contatti.html" aria-current="page">Contatti</a>
   </div>
-  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Apri menu"><span></span><span></span><span></span></button>
-  <button class="theme-switch" aria-label="Cambia tema"><span>☾ scuro</span></button>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Apri menu"><span></span><span></span><span></span></button>
+  <button type="button" class="theme-switch" aria-label="Tema scuro" aria-pressed="false"><span>☾ scuro</span></button>
 </nav>
 
+<main id="main">
 <header class="page-hero">
   <span class="page-eyebrow">Contatti</span>
   <h1>Raccontami<br><em>il tuo progetto.</em></h1>
@@ -45,34 +44,35 @@
     <h2>Parlami della tua azienda<br>e del tuo prodotto</h2>
     <p>Che tu parta da un CAD pronto o da un campione fisico, la prima cosa da fare è capire il prodotto e l'obiettivo: vendere online, mostrare il funzionamento, portare in 3D un oggetto reale.</p>
     <div class="ci-list">
-      <div class="ci-item"><span class="ci-k">Email</span><span>info@michelefaccoli.com</span></div>
+      <div class="ci-item"><span class="ci-k">Email</span><span><a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a></span></div>
       <div class="ci-item"><span class="ci-k">Telefono</span><span><a href="tel:+393286191696">+39 328 619 1696</a></span></div>
       <div class="ci-item"><span class="ci-k">Zona</span><span>Brescia, Italia (dove sono locato — mi sposto sul territorio)</span></div>
       <div class="ci-item"><span class="ci-k">Tempi</span><span>Rispondo entro 1 giorno lavorativo</span></div>
-      <div class="ci-item"><span class="ci-k">Online</span><span><a href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener">LinkedIn</a></span></div>
+      <div class="ci-item"><span class="ci-k">Online</span><span><a href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (apre in una nuova scheda)</span></a></span></div>
     </div>
   </div>
 
-  <form class="contact-form rv" action="https://formsubmit.co/info@michelefaccoli.com" method="post">
+  <form class="contact-form rv" action="https://formsubmit.co/info@michelefaccoli.com" method="post" novalidate>
     <input type="text" name="_honey" id="_honey" style="display:none;position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="form-note">* Campi obbligatori</p>
     <div class="field">
-      <label for="nome">Nome e cognome</label>
-      <input type="text" id="nome" name="nome" placeholder="Il tuo nome" autocomplete="name" required>
+      <label for="nome">Nome e cognome<span aria-hidden="true"> *</span></label>
+      <input type="text" id="nome" name="nome" placeholder="Mario Rossi" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="azienda">Azienda</label>
-      <input type="text" id="azienda" name="azienda" placeholder="Nome della tua azienda" autocomplete="organization">
+      <input type="text" id="azienda" name="azienda" placeholder="Azienda S.r.l." autocomplete="organization">
     </div>
     <div class="field">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="nome@azienda.it" autocomplete="email" required>
+      <label for="email">Email<span aria-hidden="true"> *</span></label>
+      <input type="email" id="email" name="email" placeholder="nome@azienda.it" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
     </div>
     <div class="field">
       <label for="telefono">Telefono (per richiamarti)</label>
-      <input type="tel" id="telefono" name="telefono" placeholder="+39 ..." autocomplete="tel">
+      <input type="tel" id="telefono" name="telefono" placeholder="+39 340 123 4567" autocomplete="tel">
     </div>
     <div class="field">
-      <label for="servizio">Di cosa hai bisogno?</label>
+      <label for="servizio">Di cosa hai bisogno?<span aria-hidden="true"> *</span></label>
       <select id="servizio" name="servizio" required>
         <option value="" disabled selected>Seleziona un servizio</option>
         <option>Configuratore 3D</option>
@@ -94,14 +94,12 @@
       </select>
     </div>
     <div class="field">
-      <label for="messaggio">Raccontami il prodotto</label>
-      <textarea id="messaggio" name="messaggio" placeholder="Cosa produci? Da dove partiamo (CAD, campione fisico, foto)? Qual è l'obiettivo?" required></textarea>
+      <label for="messaggio">Raccontami il prodotto<span aria-hidden="true"> *</span></label>
+      <textarea id="messaggio" name="messaggio" placeholder="Es. Maniglie in ottone da catalogo cartaceo, obiettivo configuratore web" required></textarea>
     </div>
-    <div class="field">
-      <label for="consenso" style="display:flex;gap:10px;align-items:flex-start;margin-bottom:0">
-        <input type="checkbox" id="consenso" name="consenso" value="si" required style="margin-top:3px;flex:0 0 auto;accent-color:var(--accent)">
-        <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato.</span>
-      </label>
+    <div class="field check-row">
+      <input type="checkbox" id="consenso" name="presa_visione_privacy" value="si" required>
+      <label for="consenso">Ho letto l'<a href="privacy.html">informativa privacy</a> per la gestione della mia richiesta. <span aria-hidden="true">*</span></label>
     </div>
     <button class="pill lime" type="submit">Invia la richiesta →</button>
   </form>
@@ -111,15 +109,17 @@
   <h2 class="rv">Dal fisico al<br><em>digitale.</em></h2>
   <p class="sub rv">Il tuo prodotto, dal campione o dal CAD, pronto a vendere online.</p>
 </section>
+</main>
 
 <footer>
   <div>
-    <div class="f-title">Michele Faccoli - Consulente Digitale</div>
+    <h2 class="f-title">Michele Faccoli - Consulente Digitale</h2>
     Digitalizzazione di prodotto e configuratori 3D per la manifattura.
   </div>
   <div>
-    <div class="f-title">Navigazione</div>
-    <div class="f-links">
+    <h2 class="f-title">Navigazione</h2>
+    <nav aria-label="Navigazione secondaria">
+      <div class="f-links">
       <a href="index.html">Home</a>
       <a href="servizi.html">Servizi</a>
       <a href="case-history.html">Case history</a>
@@ -127,13 +127,14 @@
       <a href="contatti.html">Contatti</a>
       <a href="privacy.html">Privacy</a>
     </div>
+    </nav>
   </div>
   <div>
-    <div class="f-title">Contatti</div>
-    info@michelefaccoli.com<br>+39 328 619 1696<br>Brescia, Italia<br>P.IVA 03695740989
+    <h2 class="f-title">Contatti</h2>
+    <a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a><br><a href="tel:+393286191696">+39 328 619 1696</a><br>Brescia, Italia<br>P.IVA 03695740989
   </div>
   <div>
-    <div class="f-title">Online</div>
+    <h2 class="f-title">Online</h2>
     <div class="f-links"><a href="https://www.linkedin.com/in/michelefaccoli">LinkedIn</a></div>
   </div>
 </footer>

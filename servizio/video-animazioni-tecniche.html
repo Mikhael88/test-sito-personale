@@ -7,9 +7,6 @@
 <title>Render e Animazioni di Prodotto | Michele Faccoli · Consulente Digitale</title>
 <meta name="description" content="Viste tecniche, simulazioni di flusso e animazioni meccaniche: raccontiamo insieme il tuo prodotto. Dal file 3D, senza bisogno di foto reali.">
 <link rel="canonical" href="https://michelefaccoli.com/servizio/video-animazioni-tecniche.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Funnel+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style-12.css">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <meta property="og:type" content="website">
@@ -45,20 +42,22 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Salta al contenuto</a>
 
-<nav class="nav">
+<nav class="nav" aria-label="Principale">
   <div class="brand"><a href="../index.html">Michele Faccoli <b>-</b> Consulente Digitale</a></div>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="../index.html">Home</a>
-    <a href="../servizi.html">Servizi</a>
+    <a href="../servizi.html" aria-current="page">Servizi</a>
     <a href="../case-history.html">Case history</a>
     <a href="../blog.html">Blog</a>
     <a href="../contatti.html">Contatti</a>
   </div>
-  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Apri menu"><span></span><span></span><span></span></button>
-  <button class="theme-switch" aria-label="Cambia tema"><span>☾ scuro</span></button>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Apri menu"><span></span><span></span><span></span></button>
+  <button type="button" class="theme-switch" aria-label="Tema scuro" aria-pressed="false"><span>☾ scuro</span></button>
 </nav>
 
+<main id="main">
 <header class="page-hero">
   <span class="page-eyebrow">Come posso aiutarti · Render e animazioni</span>
   <h1>Render & <em>animazioni</em> tecniche</h1>
@@ -140,15 +139,17 @@
   <p class="sub rv">Parlami del progetto: ti dico come presentarlo al meglio, senza intoppi.</p>
   <a class="pill lime rv" href="../contatti.html">Raccontami il progetto →</a>
 </section>
+</main>
 
 <footer>
   <div>
-    <div class="f-title">Michele Faccoli - Consulente Digitale</div>
+    <h2 class="f-title">Michele Faccoli - Consulente Digitale</h2>
     Digitalizzazione di prodotto e configuratori 3D per la manifattura.
   </div>
   <div>
-    <div class="f-title">Navigazione</div>
-    <div class="f-links">
+    <h2 class="f-title">Navigazione</h2>
+    <nav aria-label="Navigazione secondaria">
+      <div class="f-links">
       <a href="../index.html">Home</a>
       <a href="../servizi.html">Servizi</a>
       <a href="../case-history.html">Case history</a>
@@ -156,13 +157,14 @@
       <a href="../contatti.html">Contatti</a>
       <a href="../privacy.html">Privacy</a>
     </div>
+    </nav>
   </div>
   <div>
-    <div class="f-title">Contatti</div>
-    info@michelefaccoli.com<br>+39 328 619 1696<br>Brescia, Italia<br>P.IVA 03695740989
+    <h2 class="f-title">Contatti</h2>
+    <a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a><br><a href="tel:+393286191696">+39 328 619 1696</a><br>Brescia, Italia<br>P.IVA 03695740989
   </div>
   <div>
-    <div class="f-title">Online</div>
+    <h2 class="f-title">Online</h2>
     <div class="f-links"><a href="https://www.linkedin.com/in/michelefaccoli">LinkedIn</a></div>
   </div>
 </footer>

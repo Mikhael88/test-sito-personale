@@ -1,29 +1,54 @@
 ---
 # TEMPLATE POST — copiami in content/blog/<slug>.md e compila i campi qui sotto.
 #
-# Regole:
-# - Il file DEVE avere il front-matter (---) con title, date, tags, image, excerpt.
-# - "slug" = nome dell'URL (opzionale: se manca si genera dal titolo, ma mettilo tu per URL pulito).
-# - "image": path relativo alla root del sito (es. ../assets/img/card-XYZ.webp) — sposta/ottimizza
-#   prima l'immagine in assets/img/.
-# - Corpo: Markdown semplice supportato: ## h2, ### h3, - liste, > blockquote, **grassetto**,
-#   [link](url). Nient'altro (niente tabelle/code fence: il generatore non li rende).
-# - Contenuti: il generatore crea blog/<slug>.html, aggiorna blog.html e la homepage se serve.
+# Flusso di pubblicazione (NON usare build.py):
+# 1. Verifica/salva le immagini in assets/img/ (formato .webp consigliato).
+# 2. Controlla senza scrivere nulla:
+#      python scripts/publish_post.py --dry-run content/blog/<slug>.md
+# 3. Pubblica:
+#      python scripts/publish_post.py content/blog/<slug>.md
+# 4. Verifica il sito:
+#      python validate_site.py
+#
+# Campi front-matter:
+# - title      (obbligatorio): titolo H1 dell'articolo
+# - slug       (opzionale): nome URL in blog/<slug>.html (se omesso, generato da title)
+# - date       (obbligatorio): YYYY-MM-DD
+# - tags       (obbligatorio): [Tag1, Tag2]
+# - image      (obbligatorio): path relativo alla root, es. assets/img/card-configuratori.webp
+# - hero_image (opzionale): immagine hero dell'articolo (default = image)
+# - image_alt  (opzionale): testo alternativo immagine (fallback = title)
+# - excerpt    (obbligatorio): descrizione breve per card e meta SEO
+#
+# Markdown supportato nel corpo:
+#   paragrafi, ## h2, ### h3, liste - e 1., > blockquote, **grassetto**,
+#   *corsivo*, [testo](url), e immagini parallax a tutta larghezza:
+#   ![alt](assets/img/foo.webp "Didascalia opzionale")
 title: "Il titolo del post"
 slug: il-titolo-del-post
 date: 2026-08-11
-tags: [Tag1, Tag2]
-image: ../assets/img/card-configuratori.webp
-excerpt: "La descrizione breve (card e meta SEO)."
+tags: [Configuratori, 3D]
+image: assets/img/card-configuratori.webp
+hero_image: assets/img/blog-idea-config1.webp
+image_alt: "Configuratore 3D realtime di prodotto manifatturiero"
+excerpt: "La descrizione breve per le card in home/blog e per la meta description SEO."
 ---
 
-Il paragrafo di apertura. Racconta il problema, non la tecnologia.
+Il paragrafo di apertura. Racconta il problema concreto dell'azienda manifatturiera, non la tecnologia in astratto.
 
 ## Il contesto
 
-Altri paragrafi.
+Altri paragrafi con **grassetto**, *corsivo* e un eventuale [link interno](../servizi.html).
 
-- Un punto chiave.
-- Un altro punto.
+- Un punto chiave con lista puntata.
+- Un altro punto rilevante.
+
+### I passi operativi
+
+1. Primo passo dal campione fisico o dal CAD.
+2. Secondo passo di ottimizzazione 3D e materiali.
+3. Terzo passo di pubblicazione e integrazione sul sito.
+
+![Vista tecnica del configuratore 3D embedded nel sito](assets/img/blog-idea-config3.webp "Didascalia opzionale sull'immagine parallax")
 
 > Una citazione forte che chiude il ragionamento.

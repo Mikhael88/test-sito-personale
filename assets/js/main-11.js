@@ -5,20 +5,29 @@
   var THEME = document.documentElement.getAttribute('data-theme') || 'light';
 
   /* toggle tema: scelta persistita in localStorage (applicata al load dallo script
-     inline nel <head> di ogni pagina, tema default = light). Sincronizzazione label. */
+     inline nel <head> di ogni pagina, tema default = light). Sincronizzazione label + ARIA. */
   var ts = document.querySelector('.theme-switch');
   if (ts){
     var sp = ts.querySelector('span');
-    if (sp) sp.textContent = THEME === 'dark' ? '☀ luce' : '☾ scuro';
-    ts.addEventListener('click', function(){
-      THEME = THEME === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', THEME);
-      try{ localStorage.setItem('fac-theme', THEME); }catch(err){}
+    function syncThemeSwitch(){
       if (sp) sp.textContent = THEME === 'dark' ? '☀ luce' : '☾ scuro';
+      ts.setAttribute('aria-pressed', THEME === 'dark' ? 'true' : 'false');
+      ts.setAttribute('aria-label', 'Tema scuro');
+    }
+    syncThemeSwitch();
+    ts.addEventListener('click', function(){
+      var root = document.documentElement;
+      root.classList.add('theme-switching');
+      THEME = THEME === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', THEME);
+      void root.offsetHeight;
+      try{ localStorage.setItem('fac-theme', THEME); }catch(err){}
+      syncThemeSwitch();
+      requestAnimationFrame(function(){ root.classList.remove('theme-switching'); });
     });
   }
 
-  /* menu mobile: hamburger + pannello (chiusura: link, Esc, click fuori) */
+  /* menu mobile: hamburger + pannello (chiusura: link, Esc con focus restore, click fuori) */
   var nt = document.querySelector('.nav-toggle');
   var nl = document.querySelector('.nav-links');
   if (nt && nl){
@@ -29,29 +38,39 @@
     }
     nt.addEventListener('click', function(){ setNav(!nl.classList.contains('open')); });
     nl.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setNav(false); }); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setNav(false); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nl.classList.contains('open')){
+        setNav(false);
+        nt.focus();
+      }
+    });
     document.addEventListener('click', function(e){
       if (nl.classList.contains('open') && !nl.contains(e.target) && !nt.contains(e.target)) setNav(false);
     });
   }
 
   /* marquee: fill da un data-array.
-     Duplica il contenuto finché il track è largo almeno 2× il viewport:
-     così l'animazione translateX(-50%) non lascia mai buchi (parole che
-     spariscono per qualche secondo quando la serie è più stretta dello schermo). */
+     Solo la prima serie è esposta alle tecnologie assistive; le copie clonate per
+     il loop continuo ricevono aria-hidden="true". */
   function fillMarquee(id, items){
     var t = document.getElementById(id); if (!t) return;
-    var one = '';
-    for (var i = 0; i < items.length; i++)
-      one += '<div class="marquee-item"><span class="m-label">'+items[i]+' <span class="star">✳</span></span></div>';
+    function buildSeries(isClone){
+      var attr = isClone ? ' aria-hidden="true"' : '';
+      var out = '';
+      for (var i = 0; i < items.length; i++){
+        out += '<div class="marquee-item"'+attr+'><span class="m-label">'+items[i]+' <span class="star" aria-hidden="true">✳</span></span></div>';
+      }
+      return out;
+    }
     var reps = 4; /* minimo 4 copie; cresce se serve */
-    t.innerHTML = '';
-    for (var d = 0; d < reps; d++) t.innerHTML += one;
+    t.innerHTML = buildSeries(false);
+    var cloneSeries = buildSeries(true);
+    for (var d = 1; d < reps; d++) t.innerHTML += cloneSeries;
     /* se ancora stretto rispetto a 2× viewport, raddoppia finché basta */
     var vw = window.innerWidth || 1280;
     var guard = 0;
     while (t.scrollWidth < vw * 2 && guard < 8){
-      t.innerHTML += one;
+      t.innerHTML += cloneSeries;
       guard++;
     }
   }
@@ -63,16 +82,31 @@
   var cli = document.getElementById('mc');
   if (cli) fillMarquee('mc', CLI);
 
+  /* controlli pausa marquee (WCAG 2.2.2) */
+  document.querySelectorAll('.marquee-pause').forEach(function(btn){
+    var wrap = btn.closest('.marquee-wrap') || btn.parentElement;
+    var mq = wrap ? wrap.querySelector('.marquee') : null;
+    if (!mq) return;
+    function syncMarqueeBtn(paused){
+      btn.textContent = paused ? '▶' : '⏸';
+      btn.setAttribute('aria-label', paused ? 'Avvia testo scorrevole' : 'Metti in pausa testo scorrevole');
+    }
+    syncMarqueeBtn(mq.classList.contains('is-user-paused'));
+    btn.addEventListener('click', function(){
+      var paused = mq.classList.toggle('is-user-paused');
+      syncMarqueeBtn(paused);
+    });
+  });
+
   /* pausa motion fuori viewport (WCAG 2.2.2): marquee */
   var mIO = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ e.target.classList.toggle('paused', !e.isIntersecting); });
   }, {rootMargin:'80px 0px 80px 0px'});
   document.querySelectorAll('.marquee').forEach(function(m){ mIO.observe(m); });
 
-  /* case carousel: fill + velocity-linked loop (solo se presente) */
   /* case carousel: fill + velocity-linked loop (solo se presente)
      Card color = payoff d'effetto NON cliccabili (interruzione estetica);
-     card photo = progetti cliccabili. */
+     card photo = progetti cliccabili. Solo la prima serie di #case-a è navigabile da tastiera. */
   var PAYOFFS = [
     'Il 3D non è un render: è il prodotto che parla.',
     'L\'IA potenzia il modello, non lo sostituisce.',
@@ -105,20 +139,25 @@
     {type:'photo', name:'Bausola', img:'assets/img/case-bausola.webp', href:'case-study/bausola-3d.html'},
     {type:'color', cls:'cc-lime'}
   ];
-  function caseCard(c){
+  function caseCard(c, isClone){
+    var cloneAttr = isClone ? ' aria-hidden="true" tabindex="-1"' : '';
     if (c.type === 'brand'){
-      return '<a class="case-card color brand '+(c.cls||'cc-surface')+'" href="'+c.href+'"><div class="c-name">'+c.name+'</div><div class="c-payoff">Caso studio completo →</div></a>';
+      return '<a class="case-card color brand '+(c.cls||'cc-surface')+'" href="'+c.href+'"'+cloneAttr+'><div class="c-name">'+c.name+'</div><div class="c-payoff">Caso studio completo →</div></a>';
     }
     if (c.type === 'color'){
       /* payoff: card NON cliccabile, solo interruzione estetica */
       var pay = nextPayoff();
       return '<div class="case-card color '+c.cls+'" aria-hidden="true"><div class="c-payoff">'+pay+'</div></div>';
     }
-    return '<a class="case-card photo" href="'+c.href+'"><img src="'+c.img+'" alt="Caso studio '+c.name+'" loading="lazy" decoding="async"><div class="c-name">'+c.name+'</div></a>';
+    return '<a class="case-card photo" href="'+c.href+'"'+cloneAttr+'><img src="'+c.img+'" alt="Caso studio '+c.name+'" loading="lazy" decoding="async"><div class="c-name">'+c.name+'</div></a>';
   }
   function fillCase(id, items){
     var t = document.getElementById(id); if (!t) return 0;
-    var h = ''; for (var d = 0; d < 3; d++) for (var i = 0; i < items.length; i++) h += caseCard(items[i]);
+    var h = '';
+    for (var d = 0; d < 3; d++){
+      var isClone = (id === 'case-b') || (d > 0);
+      for (var i = 0; i < items.length; i++) h += caseCard(items[i], isClone);
+    }
     t.innerHTML = h; return t.scrollWidth / 3;
   }
   var setA = fillCase('case-a', CASES);
@@ -126,13 +165,35 @@
   if (document.getElementById('case-a')) {
     var scrollVel = 0, lastY = window.scrollY, posA = 0, posB = 0, caseReady = false;
     var caseVisible = true, caseHover = false;
+    var casePaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cIO = new IntersectionObserver(function(en){ en.forEach(function(e){ caseVisible = e.isIntersecting; }); }, {rootMargin:'120px 0px'});
     var rowsHost = document.querySelector('.case-rows'); if (rowsHost) cIO.observe(rowsHost);
+
+    /* controllo pausa carosello progetti + marquee clienti (WCAG 2.2.2) */
+    var carPauseBtn = document.querySelector('.car-pause');
+    var cliMarquee = document.querySelector('.marquee.clienti-m');
+    function syncCasePause(){
+      if (carPauseBtn){
+        carPauseBtn.textContent = casePaused ? '▶' : '⏸';
+        carPauseBtn.setAttribute('aria-label', casePaused ? 'Avvia scorrimento progetti' : 'Metti in pausa scorrimento progetti');
+      }
+      if (cliMarquee){
+        cliMarquee.classList.toggle('is-user-paused', casePaused);
+      }
+    }
+    syncCasePause();
+    if (carPauseBtn){
+      carPauseBtn.addEventListener('click', function(){
+        casePaused = !casePaused;
+        syncCasePause();
+      });
+    }
+
     /* frecce del carosello (navigazione esplicita, oltre al drag) */
     /* le frecce spostano ENTRAMBE le righe (direzioni opposte) con easing fluido:
        navLeft = pixel residui da percorrere, consumati a ogni frame in caseLoop */
     var navLeft = 0;
-    document.querySelectorAll('.car-btn').forEach(function(b){
+    document.querySelectorAll('.car-btn[data-dir]').forEach(function(b){
       b.addEventListener('click', function(){
         if (!setA) return;
         var dir = b.dataset.dir === '1' ? -1 : 1;
@@ -196,7 +257,7 @@
     function caseLoop(){
       /* pausa durante drag/tap: la card deve essere ferma sotto puntatore/dito */
       if (!caseVisible || dragCase){ requestAnimationFrame(caseLoop); return; }
-      /* easing delle frecce (anche col mouse sopra i bottoni/righe) */
+      /* easing delle frecce (anche in pausa / hover) */
       if (caseReady && setA && setB && Math.abs(navLeft) > 0.5){
         var stepNav = navLeft * 0.12;
         posA += stepNav; posB -= stepNav; navLeft -= stepNav;
@@ -208,7 +269,7 @@
         var nb = document.getElementById('case-b'); if (nb) nb.style.transform = 'translateX('+posB+'px)';
         requestAnimationFrame(caseLoop); return;
       }
-      if (caseHover){ requestAnimationFrame(caseLoop); return; }
+      if (casePaused || caseHover){ requestAnimationFrame(caseLoop); return; }
       if (caseReady && setA && setB){
         scrollVel *= 0.9;
         var base = 0.6, boost = Math.min(Math.abs(scrollVel) * 0.35, 14);
@@ -235,7 +296,7 @@
   var ht = document.getElementById('ht');
   if (ht) setTimeout(function(){ ht.classList.add('done'); }, 300);
 
-  /* icone Lottie sulle card servizi: i 3 JSON Lordicon (assets/lottie/) vengono
+  /* icone Lottie sulle card servizi: i JSON Lordicon (assets/lottie/) vengono
      renderizzati da lottie-web. Play una volta quando la card entra in vista,
      replay al hover. prefers-reduced-motion: frame finale fermo. */
   var lottieEls = document.querySelectorAll('.card .glb.ico[data-lottie]');
@@ -308,7 +369,9 @@
 
   function runCount(box){
     var el = box.querySelector('.cnt'); if (!el || !el.dataset.to) return;
-    var to = +el.dataset.to, cur = 0, step = Math.max(1, Math.round(to / 50));
+    var to = +el.dataset.to;
+    if (reduced){ el.textContent = to; return; }
+    var cur = 0, step = Math.max(1, Math.round(to / 50));
     var iv = setInterval(function(){ cur += step; if (cur >= to) { cur = to; clearInterval(iv); } el.textContent = cur; }, 26);
   }
 
@@ -341,47 +404,139 @@
     }
   }
 
-  /* form contatti: invio AJAX + stato visibile + fallback */
+  /* form contatti: validazione accessibile + invio AJAX + stato visibile */
   var form = document.querySelector('.contact-form');
   if (form){
-    var stEl = document.createElement('div');
-    stEl.setAttribute('role', 'status');
-    stEl.setAttribute('aria-live', 'polite');
-    stEl.style.display = 'none';
-    stEl.style.cssText += ';margin-top:18px;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5';
-    form.appendChild(stEl);
-    function status(msg, ok){
-      stEl.textContent = msg;
-      stEl.style.display = 'block';
-      stEl.style.background = ok ? 'rgba(var(--accent-rgb),.14)' : 'rgba(255,110,110,.14)';
-      stEl.style.color = ok ? 'var(--accent)' : '#ff9a9a';
-      stEl.style.border = '1px solid ' + (ok ? 'rgba(var(--accent-rgb),.45)' : 'rgba(255,140,140,.45)');
+    var stEl = form.querySelector('.form-status');
+    if (!stEl){
+      stEl = document.createElement('div');
+      stEl.className = 'form-status';
+      stEl.setAttribute('role', 'status');
+      stEl.setAttribute('aria-live', 'polite');
+      form.appendChild(stEl);
     }
+    function status(msg, ok){
+      stEl.classList.remove('is-ok', 'is-err');
+      if (!msg){ stEl.textContent = ''; return; }
+      stEl.textContent = (ok ? '✓ ' : 'Attenzione: ') + msg;
+      stEl.classList.add(ok ? 'is-ok' : 'is-err');
+    }
+
+    function getFieldBox(el){
+      return el.closest('.field') || el.parentElement;
+    }
+    function clearFieldError(el){
+      el.removeAttribute('aria-invalid');
+      var box = getFieldBox(el);
+      if (!box) return;
+      var err = box.querySelector('.field-err');
+      if (err){
+        if (err.id){
+          var kept = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function(id){ return id && id !== err.id; });
+          if (kept.length) el.setAttribute('aria-describedby', kept.join(' '));
+          else el.removeAttribute('aria-describedby');
+        }
+        err.remove();
+      }
+    }
+    function setFieldError(el, msg){
+      el.setAttribute('aria-invalid', 'true');
+      var box = getFieldBox(el);
+      if (!box) return;
+      var err = box.querySelector('.field-err');
+      var errId = (el.id || el.name || 'field') + '-err';
+      if (!err){
+        err = document.createElement('div');
+        err.className = 'field-err';
+        err.id = errId;
+        box.appendChild(err);
+      }
+      err.textContent = msg;
+      var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      if (ids.indexOf(err.id) === -1) ids.push(err.id);
+      el.setAttribute('aria-describedby', ids.join(' '));
+    }
+    function validateField(el){
+      if (el.type === 'checkbox'){
+        return el.checked ? '' : 'Accetta l\'informativa privacy per continuare.';
+      }
+      var val = (el.value || '').trim();
+      if (el.hasAttribute('required') && !val){
+        if (el.tagName === 'SELECT') return 'Seleziona un\'opzione.';
+        return 'Questo campo è obbligatorio.';
+      }
+      if (el.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+        return 'Inserisci un indirizzo email valido (es. nome@azienda.it).';
+      }
+      return '';
+    }
+
+    form.addEventListener('input', function(e){
+      if (e.target && e.target.matches('input, select, textarea')) clearFieldError(e.target);
+    });
+    form.addEventListener('change', function(e){
+      if (e.target && e.target.matches('input, select, textarea')) clearFieldError(e.target);
+    });
+
+    var submitting = false;
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
-      if (!form.checkValidity()){ form.reportValidity(); return; }
+      if (submitting) return;
+      status('', true);
+
+      if (form.hasAttribute('novalidate')){
+        var firstInvalid = null;
+        form.querySelectorAll('[required], input[type="email"]').forEach(function(el){
+          var msg = validateField(el);
+          if (msg){
+            setFieldError(el, msg);
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            clearFieldError(el);
+          }
+        });
+        if (firstInvalid){
+          status('Controlla i campi evidenziati.', false);
+          firstInvalid.focus();
+          return;
+        }
+      } else if (!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
       var fd = new FormData(form);
       var payload = {};
       fd.forEach(function(v, k){ payload[k] = v; });
       payload._subject = 'Richiesta dal sito michelefaccoli.com';
       var btn = form.querySelector('button[type="submit"]');
-      var oldLabel = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Invio in corso…';
+      var oldLabel = btn ? btn.textContent : '';
+      submitting = true;
+      if (btn){
+        btn.setAttribute('aria-disabled', 'true');
+        btn.textContent = 'Invio in corso…';
+      }
       fetch('https://formsubmit.co/ajax/info@michelefaccoli.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function(r){ return r.json(); }).then(function(j){
         if (j && (j.success === 'true' || j.success === true)){
+          submitting = false;
           form.reset();
-          btn.disabled = false;
-          btn.textContent = 'Richiesta inviata ✓';
+          form.querySelectorAll('[aria-invalid]').forEach(clearFieldError);
+          if (btn){
+            btn.removeAttribute('aria-disabled');
+            btn.textContent = 'Richiesta inviata ✓';
+          }
           status('Grazie! Rispondo entro un giorno lavorativo', true);
         } else { throw new Error('submit-failed'); }
       }).catch(function(){
-        btn.disabled = false;
-        btn.textContent = oldLabel;
+        submitting = false;
+        if (btn){
+          btn.removeAttribute('aria-disabled');
+          btn.textContent = oldLabel;
+        }
         status('Invio non riuscito. Scrivimi direttamente: info@michelefaccoli.com', false);
       });
     });
