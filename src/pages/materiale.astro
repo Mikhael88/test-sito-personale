@@ -1,0 +1,98 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+if (!siteEntry) {
+  throw new Error('Contenuto src/content/pages/site.json mancante.');
+}
+const site = siteEntry.data;
+
+const items = (await getCollection('materiale')).sort((a, b) => a.data.order - b.data.order);
+const featuredItems = items.filter((item) => item.data.featured);
+const listItems = items.filter((item) => !item.data.featured);
+
+const countAll = items.length;
+const countGithub = items.filter((i) => i.data.category === 'github').length;
+const countGumroad = items.filter((i) => i.data.category === 'gumroad').length;
+const countWorkflow = items.filter((i) => i.data.category === 'workflow').length;
+---
+
+<BaseLayout title={`Materiale · ${site.brandName}`} description={site.materialePageLead} activeNav="materiale">
+  <section class="page-intro">
+    <span class="meta">{site.materialePageEyebrow}</span>
+    <h1 class="page-title-xl">{site.materialePageTitle}</h1>
+    <p class="page-lead">{site.materialePageLead}</p>
+  </section>
+
+  <div class="filter-strip" role="group" aria-label="Filtra materiale">
+    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="all" aria-pressed="true">
+      Tutto<sup>{countAll}</sup>
+    </button>
+    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="github" aria-pressed="false">
+      GitHub<sup>{countGithub}</sup>
+    </button>
+    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="gumroad" aria-pressed="false">
+      Kit Gumroad<sup>{countGumroad}</sup>
+    </button>
+    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="workflow" aria-pressed="false">
+      Workflow<sup>{countWorkflow}</sup>
+    </button>
+  </div>
+
+  {featuredItems.length > 0 && (
+    <section class="mat-featured" aria-label="Strumenti in evidenza">
+      {featuredItems.map((item) => (
+        <article class="mat-card" data-item-group="mat" data-cat={item.data.category}>
+          {item.data.coverImage && (
+            <div class="mat-card__media">
+              <img src={item.data.coverImage} alt={item.data.title} />
+            </div>
+          )}
+          <span class="meta">{item.data.metaLabel} · {item.data.version}</span>
+          <h2 class="note-card__title">{item.data.title}</h2>
+          {item.data.codeSnippet && (
+            <pre class="mat-code"><code>{item.data.codeSnippet}</code></pre>
+          )}
+          <p class="note-card__excerpt">{item.data.excerpt}</p>
+          <a
+            class="mat-link"
+            href={item.data.linkHref}
+            target={item.data.linkHref.startsWith('http') ? '_blank' : undefined}
+            rel={item.data.linkHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {item.data.linkLabel}
+          </a>
+        </article>
+      ))}
+    </section>
+  )}
+
+  {listItems.length > 0 && (
+    <section class="archive-group" aria-label="Indice completo risorse">
+      <div class="archive-group__head">
+        <span class="meta">Indice risorse &amp; pipeline</span>
+        <span class="meta">01 – {String(listItems.length).padStart(2, '0')}</span>
+      </div>
+
+      {listItems.map((item, idx) => (
+        <a
+          class="index-row"
+          href={item.data.linkHref}
+          target={item.data.linkHref.startsWith('http') ? '_blank' : undefined}
+          rel={item.data.linkHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+          data-item-group="mat"
+          data-cat={item.data.category}
+        >
+          <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="index-row__title">{item.data.title}</h3>
+            <p class="index-row__desc">{item.data.excerpt}</p>
+          </div>
+          <span class="meta">{item.data.metaLabel}</span>
+          <span class="meta index-row__year">{item.data.version}</span>
+        </a>
+      ))}
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,33 @@
+{
+  "seoTitle": "About · Michele Faccoli",
+  "seoDescription": "Quindici anni tra prodotto fisico, 3D tecnico, video, cataloghi e strumenti AI dentro PMI manifatturiere a Brescia e Nord Italia.",
+  "statement": "Quindici anni tra prodotto fisico, 3D tecnico e ricerca sugli strumenti che arrivano oggi in azienda.",
+  "portraitImage": "/media/blog-mesh-step1.webp",
+  "portraitAlt": "Banco di scansione e acquisizione 3D di precisione",
+  "portraitCaption": "Laboratorio · Brescia, IT",
+  "portraitLinkLabel": "Vedi i lavori ↗",
+  "paragraphs": [
+    "Non sono un programmatore software e lo dichiaro subito come valore di onestà. Lavoro come poliglotta digitale a contatto con uffici tecnici, marketing e produzione per risolvere colli di bottiglia concreti usando gli strumenti più adatti già esistenti.",
+    "Ogni prodotto fisico, catalogo o materiale cambia di continuo dentro l'azienda: seguire poche realtà alla volta permette di conoscerne davvero gli archivi, i file CAD, i campioni sul banco e le persone che poi quegli asset devono usarli ogni giorno.",
+    "In parallelo testo pipeline 3D, Gaussian Splatting, script Blender e flussi AI applicati, pubblicando qui dentro appunti, registrazioni e strumenti scaricabili."
+  ],
+  "territoryLabel": "Territorio",
+  "territoryValue": "Brescia, Nord Italia in presenza + ibrido",
+  "areasTitle": "Dove intervengo",
+  "areas": [
+    "3D tecnico ed esplosi da CAD",
+    "Video e motion di prodotto",
+    "Automazione cataloghi e batch",
+    "Workflow AI pratici in ufficio"
+  ],
+  "clientsTitle": "Aziende seguite",
+  "clients": [
+    "DND Martinelli",
+    "Heltyair",
+    "Bausola",
+    "Marmogranito",
+    "Altrenotti",
+    "Prussiani Engineering",
+    "Intimissimi"
+  ]
+}

@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+const brandName = siteEntry?.data.brandName ?? 'Michele Faccoli';
+---
+
+<BaseLayout title={`Pagina non trovata · ${brandName}`} hideFooter={true}>
+  <section class="notfound-wrap">
+    <span class="meta">Errore 404</span>
+    <h1 class="page-title-xl">Pagina non trovata.</h1>
+    <p class="page-lead">L’indirizzo richiesto potrebbe essere stato spostato oppure non esiste più.</p>
+    <div class="notfound-actions">
+      <a class="mat-link" href="/">Torna alla Home →</a>
+      <a class="mat-link" href="/work">Vai ai progetti →</a>
+    </div>
+  </section>
+</BaseLayout>

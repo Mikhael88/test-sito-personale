@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+if (!siteEntry) {
+  throw new Error('Contenuto src/content/pages/site.json mancante.');
+}
+const site = siteEntry.data;
+
+const allWork = await getCollection('work');
+const featuredWork = allWork
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={site.siteTitle} description={site.siteDescription}>
+  <section class="hero" aria-label="Introduzione">
+    <h1 class="hero-headline">
+      {site.heroLines.map((line, i) => (
+        <>
+          {line}
+          {i < site.heroLines.length - 1 && <br />}
+        </>
+      ))}
+    </h1>
+
+    <p class="hero-bio">
+      {site.heroBioLead}
+      <strong>{site.heroBioHighlight}</strong>
+      {site.heroBioTail}
+    </p>
+  </section>
+
+  <section class="project-section" aria-label="Progetti selezionati">
+    <div class="work-list">
+      {featuredWork.map((entry, idx) => (
+        <a
+          class="work-row"
+          href={`/work/${entry.id}`}
+          style={`--row-accent: ${entry.data.accentColor};`}
+        >
+          <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
+          <svg class="work-arc" viewBox="0 0 10 40" fill="none" aria-hidden="true">
+            <path d="M1 1C5 1 6 5 6 12V16C6 19 8 20 9 20C8 20 6 21 6 24V28C6 35 5 39 1 39" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          <span class="work-main">
+            <h2 class="work-title">{entry.data.title}</h2>
+            <span class="work-desc-wrap">
+              <span class="work-desc">{entry.data.excerpt}</span>
+            </span>
+          </span>
+          <span class="work-meta">
+            <span class="work-meta__sector">{entry.data.sector}</span>
+            <span>{entry.data.tagsLine}</span>
+          </span>
+          <span class="work-thumb">
+            {entry.data.coverVideo ? (
+              <video
+                src={entry.data.coverVideo}
+                poster={entry.data.coverImage}
+                muted
+                loop
+                playsinline
+              />
+            ) : (
+              <img src={entry.data.coverImage} alt={entry.data.title} loading={idx > 1 ? 'lazy' : 'eager'} />
+            )}
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="archive-more">
+      <a href="/work">{site.homeArchiveLinkLabel}</a>
+    </div>
+  </section>
+</BaseLayout>

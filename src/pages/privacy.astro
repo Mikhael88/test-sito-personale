@@ -1,0 +1,55 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+if (!siteEntry) {
+  throw new Error('Contenuto src/content/pages/site.json mancante.');
+}
+const site = siteEntry.data;
+---
+
+<BaseLayout
+  title={`Privacy · Art. 13 GDPR · ${site.brandName}`}
+  description="Informativa privacy ai sensi dell'art. 13 GDPR: quali dati raccoglie il form contatti, assenza di cookie di profilazione, tempi di conservazione e diritti."
+  hideFooter={true}
+>
+  <article class="legal-wrap">
+    <span class="meta">Privacy · Art. 13 GDPR</span>
+    <h1>Privacy e dati personali.</h1>
+    <p>Informativa sintetica e concreta ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR): questo sito non usa cookie di profilazione e raccoglie solo i dati necessari a risponderti.</p>
+
+    <h2>1. Titolare del trattamento</h2>
+    <p>
+      <strong>{site.brandName}</strong><br>
+      {site.cityCountry} · P.IVA {site.vatNumber}<br>
+      Email di contatto: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+
+    <h2>2. Dati raccolti, finalità e basi giuridiche</h2>
+    <p>Sul sito non esistono aree riservate, newsletter né profilazione commerciale. I dati personali sono trattati esclusivamente per le seguenti finalità:</p>
+    <ul>
+      <li><strong>Richieste via form contatti, email o telefono:</strong> nome, eventuale azienda, recapito email o telefono e testo del messaggio inviati dalla pagina <a href="/contatti">contatti</a> o via posta elettronica e telefono. La base giuridica è l’art. 6, par. 1, lett. b) GDPR (esecuzione di misure precontrattuali adottate su tua richiesta). Nessun dato viene ceduto a terzi o usato per marketing.</li>
+      <li><strong>Sicurezza e funzionamento tecnico dell’infrastruttura:</strong> dati tecnici di connessione gestiti a livello di infrastruttura di hosting per erogare le pagine e proteggere il servizio da abusi. Base giuridica: art. 6, par. 1, lett. f) GDPR.</li>
+      <li><strong>Statistiche aggregate anonime (GoatCounter):</strong> rilevazione essenziale delle visite alle pagine senza cookie, senza identificativi personali e senza conservazione dell’indirizzo IP. Base giuridica: art. 6, par. 1, lett. f) GDPR.</li>
+    </ul>
+
+    <h2>3. Assenza di cookie e font locali</h2>
+    <p>Il sito <strong>non installa cookie di tracciamento, profilazione o terze parti</strong>; non è pertanto necessario alcun banner preventivo.</p>
+    <p>Tutti i caratteri tipografici utilizzati (<strong>Switzer</strong> e <strong>Geist Mono</strong>) sono ospitati direttamente nei file statici del dominio: durante la navigazione non avviene alcuna connessione a CDN o server di font esterni.</p>
+
+    <h2>4. Destinatari e trasferimenti extra-UE</h2>
+    <p>Per il funzionamento tecnico del sito e l’inoltro dei messaggi dal form intervengono esclusivamente:</p>
+    <ul>
+      <li><strong>GitHub Pages (GitHub, Inc.)</strong> per l’erogazione statica delle pagine web;</li>
+      <li><strong>FormSubmit.co</strong> per il solo recapito verso la casella email del titolare dei campi compilati nel modulo di contatto.</li>
+    </ul>
+    <p>Eventuali trasferimenti verso gli Stati Uniti avvengono nel rispetto del Capo V del GDPR sulla base dell’EU-US Data Privacy Framework (DPF), ove applicabile, e/o delle Clausole Contrattuali Standard (SCC) approvate dalla Commissione Europea.</p>
+
+    <h2>5. Tempi di conservazione e diritti</h2>
+    <p>Le richieste che non danno seguito a un incarico vengono conservate per il tempo necessario a gestirle e comunque non oltre 12 mesi dall’ultimo contatto; in caso di incarico professionale i dati amministrativi e fiscali sono conservati per 10 anni come previsto dalla legge.</p>
+    <p>Ai sensi degli artt. 15–22 GDPR puoi chiedere in qualsiasi momento accesso, rettifica, cancellazione o limitazione scrivendo a <a href={`mailto:${site.email}`}>{site.email}</a>. Resta salvo il diritto di reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).</p>
+
+    <p class="meta" style="margin-top: 28px;">Ultimo aggiornamento: dicembre 2026 · <a href="/">Torna alla Home</a></p>
+  </article>
+</BaseLayout>

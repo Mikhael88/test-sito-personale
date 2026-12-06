@@ -1,0 +1,86 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+const contactEntry = await getEntry('contactPage', 'contatti');
+if (!siteEntry || !contactEntry) {
+  throw new Error('Contenuti site.json o contatti.json mancanti.');
+}
+const site = siteEntry.data;
+const contact = contactEntry.data;
+const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
+---
+
+<BaseLayout
+  title={contact.seoTitle}
+  description={contact.seoDescription}
+  activeNav="contatti"
+  hideFooter={true}
+>
+  <section class="contact-split" aria-label="Contatti e confronto operativo">
+    <div class="contact-left">
+      <h1 class="contact-title">{contact.title}</h1>
+      <p class="contact-note">{contact.note}</p>
+    </div>
+
+    <form class="contact-form" action={contact.formAction} method="POST">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="_subject" value="Nuovo contatto da michelefaccoli.com">
+
+      <label class="field">
+        <span class="meta">{contact.labelName}</span>
+        <input type="text" name="name" required placeholder={contact.placeholderName} autocomplete="name">
+      </label>
+
+      <label class="field">
+        <span class="meta">{contact.labelCompany}</span>
+        <input type="text" name="company" placeholder={contact.placeholderCompany} autocomplete="organization">
+      </label>
+
+      <label class="field">
+        <span class="meta">{contact.labelContact}</span>
+        <input type="text" name="contact" required placeholder={contact.placeholderContact}>
+      </label>
+
+      <label class="field">
+        <span class="meta">{contact.labelMessage}</span>
+        <textarea name="message" rows="3" required placeholder={contact.placeholderMessage}></textarea>
+      </label>
+
+      <label class="field-check">
+        <input type="checkbox" name="privacy_consent" required>
+        <span>
+          {contact.privacyText}{' '}
+          <a href="/privacy">Leggi informativa privacy</a>.
+        </span>
+      </label>
+
+      <button type="submit" class="contact-submit">{contact.submitLabel}</button>
+    </form>
+  </section>
+
+  <section class="contact-band" aria-label="Recapiti diretti">
+    <div>
+      <p class="contact-band__big">{contact.bandBig}</p>
+    </div>
+
+    <div class="about-block">
+      <span class="meta">Recapiti diretti</span>
+      <ul class="about-list">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={telHref}>{site.phone}</a></li>
+        <li>{site.cityCountry} · P.IVA {site.vatNumber}</li>
+      </ul>
+    </div>
+
+    <div class="about-block">
+      <span class="meta">Altrove</span>
+      <ul class="about-list">
+        <li><a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="/privacy">Informativa Privacy →</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

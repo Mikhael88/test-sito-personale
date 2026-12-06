@@ -1,0 +1,75 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return posts.map((entry, idx) => {
+    const nextEntry = posts[(idx + 1) % posts.length];
+    return {
+      params: { slug: entry.id },
+      props: { entry, nextEntry },
+    };
+  });
+}
+
+const { entry, nextEntry } = Astro.props;
+const { Content } = await render(entry);
+const siteEntry = await getEntry('pages', 'site');
+const brandName = siteEntry?.data.brandName ?? 'Michele Faccoli';
+
+const dateFmt = new Intl.DateTimeFormat('it-IT', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${entry.data.title} · ${brandName}`}
+  description={entry.data.excerpt}
+  activeNav="blog"
+  ogImage={entry.data.coverImage ?? '/media/case-heltyair.webp'}
+>
+  <div class="post-progress" id="post-progress" aria-hidden="true"></div>
+
+  <article>
+    <header class="post-head">
+      <a class="meta post-back" href="/blog">← Torna a Blog</a>
+      <span class="meta">
+        {dateFmt.format(entry.data.date)} · {entry.data.readingTime} · {entry.data.category}
+      </span>
+      <h1 class="post-title">{entry.data.title}</h1>
+      <p class="post-lead">{entry.data.lead}</p>
+    </header>
+
+    {(entry.data.coverVideo || entry.data.coverImage) && (
+      <div class="post-cover">
+        <div class="post-cover__frame">
+          {entry.data.coverVideo ? (
+            <video
+              src={entry.data.coverVideo}
+              poster={entry.data.coverImage}
+              controls
+              muted
+              playsinline
+            />
+          ) : (
+            <img src={entry.data.coverImage} alt={entry.data.title} />
+          )}
+        </div>
+      </div>
+    )}
+
+    <div class="post-prose">
+      <Content />
+    </div>
+
+    <div class="post-next">
+      <span class="meta">Prossimo appunto</span>
+      <a href={`/blog/${nextEntry.id}`}>{nextEntry.data.title} →</a>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+if (!siteEntry) {
+  throw new Error('Contenuto src/content/pages/site.json mancante.');
+}
+const site = siteEntry.data;
+
+const allWork = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const publishedWork = allWork.filter((item) => item.data.status === 'pubblicato');
+const researchWork = allWork.filter((item) => item.data.status === 'ricerca');
+
+const countAll = allWork.length;
+const count3d = allWork.filter((item) => item.data.category === '3d').length;
+const countVideo = allWork.filter((item) => item.data.category === 'video').length;
+const countPipeline = allWork.filter((item) => item.data.category === 'pipeline').length;
+---
+
+<BaseLayout title={`Work · ${site.brandName}`} description={site.workPageLead} activeNav="work">
+  <section class="page-intro">
+    <span class="meta">{site.workPageEyebrow}</span>
+    <h1 class="page-title-xl">{site.workPageTitle}</h1>
+    <p class="page-lead">{site.workPageLead}</p>
+  </section>
+
+  <div class="filter-strip" role="group" aria-label="Filtra lavori per ambito">
+    <button type="button" class="tab-btn" data-filter-group="work" data-filter="all" aria-pressed="true">
+      Tutti<sup>{countAll}</sup>
+    </button>
+    <button type="button" class="tab-btn" data-filter-group="work" data-filter="3d" aria-pressed="false">
+      Sistemi 3D<sup>{count3d}</sup>
+    </button>
+    <button type="button" class="tab-btn" data-filter-group="work" data-filter="video" aria-pressed="false">
+      Video &amp; Motion<sup>{countVideo}</sup>
+    </button>
+    <button type="button" class="tab-btn" data-filter-group="work" data-filter="pipeline" aria-pressed="false">
+      Pipeline &amp; Automazione<sup>{countPipeline}</sup>
+    </button>
+  </div>
+
+  <section class="archive-group" aria-label="Progetti pubblicati">
+    <div class="archive-group__head">
+      <span class="meta">Pubblicati</span>
+      <span class="meta">01 – {String(publishedWork.length).padStart(2, '0')}</span>
+    </div>
+
+    {publishedWork.map((entry, idx) => (
+      <a class="index-row" href={`/work/${entry.id}`} data-item-group="work" data-cat={entry.data.category}>
+        <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
+        <div>
+          <h2 class="index-row__title">{entry.data.title}</h2>
+          <p class="index-row__desc">{entry.data.excerpt}</p>
+        </div>
+        <span class="meta">{entry.data.tagsLine}</span>
+        <span class="meta index-row__year">{entry.data.year}</span>
+      </a>
+    ))}
+  </section>
+
+  {researchWork.length > 0 && (
+    <section class="archive-group" style="padding-top: 0;" aria-label="In ricerca attiva">
+      <div class="archive-group__head">
+        <span class="meta">In ricerca attiva</span>
+        <span class="meta">01 – {String(researchWork.length).padStart(2, '0')}</span>
+      </div>
+
+      {researchWork.map((entry, idx) => (
+        <a class="index-row" href={`/work/${entry.id}`} data-item-group="work" data-cat={entry.data.category}>
+          <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
+          <div>
+            <h2 class="index-row__title">{entry.data.title}</h2>
+            <p class="index-row__desc">{entry.data.excerpt}</p>
+          </div>
+          <span class="meta">{entry.data.tagsLine}</span>
+          <span class="meta index-row__year">{entry.data.year}</span>
+        </a>
+      ))}
+    </section>
+  )}
+</BaseLayout>

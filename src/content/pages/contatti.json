@@ -1,0 +1,18 @@
+{
+  "seoTitle": "Contatti · Michele Faccoli",
+  "seoDescription": "Un primo confronto operativo diretto sui colli di bottiglia reali tra prodotto, grafica, marketing e ufficio a Brescia e Nord Italia.",
+  "title": "Contatti",
+  "note": "Un primo confronto operativo diretto sui colli di bottiglia reali tra prodotto, grafica, marketing e ufficio. Brescia e Nord Italia in presenza, più ibrido.",
+  "formAction": "https://formsubmit.co/info@michelefaccoli.com",
+  "labelName": "Nome *",
+  "placeholderName": "Come ti chiami",
+  "labelCompany": "Azienda",
+  "placeholderCompany": "Nome azienda o studio",
+  "labelContact": "Email o telefono *",
+  "placeholderContact": "info@azienda.it oppure +39 ...",
+  "labelMessage": "Dove sentite di perdere più tempo oggi? *",
+  "placeholderMessage": "Raccontami il contesto in due righe",
+  "privacyText": "Acconsento al trattamento dei dati per rispondere a questa richiesta.",
+  "submitLabel": "Invia messaggio",
+  "bandBig": "Preferisci scriverci o sentirci subito al telefono?"
+}

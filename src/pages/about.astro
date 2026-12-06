@@ -1,0 +1,71 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('pages', 'site');
+const aboutEntry = await getEntry('aboutPage', 'about');
+if (!siteEntry || !aboutEntry) {
+  throw new Error('Contenuti site.json o about.json mancanti.');
+}
+const site = siteEntry.data;
+const about = aboutEntry.data;
+const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
+---
+
+<BaseLayout title={about.seoTitle} description={about.seoDescription} activeNav="about" ogImage={about.portraitImage}>
+  <section class="about-hero" aria-label="Profilo">
+    <h1 class="about-statement">{about.statement}</h1>
+
+    <div class="about-portrait">
+      <div class="about-portrait__frame">
+        <img src={about.portraitImage} alt={about.portraitAlt} />
+        <a class="about-portrait__tab" href="/work">{about.portraitLinkLabel}</a>
+      </div>
+      <span class="meta">{about.portraitCaption}</span>
+    </div>
+  </section>
+
+  <section class="about-details" aria-label="Dettagli e collaborazioni">
+    <div class="about-prose">
+      {about.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+
+      <div class="about-block" style="padding-top: 16px;">
+        <span class="meta">{about.territoryLabel}</span>
+        <span>{about.territoryValue}</span>
+      </div>
+    </div>
+
+    <div class="about-col">
+      <div class="about-block">
+        <span class="meta">{about.areasTitle}</span>
+        <ul class="about-list">
+          {about.areas.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <span class="meta">Contatto diretto</span>
+        <ul class="about-list">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={telHref}>{site.phone}</a></li>
+          <li><a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-col">
+      <div class="about-block">
+        <span class="meta">{about.clientsTitle}</span>
+        <ul class="about-list">
+          {about.clients.map((client) => (
+            <li>{client}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

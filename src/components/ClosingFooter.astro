@@ -1,0 +1,94 @@
+---
+interface SiteData {
+  brandName: string;
+  email: string;
+  phone: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  cityCountry: string;
+  vatNumber: string;
+  comparatorTitle: string;
+  comparatorMeshImage: string;
+  comparatorMeshAlt: string;
+  comparatorRenderImage: string;
+  comparatorRenderAlt: string;
+  comparatorCaption: string;
+  footerCtaTitle: string;
+  footerCtaSub: string;
+}
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
+---
+
+<footer class="closing">
+  <section class="closing-lab" aria-label="Ispettore interattivo Mesh e Render">
+    <div class="comp-hud">
+      <span class="meta">{site.comparatorTitle}</span>
+      <span class="comp-hud__val" id="comp-readout">MESH 50% · RENDER 50%</span>
+    </div>
+
+    <div class="comp-stage" id="comp-stage" style="--split: 50%;">
+      <img class="comp-img comp-img--render" src={site.comparatorRenderImage} alt={site.comparatorRenderAlt}>
+      <img class="comp-img comp-img--mesh" src={site.comparatorMeshImage} alt={site.comparatorMeshAlt}>
+      <span class="comp-label comp-label--left">Mesh</span>
+      <span class="comp-label comp-label--right">Render</span>
+      <div class="comp-divider" aria-hidden="true"><span class="comp-knob">⇄</span></div>
+      <input class="comp-range" id="comp-range" type="range" min="0" max="100" value="50" aria-label="Confronta mesh wireframe e render finale">
+    </div>
+
+    <div>
+      <div class="comp-presets" role="group" aria-label="Posizioni rapide comparatore">
+        <button type="button" class="comp-preset" data-split="0" aria-pressed="false">Render 0%</button>
+        <button type="button" class="comp-preset" data-split="50" aria-pressed="true">Split 50%</button>
+        <button type="button" class="comp-preset" data-split="100" aria-pressed="false">Mesh 100%</button>
+      </div>
+      <p class="comp-caption">{site.comparatorCaption}</p>
+    </div>
+  </section>
+
+  <div class="closing-main">
+    <a class="closing-cta" href="/contatti">
+      <div class="closing-cta__top">
+        <h2 class="closing-big">{site.footerCtaTitle}</h2>
+        <svg class="closing-arrow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M14 50L50 14M50 14H20M50 14V44" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+        </svg>
+      </div>
+      <p class="closing-sub">{site.footerCtaSub}</p>
+    </a>
+
+    <div>
+      <dl class="closing-contacts">
+        <div class="contact-col">
+          <dt class="meta">Email</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div class="contact-col">
+          <dt class="meta">Telefono</dt>
+          <dd><a href={telHref}>{site.phone}</a></dd>
+        </div>
+        <div class="contact-col">
+          <dt class="meta">Rete &amp; Codice</dt>
+          <dd>
+            <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> ·
+            <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </dd>
+        </div>
+        <div class="contact-col">
+          <dt class="meta">Sede</dt>
+          <dd>{site.cityCountry}</dd>
+        </div>
+      </dl>
+
+      <div class="closing-copy">
+        <span class="meta">© 2026 {site.brandName} · P.IVA {site.vatNumber}</span>
+        <span class="meta"><a href="/privacy">Privacy</a> · Brescia &amp; Nord Italia</span>
+      </div>
+    </div>
+  </div>
+</footer>

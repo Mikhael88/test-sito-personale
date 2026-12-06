@@ -18,3 +18,8 @@ assets/img/card-ai-test.svg
 *.blend
 *.blend1
 .env
+
+# Output build Astro e prototipo laboratorio
+dist/
+.astro/
+aesthetic-lab/

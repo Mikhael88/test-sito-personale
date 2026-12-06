@@ -1,0 +1,529 @@
+media:
+  - name: media
+    label: Media (Immagini e Video)
+    input: public/media
+    output: /media
+    categories: [image, video]
+
+content:
+  - name: site
+    label: Testi Home, Testate & Footer
+    type: file
+    path: src/content/pages/site.json
+    format: json
+    fields:
+      - name: brandShort
+        label: Monogramma barra alta
+        type: string
+        required: true
+      - name: brandName
+        label: Nome esteso barra alta
+        type: string
+        required: true
+      - name: siteTitle
+        label: Titolo SEO sito
+        type: string
+        required: true
+      - name: siteDescription
+        label: Descrizione SEO sito
+        type: text
+        required: true
+      - name: locationLabel
+        label: Etichetta orologio (es. BRESCIA, IT)
+        type: string
+        required: true
+      - name: cityCountry
+        label: Sede nel footer
+        type: string
+        required: true
+      - name: vatNumber
+        label: Partita IVA
+        type: string
+        required: true
+      - name: email
+        label: Email di contatto
+        type: string
+        required: true
+      - name: phone
+        label: Telefono
+        type: string
+        required: true
+      - name: linkedinUrl
+        label: URL LinkedIn
+        type: string
+        required: true
+      - name: githubUrl
+        label: URL GitHub
+        type: string
+        required: true
+      - name: heroLines
+        label: Righe titolo grande Home (4 righe consigliate)
+        type: string
+        list: true
+        required: true
+      - name: heroBioLead
+        label: Introduzione destra Home (prima parte)
+        type: text
+        required: true
+      - name: heroBioHighlight
+        label: Parole in evidenza grassetto
+        type: string
+        required: true
+      - name: heroBioTail
+        label: Introduzione destra Home (chiusura)
+        type: text
+        required: true
+      - name: homeArchiveLinkLabel
+        label: Testo link sotto la lista in Home
+        type: string
+        required: true
+      - name: workPageEyebrow
+        label: Occhiello pagina Work
+        type: string
+        required: true
+      - name: workPageTitle
+        label: Titolo pagina Work
+        type: string
+        required: true
+      - name: workPageLead
+        label: Sottotitolo pagina Work
+        type: text
+        required: true
+      - name: blogPageEyebrow
+        label: Occhiello pagina Blog
+        type: string
+        required: true
+      - name: blogPageTitle
+        label: Titolo pagina Blog
+        type: string
+        required: true
+      - name: blogPageLead
+        label: Sottotitolo pagina Blog
+        type: text
+        required: true
+      - name: materialePageEyebrow
+        label: Occhiello pagina Materiale
+        type: string
+        required: true
+      - name: materialePageTitle
+        label: Titolo pagina Materiale
+        type: string
+        required: true
+      - name: materialePageLead
+        label: Sottotitolo pagina Materiale
+        type: text
+        required: true
+      - name: comparatorTitle
+        label: Etichetta ispettore 3D in chiusura
+        type: string
+        required: true
+      - name: comparatorMeshImage
+        label: Immagine Mesh wireframe (sinistra)
+        type: image
+        required: true
+      - name: comparatorMeshAlt
+        label: Alt immagine Mesh
+        type: string
+        required: true
+      - name: comparatorRenderImage
+        label: Immagine Render finale (destra)
+        type: image
+        required: true
+      - name: comparatorRenderAlt
+        label: Alt immagine Render
+        type: string
+        required: true
+      - name: comparatorCaption
+        label: Didascalia ispettore Mesh / Render
+        type: text
+        required: true
+      - name: footerCtaTitle
+        label: Titolo invito chiusura (pietra calda)
+        type: string
+        required: true
+      - name: footerCtaSub
+        label: Sottotitolo invito chiusura
+        type: text
+        required: true
+
+  - name: about
+    label: Pagina About (Profilo & Aziende)
+    type: file
+    path: src/content/pages/about.json
+    format: json
+    fields:
+      - name: seoTitle
+        label: Titolo SEO About
+        type: string
+        required: true
+      - name: seoDescription
+        label: Descrizione SEO About
+        type: text
+        required: true
+      - name: statement
+        label: Dichiarazione grande in apertura
+        type: text
+        required: true
+      - name: portraitImage
+        label: Foto / immagine verticale laboratorio
+        type: image
+        required: true
+      - name: portraitAlt
+        label: Alt immagine About
+        type: string
+        required: true
+      - name: portraitCaption
+        label: Didascalia sotto foto
+        type: string
+        required: true
+      - name: portraitLinkLabel
+        label: Etichetta badge sopra foto
+        type: string
+        required: true
+      - name: paragraphs
+        label: Paragrafi descrittivi
+        type: text
+        list: true
+        required: true
+      - name: territoryLabel
+        label: Etichetta territorio
+        type: string
+        required: true
+      - name: territoryValue
+        label: Testo territorio
+        type: string
+        required: true
+      - name: areasTitle
+        label: Titolo colonna interventi
+        type: string
+        required: true
+      - name: areas
+        label: Ambiti di intervento
+        type: string
+        list: true
+        required: true
+      - name: clientsTitle
+        label: Titolo colonna aziende
+        type: string
+        required: true
+      - name: clients
+        label: Aziende seguite
+        type: string
+        list: true
+        required: true
+
+  - name: contatti
+    label: Pagina Contatti & Form
+    type: file
+    path: src/content/pages/contatti.json
+    format: json
+    fields:
+      - name: seoTitle
+        label: Titolo SEO Contatti
+        type: string
+        required: true
+      - name: seoDescription
+        label: Descrizione SEO Contatti
+        type: text
+        required: true
+      - name: title
+        label: Titolo pagina Contatti
+        type: string
+        required: true
+      - name: note
+        label: Nota sinistra sotto al titolo
+        type: text
+        required: true
+      - name: formAction
+        label: Endpoint invio form (FormSubmit)
+        type: string
+        required: true
+      - name: labelName
+        label: Etichetta campo Nome
+        type: string
+        required: true
+      - name: placeholderName
+        label: Placeholder Nome
+        type: string
+        required: true
+      - name: labelCompany
+        label: Etichetta campo Azienda
+        type: string
+        required: true
+      - name: placeholderCompany
+        label: Placeholder Azienda
+        type: string
+        required: true
+      - name: labelContact
+        label: Etichetta campo Email o telefono
+        type: string
+        required: true
+      - name: placeholderContact
+        label: Placeholder Email o telefono
+        type: string
+        required: true
+      - name: labelMessage
+        label: Etichetta campo Messaggio
+        type: string
+        required: true
+      - name: placeholderMessage
+        label: Placeholder Messaggio
+        type: string
+        required: true
+      - name: privacyText
+        label: Testo spunta consenso privacy
+        type: string
+        required: true
+      - name: submitLabel
+        label: Testo bottone invio
+        type: string
+        required: true
+      - name: bandBig
+        label: Testo fascia inferiore contatti diretti
+        type: string
+        required: true
+
+  - name: work
+    label: Work / Progetti & Case Study
+    type: collection
+    path: src/content/work
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    primary: title
+    view:
+      fields: [title, order, category, featured, year]
+    fields:
+      - name: title
+        label: Titolo progetto / cliente
+        type: string
+        required: true
+      - name: order
+        label: Ordine di visualizzazione (numero)
+        type: number
+        required: true
+      - name: featured
+        label: Mostra in Home
+        type: boolean
+        default: false
+      - name: status
+        label: Stato
+        type: select
+        options:
+          - value: pubblicato
+            label: Pubblicato
+          - value: ricerca
+            label: In ricerca attiva
+        default: pubblicato
+      - name: category
+        label: Categoria filtro
+        type: select
+        options:
+          - value: 3d
+            label: Sistemi 3D
+          - value: video
+            label: Video & Motion
+          - value: pipeline
+            label: Pipeline & Automazione
+        required: true
+      - name: sector
+        label: Settore (es. Climatizzazione)
+        type: string
+        required: true
+      - name: tagsLine
+        label: Riga competenze (es. 3D Tecnico · Esplosi · Visual)
+        type: string
+        required: true
+      - name: year
+        label: Anno
+        type: string
+        required: true
+      - name: accentColor
+        label: Colore tinta leggera in hover (hex)
+        type: string
+        default: "#6E6A61"
+      - name: excerpt
+        label: Frase breve in lista (svelata al passaggio)
+        type: text
+        required: true
+      - name: lead
+        label: Apertura grande del Case Study
+        type: text
+        required: true
+      - name: overview
+        label: Paragrafo contesto secondario (grigio)
+        type: text
+        required: true
+      - name: coverImage
+        label: Immagine copertina 16:10
+        type: image
+        required: true
+      - name: coverVideo
+        label: Video anteprima in hover (opzionale .mp4)
+        type: file
+        options:
+          media: media
+      - name: details
+        label: Tabella metadati laterale
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Etichetta
+            type: string
+            required: true
+          - name: value
+            label: Valore
+            type: string
+            required: true
+          - name: href
+            label: Link opzionale
+            type: string
+      - name: gallery
+        label: Galleria tavole e video (colonna destra)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Tipo media
+            type: select
+            options:
+              - img
+              - video
+            default: img
+          - name: src
+            label: File immagine o video (/media/...)
+            type: image
+            required: true
+          - name: poster
+            label: Poster se video (opzionale)
+            type: image
+          - name: alt
+            label: Descrizione alternativa (alt)
+            type: string
+            required: true
+      - name: story
+        label: Tre colonne narrative (Contesto, Metodo, Cosa resta)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Titolo colonna
+            type: string
+            required: true
+          - name: text
+            label: Testo colonna
+            type: text
+            required: true
+      - name: outcomes
+        label: Risultati chiave numerati
+        type: string
+        list: true
+
+  - name: blog
+    label: Blog / Appunti dal campo
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    primary: title
+    view:
+      fields: [title, date, category]
+    fields:
+      - name: title
+        label: Titolo appunto
+        type: string
+        required: true
+      - name: date
+        label: Data pubblicazione
+        type: date
+        required: true
+      - name: readingTime
+        label: Tempo di lettura (es. 4 min)
+        type: string
+        required: true
+      - name: category
+        label: Categoria
+        type: select
+        options:
+          - pipeline
+          - video
+          - metodo
+        required: true
+      - name: excerpt
+        label: Sintesi breve per card e SEO
+        type: text
+        required: true
+      - name: lead
+        label: Sottotitolo apertura articolo
+        type: text
+        required: true
+      - name: coverImage
+        label: Immagine copertina (opzionale)
+        type: image
+      - name: coverVideo
+        label: Video copertina .mp4 (opzionale)
+        type: file
+        options:
+          media: media
+      - name: tags
+        label: Tag
+        type: string
+        list: true
+      - name: body
+        label: Corpo articolo (Markdown)
+        type: rich-text
+
+  - name: materiale
+    label: Materiale (GitHub, Workflow & Gumroad)
+    type: collection
+    path: src/content/materiale
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    primary: title
+    fields:
+      - name: title
+        label: Titolo risorsa
+        type: string
+        required: true
+      - name: order
+        label: Ordine
+        type: number
+        required: true
+      - name: featured
+        label: In evidenza in alto
+        type: boolean
+        default: false
+      - name: category
+        label: Tipo
+        type: select
+        options:
+          - github
+          - gumroad
+          - workflow
+        required: true
+      - name: metaLabel
+        label: Etichetta tecnica (es. GitHub · Script Python)
+        type: string
+        required: true
+      - name: version
+        label: Versione o etichetta destra (es. v0.4)
+        type: string
+        required: true
+      - name: excerpt
+        label: Descrizione breve
+        type: text
+        required: true
+      - name: coverImage
+        label: Immagine anteprima (opzionale)
+        type: image
+      - name: codeSnippet
+        label: Comando CLI / snippet (opzionale)
+        type: string
+      - name: linkLabel
+        label: Testo bottone/link
+        type: string
+        required: true
+      - name: linkHref
+        label: URL o pagina destinazione
+        type: string
+        required: true
