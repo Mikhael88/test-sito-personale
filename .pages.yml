@@ -289,8 +289,8 @@ content:
     path: src/content/work
     format: yaml-frontmatter
     filename: "{primary}.md"
-    primary: title
     view:
+      primary: title
       fields: [title, order, category, featured, year]
     fields:
       - name: title
@@ -309,21 +309,23 @@ content:
         label: Stato
         type: select
         options:
-          - value: pubblicato
-            label: Pubblicato
-          - value: ricerca
-            label: In ricerca attiva
+          values:
+            - value: pubblicato
+              label: Pubblicato
+            - value: ricerca
+              label: In ricerca attiva
         default: pubblicato
       - name: category
         label: Categoria filtro
         type: select
         options:
-          - value: 3d
-            label: Sistemi 3D
-          - value: video
-            label: Video & Motion
-          - value: pipeline
-            label: Pipeline & Automazione
+          values:
+            - value: 3d
+              label: Sistemi 3D
+            - value: video
+              label: Video & Motion
+            - value: pipeline
+              label: Pipeline & Automazione
         required: true
       - name: sector
         label: Settore (es. Climatizzazione)
@@ -387,12 +389,18 @@ content:
             label: Tipo media
             type: select
             options:
-              - img
-              - video
+              values:
+                - img
+                - video
             default: img
           - name: src
             label: File immagine o video (/media/...)
-            type: image
+            type: file
+            options:
+              media: media
+              categories:
+                - image
+                - video
             required: true
           - name: poster
             label: Poster se video (opzionale)
@@ -418,6 +426,10 @@ content:
         label: Risultati chiave numerati
         type: string
         list: true
+      - name: body
+        label: Contenuto esteso (Markdown, opzionale)
+        type: rich-text
+        required: false
 
   - name: blog
     label: Blog / Appunti dal campo
@@ -425,8 +437,8 @@ content:
     path: src/content/blog
     format: yaml-frontmatter
     filename: "{primary}.md"
-    primary: title
     view:
+      primary: title
       fields: [title, date, category]
     fields:
       - name: title
@@ -445,9 +457,10 @@ content:
         label: Categoria
         type: select
         options:
-          - pipeline
-          - video
-          - metodo
+          values:
+            - pipeline
+            - video
+            - metodo
         required: true
       - name: excerpt
         label: Sintesi breve per card e SEO
@@ -479,7 +492,9 @@ content:
     path: src/content/materiale
     format: yaml-frontmatter
     filename: "{primary}.md"
-    primary: title
+    view:
+      primary: title
+      fields: [title, order, category, featured, version]
     fields:
       - name: title
         label: Titolo risorsa
@@ -497,9 +512,10 @@ content:
         label: Tipo
         type: select
         options:
-          - github
-          - gumroad
-          - workflow
+          values:
+            - github
+            - gumroad
+            - workflow
         required: true
       - name: metaLabel
         label: Etichetta tecnica (es. GitHub · Script Python)
@@ -527,3 +543,7 @@ content:
         label: URL o pagina destinazione
         type: string
         required: true
+      - name: body
+        label: Note estese (Markdown, opzionale)
+        type: rich-text
+        required: false
