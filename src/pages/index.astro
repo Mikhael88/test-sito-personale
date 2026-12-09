@@ -15,7 +15,7 @@ const featuredWork = allWork
 ---
 
 <BaseLayout title={site.siteTitle} description={site.siteDescription}>
-  <section class="hero" aria-label="Introduzione">
+  <section class="hero">
     <h1 class="hero-headline">
       {site.heroLines.map((line, i) => (
         <>
@@ -32,7 +32,7 @@ const featuredWork = allWork
     </p>
   </section>
 
-  <section class="project-section" aria-label="Progetti selezionati">
+  <section class="project-section">
     <div class="work-list">
       {featuredWork.map((entry, idx) => (
         <a
@@ -59,12 +59,25 @@ const featuredWork = allWork
               <video
                 src={entry.data.coverVideo}
                 poster={entry.data.coverImage}
+                width="640"
+                height="400"
+                preload="none"
+                aria-hidden="true"
+                loading={idx > 1 ? 'lazy' : undefined}
                 muted
                 loop
                 playsinline
               />
             ) : (
-              <img src={entry.data.coverImage} alt={entry.data.title} loading={idx > 1 ? 'lazy' : 'eager'} />
+              <img
+                src={entry.data.coverImage}
+                alt={entry.data.title}
+                width="640"
+                height="400"
+                decoding="async"
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                loading={idx > 1 ? 'lazy' : undefined}
+              />
             )}
           </span>
         </a>

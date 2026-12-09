@@ -11,7 +11,7 @@ accentColor: "#6E6A61"
 excerpt: Automazione batch in Blender e setup luce coerenti per centinaia di varianti tra finiture e maniglie.
 lead: Coerenza fotografica e automatismi Blender per centinaia di varianti tra finiture, rosoni e maniglie.
 overview: Pipeline strutturata su script Python per generare viste di catalogo identiche su collezioni di ferramenta di design, riducendo gli scarti manuali.
-coverImage: /media/case-dnd-handles.webp
+coverImage: /media/dnd-ambiente-click&close.webp
 details:
   - label: Azienda
     value: DND Martinelli
@@ -31,10 +31,10 @@ gallery:
     src: /media/case-dnd.webp
     alt: Catalogo visivo maniglie DND Martinelli
   - type: img
-    src: /media/case-dnd-handles.webp
+    src: /media/dnd-ambiente-click&close.webp
     alt: Serie finiture e maniglie renderizzate in batch
   - type: img
-    src: /media/case-dnd-batch.webp
+    src: /media/case-dnd-unbundle.webp
     alt: Output coerente della pipeline batch render
   - type: img
     src: /media/case-dnd-config.webp

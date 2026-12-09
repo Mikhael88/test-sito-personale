@@ -11,27 +11,24 @@ Documento di architettura UX, estetica editoriale e scheletro delle sezioni per 
    - L'imprenditore arriva a desiderare quella presenza continuativa da solo perché vede: (a) che Michele segue pochissime aziende in parallelo per conoscerne davvero archivi, prodotti e persone; (b) che cataloghi, materiali e strumenti cambiano ogni mese; (c) che chi siede accanto al reparto risolve al volo ciò che un fornitore esterno non vede nemmeno.
 2. **Rispetto assoluto per i clienti attivi:**
    - I casi reali (`DND Martinelli`, `Bausola`, `Heltyair`) mostrano **mestiere e tenuta industriale nel tempo**, mai una contrapposizione *"Ieri vs Oggi con l'AI"* che rischi di criticare flussi tuttora operativi. Il tema AI vive positivamente e separatamente come parte naturale del lavoro quotidiano.
-3. **Linguaggio visivo editoriale industriale:**
-   - Griglia asimmetrica `30/70` scandita da filetti sottili (`1px`), con colonna indice/etichetta a sinistra (sticky su desktop dove utile) e contenuto a destra.
-   - Tipografia scultorea (`Funnel Display` / `Funnel Sans`), raggi quasi vivi (`2px–4px`), **nessuna card arrotondata ripetitiva**, **nessuna griglia simmetrica a 3 box**, **nessun badge pillola colorato**, **nessun box CTA grigio**.
-   - Palette carta calda (`#F6F4EF` / `#141414`, accento `#3E339B`) e grafite profonda (`#121212` / `#F3F2EE`, accento chirurgico `#DDF160` solo su micro-segnali).
+3. **Linguaggio visivo "Luce & Materia" (Minimalismo editoriale + Vetro satinato):**
+   - Fondale diffusivo (`#FAF9F6` in light con orb radiali morbide champagne `#E8D9C5` e grigio-blu seta `#D5DCE6`; `#0E1118` notte-ardesia in dark) e pannelli in vetro satinato (`backdrop-filter: blur(...)`) con bordi sottili.
+   - Tipografia locale GDPR-safe (`Funnel Display` / `Funnel Sans`), blu notte `#040C21` / `#1A2238` in light e `#F4F3EE` / `#DCE4FF` in dark, raggi calibrati (`6px–24px`), zero CDN esterni, zero marquee e zero Hero 3D.
 
 ---
 
 ## 2. Sistema di Navigazione, Header & Footer (Condivisi)
 
-### Header (1 riga nitida con filetto inferiore `1px`)
-- **Desktop (`>= 820px`):**
-  - **Sinistra:** Wordmark `Michele Faccoli` + micro-coordinata `Brescia` in corpo minuto.
-  - **Centro/Destra:** 3 link ariosi (`Come lavoro`, `Appunti`, `Chi sono & Contatti`), con micro-punto accento `6px` sulla voce attiva (`aria-current="page"`) e sottolineatura fine in hover.
-  - **Estrema destra:** Toggle tema chiaro/scuro minimale (basato su `<meta name="color-scheme">` + `light-dark()`) + link diretto sobrio `Parliamone →` (`/chi-sono-contatti#contatto`).
-- **Mobile (`< 820px`):**
-  - Wordmark a sinistra, toggle tema + pulsante `Menu` a destra, che apre un `<dialog>` nativo (`showModal()`, zero scroll-lock forzato su `body`, chiusura con `Esc`, click esterno o tap sui link).
+### Header flottante (barra in vetro satinato)
+- **Desktop (`>= 860px`):**
+  - **Sinistra:** Monogramma `M` su quadrato blu notte + `Michele Faccoli` + sottotitolo `Brescia · Prodotto, 3D & AI`.
+  - **Destra:** 3 link (`Come lavoro`, `Appunti`, `Chi sono & Contatti`) con pillola attiva, micro-indicatore discreto `Poche aziende in parallelo` (`>= 1080px`) e toggle tema chiaro/scuro basato su `<meta name="color-scheme">` + `light-dark()`.
+- **Mobile (`< 860px`):**
+  - Wordmark a sinistra, toggle tema + pulsante `Menu` a destra, che apre un `<dialog>` nativo (`showModal()`, chiusura con `Esc`, click esterno o tap sui link).
 - **Accessibilità:** skip-link `Vai al contenuto`, focus ring WCAG AA, rispetto completo di `prefers-reduced-motion`.
 
-### Footer (a filetti sottili, uguale su tutte le pagine)
-- Struttura asimmetrica pulita: identità sintetica (Brescia, Nord Italia e ibrido), link alle 4 pagine, contatti diretti in chiaro (`info@michelefaccoli.com`, `+39 328 619 1696`, `LinkedIn`).
-- Riga legale finale: `P.IVA 03695740989` · `/privacy`.
+### Footer (filetto sottile superiore, uguale su tutte le pagine)
+- Riga essenziale su desktop: a sinistra dati legali e contatti (`P.IVA 03695740989 · Brescia, Italia · info@michelefaccoli.com · +39 328 619 1696`), a destra link alle pagine, `LinkedIn` e `/privacy`.
 
 ---
 
@@ -41,30 +38,29 @@ Documento di architettura UX, estetica editoriale e scheletro delle sezioni per 
 
 ### Gerarchia sezioni (dall'alto in basso)
 
-1. **Hero Scultoreo (Apertura tipografica + griglia asimmetrica `60/40`):**
-   - **Sopra il filetto:** `H1` grande e asciutto sul lavorare dentro i problemi reali di prodotto, grafica, marketing e ufficio.
-   - **Sotto il filetto, a sinistra:** dichiarazione di mestiere schietta (15+ anni tra prodotto fisico, 3D, media e AI; non programmatore software; pochissime aziende seguite in parallelo per entrare davvero nei flussi interni), micro-dati separati da punti (`15+ anni · Prodotto, 3D, Media, AI · Poche aziende in parallelo`) e link d'azione sobrio `Parliamo del vostro caso →`.
-   - **Sotto il filetto, a destra — Slot "Foto subito + Video opzionale":**
-     - Ritratto reale `4:5` a taglio vivo (`border-radius: 3px`) con didascalia tecnica sobria in calce (`Ritratto · Brescia`). Se la foto non è ancora caricata, fallback elegante con monogramma.
-     - Quando in CMS `videoEnabled: true` e `videoUrl` è compilato: compare il trigger discreto `▶ Presentazione · 01:00` (facade leggera, zero iframe al caricamento), che apre `<dialog>` nativo `16:9`.
+1. **Hero Asimmetrico `7/5`:**
+   - **Colonna sinistra (`7`):** kicker con micro-dot, `H1` grande e asciutto sul togliere attrito tra prodotto, grafica, marketing e ufficio, dichiarazione schietta (15+ anni, non programmatore software, poche aziende seguite in parallelo tra Brescia/Nord Italia e ibrido), CTA `Parliamo del vostro caso` + link `Come lavoro nei reparti →`, micro-pillola disponibilità sobria.
+   - **Colonna destra (`5`) — Plinth Ritratto `4:5` + Video opzionale:**
+     - Doppia cornice in vetro satinato con retro-plinth leggermente inclinato, ritratto `4:5` (con fallback elegante monogramma `MF` e badge `Brescia Studio`) e didascalia in calce.
+     - Quando in CMS `videoEnabled: true` e `videoUrl` è compilato: compare il trigger discreto `▶ Presentazione · 01:00` (facade leggera), che apre `<dialog>` nativo `16:9`.
 
-2. **Aziende seguite (Elenco editoriale statico, NO marquee):**
-   - Griglia a filetti sottili con 6 aziende reali e relativo settore in tono neutro: `DND Martinelli — Maniglie e ferramenta`, `Altrenotti — Sistemi letto`, `Heltyair — Ventilazione VMC`, `Marmogranito — Settore lapideo`, `Prussiani Engineering — Macchine CNC`, `Intimissimi — Retail & Visual`.
+2. **Aziende seguite (Fascia tipografica statica centrata, NO marquee):**
+   - Riga pulita con i 6 nomi reali separati da `·`: `DND Martinelli · Altrenotti · Heltyair · Marmogranito · Prussiani Engineering · Intimissimi`.
 
-3. **3 Casi Reali di Mestiere e Tenuta (`01`, `02`, `03` — Layout asimmetrico `30/70`):**
-   - **Zero critiche o confronti svalutanti:** ogni banda ha colonna indice a sinistra (numero + cliente + settore) e a destra una lettura asciutta per 3 voci: **Il nodo**, **Il lavoro**, **Perché regge nel tempo**.
+3. **3 Casi Reali di Mestiere (`01`, `02`, `03` — Pannelli vetro `8/4`):**
+   - **Zero critiche o confronti svalutanti:** ogni pannello ha a sinistra categoria, numero/cliente/settore, titolo e sintesi reale; a destra il riquadro *Perché regge nel tempo*.
    - `01 · DND Martinelli` — Coerenza industriale su scala (`20.000+` varianti prodotto gestite con pipeline 3D strutturata).
-   - `02 · Bausola` — Dal campione fisico agli asset digitali (ricostruzione precisa da oggetto reale e misure per dare a marketing e vendite materiale riutilizzabile).
-   - `03 · Heltyair` — Rendere leggibile un prodotto tecnico (configuratore 3D interattivo per spiegare montaggio e manutenzione a installatori e clienti).
+   - `02 · Bausola` — Dal campione fisico al digitale (ricostruzione precisa da campioni fisici, rilievi e foto per grafica, schede tecniche e vendite).
+   - `03 · Heltyair` — Rendere leggibili montaggio e manutenzione di un prodotto tecnico (strumento interattivo 3D per installatori e clienti).
 
-4. **Sezione ponte "Un unico tavolo, strumenti diversi" (`30/70`):**
-   - Spiega in modo naturale che un'azienda manifatturiera ha un flusso vivo (schede, varianti, video, manuali, nuovi strumenti AI) e che avere un'unica persona che capisce sia il prodotto rigoroso sia gli strumenti veloci evita di dover gestire dieci fornitori scollegati. *(Nessuna richiesta commerciale esplicita: pianta il seme della continuità.)*
+4. **Sezione ponte "Un unico tavolo, strumenti diversi" + 3 Pilastri:**
+   - Manifesto editoriale sul flusso vivo dell'azienda e su come convivono 3D rigoroso e strumenti AI in reparto senza tenere dieci fornitori scollegati, accompagnato da 3 riquadri vetro leggeri (`01 Presenza diretta`, `02 Autonomia interna`, `03 Strumento su misura`).
 
 5. **Ultimi 3 Appunti dal campo:**
-   - Lista tipografica scandita da filetti orizzontali: data `tabular-nums`, titolo con micro-spostamento hover, estratto di 1 riga, categoria e dicitura `Video` testuale solo se presente. Nessuna immagine richiesta.
+   - Righe cliccabili in vetro leggero: data `tabular-nums`, tag testuali (con `Video` solo se presente), titolo e estratto di 1 riga. Nessuna immagine richiesta.
 
-6. **Chiusura diretta (senza box grigi):**
-   - Invito semplice al confronto sui problemi operativi reali (`Scrivimi due righe →`), affiancato da email e telefono in chiaro.
+6. **Chiusura con Form Scolpito (`#confronto`):**
+   - Pannello vetro centrato con invito diretto al primo confronto sui nodi operativi reali, form essenziale a 4 campi umani + consenso privacy e recapiti email/telefono in calce.
 
 ---
 

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appunti dal campo — Michele Faccoli</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body data-notes="off">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--champagne"></div>
+    <div class="ambient-orb ambient-orb--silk"></div>
+    <div class="ambient-orb ambient-orb--sand"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-bar">
+        <a class="brand-wrap" href="index.html">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">
+            <span class="brand-name">Michele Faccoli</span>
+            <span class="brand-loc">Brescia · Prodotto, 3D &amp; AI</span>
+          </span>
+        </a>
+
+        <div class="header-right">
+          <nav class="header-nav" aria-label="Navigazione principale">
+            <a href="come-lavoro.html">Come lavoro</a>
+            <a href="appunti.html" aria-current="page">Appunti</a>
+            <a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a>
+          </nav>
+
+          <div class="header-status">
+            <span class="dot-tint" aria-hidden="true"></span>
+            <span>Poche aziende in parallelo</span>
+          </div>
+
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="theme-opt-to-dark">
+              <span aria-hidden="true">&#9790;</span>
+              <span>Scuro</span>
+              <span class="sr-only">Passa al tema scuro</span>
+            </span>
+            <span class="theme-opt-to-light">
+              <span aria-hidden="true">&#9728;</span>
+              <span>Chiaro</span>
+              <span class="sr-only">Passa al tema chiaro</span>
+            </span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-menu-dialog">Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-menu-dialog" closedby="any" aria-labelledby="mobile-menu-title">
+    <div class="dialog-head">
+      <h1 id="mobile-menu-title">Menu</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" autofocus>Chiudi</button>
+      </form>
+    </div>
+    <ul class="dialog-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="come-lavoro.html">Come lavoro</a></li>
+      <li><a href="appunti.html" aria-current="page">Appunti</a></li>
+      <li><a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a></li>
+    </ul>
+    <a class="btn-primary" href="chi-sono-contatti.html#contatto">Parliamo del vostro caso &rarr;</a>
+  </dialog>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="ux-note"><strong>Archivio Appunti · Solo tipografia:</strong> nessuna immagine obbligatoria, pubblicazione veloce da Pages CMS (testo e/o link video).</p>
+        <div class="kicker-row">
+          <span class="dot-tint" aria-hidden="true"></span>
+          <span class="kicker-label">Archivio operativo</span>
+        </div>
+        <h1 class="page-title">Appunti dal campo</h1>
+        <p class="lead" style="max-width:60ch;">
+          Riflessioni brevi su episodi visti in azienda, strumenti testati e note riprese da LinkedIn. Solo ciò che serve, senza articoli riempitivi.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band" style="padding-top:12px;">
+      <div class="wrap">
+        <ul class="notes-glass-list">
+          <li>
+            <a class="note-glass-row" href="appunto-esempio.html">
+              <div class="note-row-main">
+                <time class="note-date tabular" datetime="2026-11-20">20 Nov 2026</time>
+                <div>
+                  <div class="note-tags">
+                    <span>Ufficio &amp; AI</span>
+                    <span>&middot;</span>
+                    <span>Formazione</span>
+                  </div>
+                  <h2 class="note-title">Quando chiedono fuori quello che la grafica può fare in un prompt</h2>
+                  <p class="note-sub">Cosa cambia quando il team interno impara a risolvere al volo le piccole richieste di tutti i giorni invece di aprire ticket esterni.</p>
+                </div>
+              </div>
+              <span class="note-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="note-glass-row" href="appunto-esempio.html">
+              <div class="note-row-main">
+                <time class="note-date tabular" datetime="2026-11-12">12 Nov 2026</time>
+                <div>
+                  <div class="note-tags">
+                    <span class="tag-video">Video</span>
+                    <span>&middot;</span>
+                    <span>Metodo</span>
+                  </div>
+                  <h2 class="note-title">Adattare il problema all'85% della macchina batte il progetto perfetto</h2>
+                  <p class="note-sub">Perché conviene piegare un po' il flusso a ciò che gli strumenti fanno già bene in cinque minuti.</p>
+                </div>
+              </div>
+              <span class="note-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="note-glass-row" href="appunto-esempio.html">
+              <div class="note-row-main">
+                <time class="note-date tabular" datetime="2026-11-04">04 Nov 2026</time>
+                <div>
+                  <div class="note-tags">
+                    <span>Confini</span>
+                  </div>
+                  <h2 class="note-title">Non sono un programmatore, ed è il motivo per cui ti faccio risparmiare</h2>
+                  <p class="note-sub">Come distinguere in mezz'ora un problema da risolvere con strumenti pronti da un lavoro vero per una software house.</p>
+                </div>
+              </div>
+              <span class="note-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="wrap">
+        <div class="glass-cta-panel" style="max-width:100%;">
+          <div class="split-30-70">
+            <div>
+              <span class="kicker-label">Confronto</span>
+            </div>
+            <div>
+              <h2 class="section-title" style="max-width:22ch;margin-bottom:18px;">Vi riconoscete in uno di questi blocchi?</h2>
+              <a class="btn-primary" href="chi-sono-contatti.html#contatto">Scrivimi due righe &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-group">
+          <span>P.IVA 03695740989</span>
+          <span class="footer-sep">&middot;</span>
+          <span>Brescia, Italia</span>
+          <span class="footer-sep">&middot;</span>
+          <a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="tel:+393286191696">+39 328 619 1696</a>
+        </div>
+        <div class="footer-group">
+          <a href="index.html">Home</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="come-lavoro.html">Come lavoro</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="chi-sono-contatti.html#privacy-nota">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <details class="wf-dock">
+    <summary>Prototipo UX</summary>
+    <div class="wf-dock-body">
+      <div class="wf-dock-row">
+        <button type="button" class="wf-dock-btn" id="toggle-notes" aria-pressed="false">Note UX: OFF</button>
+      </div>
+    </div>
+  </details>
+
+  <script src="wireframe.js"></script>
+</body>
+</html>

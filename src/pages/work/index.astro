@@ -25,22 +25,25 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
     <p class="page-lead">{site.workPageLead}</p>
   </section>
 
-  <div class="filter-strip" role="group" aria-label="Filtra lavori per ambito">
-    <button type="button" class="tab-btn" data-filter-group="work" data-filter="all" aria-pressed="true">
-      Tutti<sup>{countAll}</sup>
-    </button>
-    <button type="button" class="tab-btn" data-filter-group="work" data-filter="3d" aria-pressed="false">
-      Sistemi 3D<sup>{count3d}</sup>
-    </button>
-    <button type="button" class="tab-btn" data-filter-group="work" data-filter="video" aria-pressed="false">
-      Video &amp; Motion<sup>{countVideo}</sup>
-    </button>
-    <button type="button" class="tab-btn" data-filter-group="work" data-filter="pipeline" aria-pressed="false">
-      Pipeline &amp; Automazione<sup>{countPipeline}</sup>
-    </button>
-  </div>
+  <search aria-label="Filtra lavori">
+    <div class="filter-strip" role="group" aria-label="Filtra lavori per ambito">
+      <button type="button" class="tab-btn" data-filter-group="work" data-filter="all" aria-pressed="true">
+        Tutti<sup>{countAll}</sup>
+      </button>
+      <button type="button" class="tab-btn" data-filter-group="work" data-filter="3d" aria-pressed="false">
+        Sistemi 3D<sup>{count3d}</sup>
+      </button>
+      <button type="button" class="tab-btn" data-filter-group="work" data-filter="video" aria-pressed="false">
+        Video &amp; Motion<sup>{countVideo}</sup>
+      </button>
+      <button type="button" class="tab-btn" data-filter-group="work" data-filter="pipeline" aria-pressed="false">
+        Pipeline &amp; Automazione<sup>{countPipeline}</sup>
+      </button>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-filter-status="work"></p>
+  </search>
 
-  <section class="archive-group" aria-label="Progetti pubblicati">
+  <section class="archive-group">
     <div class="archive-group__head">
       <span class="meta">Pubblicati</span>
       <span class="meta">01 – {String(publishedWork.length).padStart(2, '0')}</span>
@@ -60,7 +63,7 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
   </section>
 
   {researchWork.length > 0 && (
-    <section class="archive-group" style="padding-top: 0;" aria-label="In ricerca attiva">
+    <section class="archive-group archive-group--compact">
       <div class="archive-group__head">
         <span class="meta">In ricerca attiva</span>
         <span class="meta">01 – {String(researchWork.length).padStart(2, '0')}</span>
@@ -79,4 +82,5 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
       ))}
     </section>
   )}
+  <script>import '../../scripts/filters';</script>
 </BaseLayout>

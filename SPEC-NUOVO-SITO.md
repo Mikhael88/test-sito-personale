@@ -13,11 +13,11 @@
 - **Dominio:** `CNAME` (`michelefaccoli.com`)
 - **Font locali GDPR-safe:** `assets/fonts/funnel-display-*.woff2` e `assets/fonts/funnel-sans-*.woff2` -> spostare in `public/fonts/`
 - **Favicon:** `assets/img/favicon.svg` -> spostare in `public/`
-- **Direzione visiva editoriale industriale (anti-"AI-slop"):**
-  - Griglia asimmetrica `30/70` scandita da filetti sottili (`1px`), con colonna indice/etichetta a sinistra e contenuto a destra.
-  - Tipografia scultorea (`Funnel Display` + `Funnel Sans`), raggi quasi vivi (`2px–4px`), zero card arrotondate tutte uguali, zero griglie a 3 box simmetrici, zero badge pillola decorativi e zero box CTA grigi generici.
-  - Palette carta calda / grafite con contrasti WCAG AA (light `#F6F4EF` / `#141414` / `#3E339B`; dark `#121212` / `#F3F2EE` / `#DDF160` usato solo in modo chirurgico su micro-accenti).
-  - **Eliminare:** Hero 3D (`three.js`/GLB), marquee scorrevoli, card giganti impilate stile Rayo, icone Lottie.
+- **Direzione visiva "Luce & Materia" (da Google Stitch, anti-"AI-slop" generico):**
+  - Minimalismo editoriale + vetro satinato a strati su fondale diffusivo (`#FAF9F6` in light con orb radiali morbide champagne `#E8D9C5` e grigio-blu seta `#D5DCE6`; `#0E1118` notte-ardesia in dark con contrasti WCAG AA).
+  - Tipografia scultorea con font locali GDPR-safe (`Funnel Display` + `Funnel Sans`), gerarchia inchiostri `#040C21` / `#1A2238` (light) e `#F4F3EE` / `#DCE4FF` (dark), raggi calibrati (`6px` chip, `8px` bottoni/input, `14px` righe/header, `24px` pannelli vetro).
+  - Header flottante in vetro satinato, Hero asimmetrico `7/5` con plinth ritratto `4:5` a doppio strato, fascia tipografica statica clienti, 3 schede vetro `8/4` con callout *"Perché regge nel tempo"*, sezione ponte con 3 pilastri, righe vetro essenziali per gli Appunti e form scolpito.
+  - **Eliminare:** Hero 3D (`three.js`/GLB), marquee scorrevoli, card giganti impilate stile Rayo, icone Lottie, CDN esterni (Tailwind/Google Fonts/Material Symbols).
 - **Dati legali, form e analytics:**
   - P.IVA `03695740989` · Email `info@michelefaccoli.com` · Tel `+39 328 619 1696` · Sede `Brescia, Italia`
   - LinkedIn: `https://www.linkedin.com/in/michelefaccoli`

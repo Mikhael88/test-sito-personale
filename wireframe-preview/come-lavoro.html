@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come lavoro — Michele Faccoli</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body data-notes="off">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--champagne"></div>
+    <div class="ambient-orb ambient-orb--silk"></div>
+    <div class="ambient-orb ambient-orb--sand"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-bar">
+        <a class="brand-wrap" href="index.html">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">
+            <span class="brand-name">Michele Faccoli</span>
+            <span class="brand-loc">Brescia · Prodotto, 3D &amp; AI</span>
+          </span>
+        </a>
+
+        <div class="header-right">
+          <nav class="header-nav" aria-label="Navigazione principale">
+            <a href="come-lavoro.html" aria-current="page">Come lavoro</a>
+            <a href="appunti.html">Appunti</a>
+            <a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a>
+          </nav>
+
+          <div class="header-status">
+            <span class="dot-tint" aria-hidden="true"></span>
+            <span>Poche aziende in parallelo</span>
+          </div>
+
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="theme-opt-to-dark">
+              <span aria-hidden="true">&#9790;</span>
+              <span>Scuro</span>
+              <span class="sr-only">Passa al tema scuro</span>
+            </span>
+            <span class="theme-opt-to-light">
+              <span aria-hidden="true">&#9728;</span>
+              <span>Chiaro</span>
+              <span class="sr-only">Passa al tema chiaro</span>
+            </span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-menu-dialog">Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-menu-dialog" closedby="any" aria-labelledby="mobile-menu-title">
+    <div class="dialog-head">
+      <h1 id="mobile-menu-title">Menu</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" autofocus>Chiudi</button>
+      </form>
+    </div>
+    <ul class="dialog-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="come-lavoro.html" aria-current="page">Come lavoro</a></li>
+      <li><a href="appunti.html">Appunti</a></li>
+      <li><a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a></li>
+    </ul>
+    <a class="btn-primary" href="chi-sono-contatti.html#contatto">Parliamo del vostro caso &rarr;</a>
+  </dialog>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="ux-note"><strong>Come lavoro · Pull implicito:</strong> nessuna menzione di formule contrattuali esplicite. L'imprenditore vede da solo perché avere qualcuno dentro ai propri flussi nel tempo risolve ciò che un fornitore esterno non vede.</p>
+        <div class="kicker-row">
+          <span class="dot-tint" aria-hidden="true"></span>
+          <span class="kicker-label">Metodo sul campo</span>
+        </div>
+        <h1 class="page-title">Lavorare accanto ai reparti, non mandare preventivi da fuori.</h1>
+        <p class="lead" style="max-width:60ch;">
+          Chi costruisce prodotti fisici non ha quasi mai bisogno di un altro fornitore distante: ha bisogno che grafica, marketing, ufficio tecnico e nuovi strumenti parlino la stessa lingua sui file veri.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band" style="padding-top:12px;">
+      <div class="wrap">
+        <div class="case-stack">
+          <!-- 01 -->
+          <article class="glass-panel">
+            <div class="split-30-70">
+              <div>
+                <span class="step-badge tabular">01</span>
+                <h2 class="index-title">Perché seguo poche aziende alla volta</h2>
+              </div>
+              <div class="prose">
+                <p>
+                  Per sciogliere davvero i colli di bottiglia in una PMI serve conoscere i codici articolo, le cartelle di rete, il tono dell'azienda e chi siede alle altre scrivanie. È un lavoro che non si improvvisa a raffica su dieci clienti diversi.
+                </p>
+                <p class="muted-copy" style="margin-bottom:0;">
+                  Seguire pochissime realtà in parallelo, tra Brescia, Nord Italia e collaborazione ibrida, permette di stare sui problemi mentre succedono e di rendere autonomo anche il personale interno sulle operazioni di tutti i giorni.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="glass-panel">
+            <div class="split-30-70">
+              <div>
+                <span class="step-badge tabular">02</span>
+                <h2 class="index-title">Dove intervengo nei reparti</h2>
+              </div>
+              <ul class="inner-rows">
+                <li class="inner-row">
+                  <span class="inner-row-label">Grafica &amp; Cataloghi</span>
+                  <div>
+                    <h3 class="inner-row-title">Varianti, impaginati e continuità visiva</h3>
+                    <p class="inner-row-sub">Ridurre i tempi morti tra richiesta commerciale, file 3D o fotografico e uscita di schede, listini e cataloghi.</p>
+                  </div>
+                </li>
+                <li class="inner-row">
+                  <span class="inner-row-label">Marketing &amp; Vendite</span>
+                  <div>
+                    <h3 class="inner-row-title">Materiali chiari per fiera, sito e rete vendita</h3>
+                    <p class="inner-row-sub">Video brevi, visual di prodotto e presentazioni pensate per far capire subito cosa fa il prodotto a chi lo deve vendere o montare.</p>
+                  </div>
+                </li>
+                <li class="inner-row">
+                  <span class="inner-row-label">Ufficio &amp; Affiancamento</span>
+                  <div>
+                    <h3 class="inner-row-title">Uso pratico dell'AI alla scrivania</h3>
+                    <p class="inner-row-sub">Manuali, sintesi tecniche, testi e piccoli adattamenti visivi impostati insieme a chi li usa ogni giorno, così non si dipende dall'esterno per ogni ritocco.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="glass-panel">
+            <div class="split-30-70">
+              <div>
+                <span class="step-badge tabular">03</span>
+                <h2 class="index-title">3D di precisione e strumenti AI</h2>
+              </div>
+              <div class="prose">
+                <p>
+                  Non tutto si fa con l'AI e non tutto richiede settimane di modellazione 3D. La differenza la fa capire in cinque minuti da che parte prendere il problema.
+                </p>
+                <p class="muted-copy" style="margin-bottom:0;">
+                  Quando un'esigenza si risolve bene all'85% adattando leggermente la richiesta a ciò che gli strumenti di oggi fanno in pochi minuti, la si imposta subito e resta in casa vostra. Quando invece servono geometrie fedeli, finiture coerenti e tolleranze di catalogo, entrano quindici anni di mestiere 3D e pipeline strutturate.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="glass-panel">
+            <div class="split-30-70">
+              <div>
+                <span class="step-badge tabular">04</span>
+                <h2 class="index-title">Dove mi fermo</h2>
+              </div>
+              <ul class="inner-rows">
+                <li class="inner-row">
+                  <span class="inner-row-label">Software custom</span>
+                  <div>
+                    <p class="inner-row-sub">Non scrivo gestionali, applicazioni su misura o codice pesante.</p>
+                  </div>
+                </li>
+                <li class="inner-row">
+                  <span class="inner-row-label">ERP &amp; IT</span>
+                  <div>
+                    <p class="inner-row-sub">Non metto mano a ERP, server, reti o infrastruttura informatica aziendale.</p>
+                  </div>
+                </li>
+                <li class="inner-row">
+                  <span class="inner-row-label">Filtro indipendente</span>
+                  <div>
+                    <p class="inner-row-sub">Se un'esigenza richiede davvero una software house te lo dico subito e ti aiuto a capire cosa chiedere senza comprare fuffa.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="glass-cta-panel" style="max-width:100%;">
+            <div class="split-30-70">
+              <div>
+                <span class="step-badge tabular">05</span>
+                <h2 class="index-title">Come si comincia</h2>
+              </div>
+              <div>
+                <p class="lead" style="margin-bottom:12px;">
+                  Si parte da una chiacchierata schietta di venti minuti per capire dove oggi si perde più tempo tra grafica, prodotto e ufficio.
+                </p>
+                <p class="muted-copy" style="margin-bottom:24px;">
+                  Se c'è un punto concreto su cui mettere le mani, ci si siede insieme su quello e si vede subito sul campo come gira il lavoro.
+                </p>
+                <div class="action-row">
+                  <a class="btn-primary" href="chi-sono-contatti.html#contatto">Fissiamo un primo confronto &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-group">
+          <span>P.IVA 03695740989</span>
+          <span class="footer-sep">&middot;</span>
+          <span>Brescia, Italia</span>
+          <span class="footer-sep">&middot;</span>
+          <a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="tel:+393286191696">+39 328 619 1696</a>
+        </div>
+        <div class="footer-group">
+          <a href="index.html">Home</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="appunti.html">Appunti</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="chi-sono-contatti.html#privacy-nota">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <details class="wf-dock">
+    <summary>Prototipo UX</summary>
+    <div class="wf-dock-body">
+      <div class="wf-dock-row">
+        <button type="button" class="wf-dock-btn" id="toggle-notes" aria-pressed="false">Note UX: OFF</button>
+      </div>
+    </div>
+  </details>
+
+  <script src="wireframe.js"></script>
+</body>
+</html>

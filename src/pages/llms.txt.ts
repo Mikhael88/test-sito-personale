@@ -29,8 +29,13 @@ export const GET: APIRoute = async () => {
       (p) => `- [${p.data.title}](https://michelefaccoli.com/blog/${p.id}): ${p.data.excerpt}`
     ),
     '',
-    '## Materiale & Strumenti (GitHub, Workflow, Kit)',
-    ...materials.map((m) => `- ${m.data.title} (${m.data.metaLabel}): ${m.data.excerpt}`),
+    '## Materiale & Strumenti (GitHub)',
+    ...materials.map((m) => {
+      const href = m.data.linkHref.startsWith('http')
+        ? m.data.linkHref
+        : `https://michelefaccoli.com${m.data.linkHref}`;
+      return `- [${m.data.title}](${href}) (${m.data.metaLabel}): ${m.data.excerpt}`;
+    }),
     '',
   ];
 

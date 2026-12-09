@@ -5,7 +5,7 @@ readingTime: 4 min
 category: pipeline
 excerpt: Tre passaggi concreti per passare dalla serie fotografica intorno al pezzo fisico alla nuvola pulita e utilizzabile.
 lead: Come portare una scansione fotografica reale dentro un flusso di lavoro pulito, senza artefatti e con scala affidabile.
-coverImage: /media/blog-gaussian.webp
+coverImage: /media/blog-ricostruzione-scan.webp
 tags:
   - Pipeline
   - Scansione 3D

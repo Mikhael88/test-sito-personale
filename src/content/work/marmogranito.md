@@ -28,7 +28,7 @@ details:
     href: /materiale
 gallery:
   - type: img
-    src: /media/case-marmogranito.webp
+    src: /media/marmogranito-Lucido-Levigato.webp
     alt: Superfici in pietra naturale Marmogranito
   - type: img
     src: /media/case-marmo-render.webp

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi sono &amp; Contatti — Michele Faccoli</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body data-notes="off">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--champagne"></div>
+    <div class="ambient-orb ambient-orb--silk"></div>
+    <div class="ambient-orb ambient-orb--sand"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-bar">
+        <a class="brand-wrap" href="index.html">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">
+            <span class="brand-name">Michele Faccoli</span>
+            <span class="brand-loc">Brescia · Prodotto, 3D &amp; AI</span>
+          </span>
+        </a>
+
+        <div class="header-right">
+          <nav class="header-nav" aria-label="Navigazione principale">
+            <a href="come-lavoro.html">Come lavoro</a>
+            <a href="appunti.html">Appunti</a>
+            <a href="chi-sono-contatti.html" aria-current="page">Chi sono &amp; Contatti</a>
+          </nav>
+
+          <div class="header-status">
+            <span class="dot-tint" aria-hidden="true"></span>
+            <span>Poche aziende in parallelo</span>
+          </div>
+
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="theme-opt-to-dark">
+              <span aria-hidden="true">&#9790;</span>
+              <span>Scuro</span>
+              <span class="sr-only">Passa al tema scuro</span>
+            </span>
+            <span class="theme-opt-to-light">
+              <span aria-hidden="true">&#9728;</span>
+              <span>Chiaro</span>
+              <span class="sr-only">Passa al tema chiaro</span>
+            </span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-menu-dialog">Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-menu-dialog" closedby="any" aria-labelledby="mobile-menu-title">
+    <div class="dialog-head">
+      <h1 id="mobile-menu-title">Menu</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" autofocus>Chiudi</button>
+      </form>
+    </div>
+    <ul class="dialog-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="come-lavoro.html">Come lavoro</a></li>
+      <li><a href="appunti.html">Appunti</a></li>
+      <li><a href="chi-sono-contatti.html" aria-current="page">Chi sono &amp; Contatti</a></li>
+    </ul>
+    <a class="btn-primary" href="#contatto">Scrivimi due righe &rarr;</a>
+  </dialog>
+
+  <main id="main">
+    <section class="hero-section">
+      <div class="wrap">
+        <p class="ux-note"><strong>Chi sono:</strong> percorso da poliglotta digitale + radici Brescia / Nord Italia con plinth ritratto 4:5.</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="kicker-row">
+              <span class="dot-tint" aria-hidden="true"></span>
+              <span class="kicker-label">Chi sono</span>
+            </div>
+            <h1 class="hero-headline">Quindici anni tra prodotto fisico, 3D, media e AI pratica.</h1>
+            <p class="lead hero-lead">
+              Ho iniziato costruendo modelli e immagini tecniche per aziende manifatturiere e arredamento. Negli anni ho attraversato fotografia, video, configuratori interattivi e flussi AI applicati al lavoro di reparto.
+            </p>
+            <p class="hero-subcopy" style="margin-bottom:0;">
+              Questa trasversalità serve a una cosa sola: parlare la stessa lingua di chi progetta, di chi impagina e di chi deve vendere. Opero in presenza tra <strong>Brescia e il Nord Italia</strong> e in modalità ibrida.
+            </p>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-stack">
+              <div class="portrait-plinth-back" aria-hidden="true"></div>
+              <figure class="portrait-card">
+                <div class="portrait-canvas">
+                  <div class="portrait-monogram">
+                    <span class="mark" aria-hidden="true">MF</span>
+                    <p>Ritratto reale 4:5</p>
+                  </div>
+                  <div class="portrait-scrim" aria-hidden="true"></div>
+                  <div class="portrait-badge">Brescia Studio</div>
+                </div>
+                <figcaption class="portrait-caption">
+                  <span>Michele Faccoli · Brescia</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="contatto">
+      <div class="wrap">
+        <p class="ux-note"><strong>Form essenziale FormSubmit:</strong> zero menu preventivi/budget, soli 4 campi umani + consenso privacy.</p>
+        <div class="glass-cta-panel" style="max-width:100%;">
+          <div class="contact-grid-2">
+            <div>
+              <span class="kicker-label" style="display:block;margin-bottom:6px;">Contatti diretti</span>
+              <h2 class="section-title" style="font-size:1.75rem;">Parliamone senza giri di parole</h2>
+              <ul class="contact-direct-list">
+                <li><a class="action-link" href="tel:+393286191696">+39 328 619 1696</a></li>
+                <li><a class="action-link" href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a></li>
+                <li><a class="action-link" href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener noreferrer">linkedin.com/in/michelefaccoli</a></li>
+              </ul>
+              <p class="muted-copy" style="font-size:0.86rem;margin-top:16px;">Rispondo personalmente in giornata.</p>
+            </div>
+
+            <form class="form-stack" id="wf-contact-form">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="f-name">Nome <span class="req">*</span></label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Es. Marco Rossi">
+                </div>
+                <div class="field">
+                  <label for="f-company">Azienda</label>
+                  <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Es. Rossi Meccanica Srl">
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-reply">Email o telefono <span class="req">*</span></label>
+                <input id="f-reply" name="reply" type="text" required placeholder="Dove preferisci essere ricontattato">
+              </div>
+              <div class="field">
+                <label for="f-problem">Dove sentite di perdere più tempo oggi? <span class="req">*</span></label>
+                <textarea id="f-problem" name="message" required placeholder="Anche tre righe vanno benissimo: cataloghi, grafica, video, manuali, AI in ufficio..."></textarea>
+              </div>
+              <label class="checkbox-row" for="f-privacy">
+                <input id="f-privacy" type="checkbox" class="brand-checkbox" required>
+                <span>Ho letto l'<a class="action-link" href="#privacy-nota">informativa privacy (/privacy)</a> e acconsento al contatto.</span>
+              </label>
+              <div>
+                <button type="submit" class="btn-primary">Invia e fissiamo una chiacchierata &rarr;</button>
+              </div>
+              <div id="wf-form-feedback" class="form-feedback is-hidden" tabindex="-1">
+                <strong>Anteprima prototipo:</strong> nessuna email spedita da questo file locale. Nel sito Astro invierà tramite FormSubmit (<code>info@michelefaccoli.com</code>).
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="privacy-nota" style="padding-top:0;">
+      <div class="wrap">
+        <p class="muted-copy" style="font-size:0.86rem;">
+          Nel sito finale saranno attive le pagine dedicate <code>/privacy</code> (informativa GDPR recuperata da <code>privacy.html</code>) e <code>/404</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-group">
+          <span>P.IVA 03695740989</span>
+          <span class="footer-sep">&middot;</span>
+          <span>Brescia, Italia</span>
+          <span class="footer-sep">&middot;</span>
+          <a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="tel:+393286191696">+39 328 619 1696</a>
+        </div>
+        <div class="footer-group">
+          <a href="index.html">Home</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="come-lavoro.html">Come lavoro</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="appunti.html">Appunti</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="#privacy-nota">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <details class="wf-dock">
+    <summary>Prototipo UX</summary>
+    <div class="wf-dock-body">
+      <div class="wf-dock-row">
+        <button type="button" class="wf-dock-btn" id="toggle-notes" aria-pressed="false">Note UX: OFF</button>
+      </div>
+    </div>
+  </details>
+
+  <script src="wireframe.js"></script>
+</body>
+</html>

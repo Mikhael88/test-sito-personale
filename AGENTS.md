@@ -27,8 +27,8 @@ Istruzioni operative per gli agenti AI che lavorano su questo repository.
 4. **Asset e Design System (Anti-AI-Slop):**
    - Font locali GDPR-safe: `Funnel Display` e `Funnel Sans` in `public/fonts/*.woff2`.
    - Favicon e dominio: `public/favicon.svg` e `public/CNAME` (`michelefaccoli.com`).
-   - Estetica editoriale industriale: griglia asimmetrica `30/70` con filetti `1px`, raggi quasi vivi (`2px–4px`), contrasti WCAG AA (light `#F6F4EF` / `#141414` / `#3E339B`; dark `#121212` / `#F3F2EE` / `#DDF160` chirurgico).
-   - **Elementi eliminati / vietati:** Hero 3D (`three.js` / GLB), marquee scorrevoli, animazioni Lottie, card neon o arrotondate ripetitive, griglie a 3 box simmetrici, badge pillola decorativi, menu a tendina budget/preventivatore nel form.
+   - Design system **"Luce & Materia"** (definito in Stitch e validato in `wireframe-preview/`): minimalismo editoriale + pannelli in vetro satinato su fondale diffusivo (`#FAF9F6` + orb champagne/seta in light, `#0E1118` notte-ardesia in dark) con accenti blu notte `#1A2238` (light) / `#DCE4FF` (dark) e contrasti WCAG AA.
+   - **Elementi eliminati / vietati:** Hero 3D (`three.js` / GLB), marquee scorrevoli, animazioni Lottie, card neon o generiche da template SaaS, menu a tendina budget/preventivatore nel form, CDN esterni (Tailwind CDN, Google Fonts CDN, icone esterne).
 5. **Strategia Pull implicita e rispetto clienti attivi (INVIOLABILI):**
    - **Mai chiedere esplicitamente** nel copy pubblico contratti part-time, retainer, giornate fisse a settimana, *"niente lavori spot"* o *"giornata di prova"*. La continuità nel tempo deve emergere come scelta ovvia dell'imprenditore grazie alla scarsità reale (poche aziende seguite in profondità) e alla natura continua dei flussi di lavoro in reparto.
    - **Mai contrapporre** il lavoro svolto con clienti reali (es. DND Martinelli, Bausola, Heltyair) a presunti metodi *"nuovi con l'AI"* che possano sminuire o far apparire superati flussi tuttora attivi. Il ruolo dell'AI va raccontato separatamente in positivo.

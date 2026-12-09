@@ -1,0 +1,93 @@
+@layer reset, base, components, overrides, utilities;
+
+@layer overrides {
+  .contact-honey {
+    display: none;
+  }
+
+  .field input,
+  .field textarea {
+    border-bottom: 1.5px solid #6E6E6A;
+    font-size: max(1rem, 1em);
+    min-block-size: 48px;
+  }
+
+  .field textarea {
+    field-sizing: content;
+    min-block-size: 5.5rem;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+    border-bottom-color: var(--fg);
+  }
+
+  .field-error {
+    display: none;
+    color: #A61C1C;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .contact-form :is(input, textarea):not([type="checkbox"]):is(:user-invalid, .user-invalid-fallback) {
+    border-bottom-color: #A61C1C;
+  }
+
+  .field:has(:is(:user-invalid, .user-invalid-fallback)) .field-error,
+  .field-check:has(:is(:user-invalid, .user-invalid-fallback)) .field-error {
+    display: block;
+  }
+
+  .field-check {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .field-check input {
+    margin-top: 0;
+    margin-block-start: 0.55rem;
+    accent-color: var(--fg);
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .field-check label {
+    flex: 1 1 14rem;
+    min-block-size: 44px;
+    padding-block: 0.5rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .field-check .field-error {
+    flex-basis: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .field input,
+    .field textarea {
+      border-bottom: 2px solid CanvasText;
+    }
+
+    .field input:focus-visible,
+    .field textarea:focus-visible,
+    .field-check input:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    .field-check input {
+      forced-color-adjust: auto;
+    }
+
+    .contact-submit {
+      border: 2px solid ButtonText;
+    }
+  }
+}

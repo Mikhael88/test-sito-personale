@@ -70,8 +70,11 @@ const jsonLd = {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <meta name="text-scale" content="scale">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href={canonicalUrl}>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content={title}>
@@ -79,16 +82,43 @@ const jsonLd = {
   <meta property="og:url" content={canonicalUrl}>
   <meta property="og:image" content={ogImageUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "selector_matches": "[download]" } }
+            ]
+          },
+          "eagerness": "eager"
+        }
+      ],
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "selector_matches": "[download]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
+  <a class="skip-link visually-hidden" href="#main-content">Salta al contenuto</a>
 
   <header class="site-nav" id="site-nav">
     <a class="nav-brand" href="/" aria-label={site.brandName}>
       <span class="nav-brand__short">{site.brandShort}</span><span class="nav-brand__rest">&nbsp;· {site.brandName}</span>
     </a>
 
-    <nav class="nav-links" aria-label="Navigazione principale">
+    <nav class="nav-links" aria-label="Principale">
       <a href="/work" aria-current={activeNav === 'work' ? 'page' : undefined}>Work</a>
       <a href="/about" aria-current={activeNav === 'about' ? 'page' : undefined}>About</a>
       <a href="/blog" aria-current={activeNav === 'blog' ? 'page' : undefined}>Blog</a>
@@ -96,135 +126,17 @@ const jsonLd = {
       <a href="/contatti" aria-current={activeNav === 'contatti' ? 'page' : undefined}>Contatti</a>
     </nav>
 
-    <div class="nav-clock" id="brescia-clock" data-location={site.locationLabel}>
+    <time class="nav-clock" id="brescia-clock" data-location={site.locationLabel}>
       {site.locationLabel} · --:--:--
-    </div>
+    </time>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <slot />
     {!hideFooter && <ClosingFooter site={site} />}
   </main>
 
-  <script is:inline>
-    (() => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const clockEl = document.getElementById('brescia-clock');
-      if (clockEl) {
-        const loc = clockEl.dataset.location || 'BRESCIA, IT';
-        const fmt = new Intl.DateTimeFormat('it-IT', {
-          timeZone: 'Europe/Rome',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        });
-        const tick = () => {
-          clockEl.textContent = `${loc} · ${fmt.format(new Date())}`;
-        };
-        tick();
-        setInterval(tick, 1000);
-      }
-
-      const nav = document.getElementById('site-nav');
-      if (nav) {
-        const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-      }
-
-      const progress = document.getElementById('post-progress');
-      if (progress) {
-        const updateProgress = () => {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-          progress.style.width = `${pct}%`;
-        };
-        updateProgress();
-        window.addEventListener('scroll', updateProgress, { passive: true });
-      }
-
-      document.querySelectorAll('.work-row video').forEach((v) => {
-        const row = v.closest('.work-row');
-        if (!row || reducedMotion) return;
-        row.addEventListener('pointerenter', () => v.play().catch(() => {}));
-        row.addEventListener('pointerleave', () => v.pause());
-      });
-
-      const filterBtns = document.querySelectorAll('[data-filter-group]');
-      let activeVT = null;
-      if (filterBtns.length > 0) {
-        filterBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const group = btn.dataset.filterGroup;
-            const val = btn.dataset.filter;
-            const update = () => {
-              document.querySelectorAll(`[data-filter-group="${group}"]`).forEach((b) => {
-                b.setAttribute('aria-pressed', String(b === btn));
-              });
-              document.querySelectorAll(`[data-item-group="${group}"]`).forEach((el) => {
-                el.hidden = val !== 'all' && el.dataset.cat !== val;
-              });
-            };
-            if (!reducedMotion && typeof document.startViewTransition === 'function') {
-              if (activeVT) activeVT.skipTransition();
-              const vt = document.startViewTransition(update);
-              activeVT = vt;
-              vt.updateCallbackDone.catch(() => {});
-              vt.ready.catch(() => {});
-              vt.finished.catch(() => {}).finally(() => {
-                if (activeVT === vt) activeVT = null;
-              });
-            } else {
-              update();
-            }
-          });
-        });
-      }
-
-      const compStage = document.getElementById('comp-stage');
-      const compRange = document.getElementById('comp-range');
-      const compReadout = document.getElementById('comp-readout');
-      const compPresets = document.querySelectorAll('.comp-preset');
-
-      function setSplit(rawVal) {
-        const val = Math.max(0, Math.min(100, Math.round(Number(rawVal))));
-        if (!compStage) return;
-        compStage.style.setProperty('--split', `${val}%`);
-        if (compRange && Number(compRange.value) !== val) compRange.value = String(val);
-        if (compReadout) compReadout.textContent = `MESH ${val}% · RENDER ${100 - val}%`;
-        compPresets.forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(Number(btn.dataset.split) === val));
-        });
-      }
-
-      if (compRange) compRange.addEventListener('input', (e) => setSplit(e.target.value));
-      if (compStage) {
-        let dragging = false;
-        const updateFromPointer = (clientX) => {
-          const rect = compStage.getBoundingClientRect();
-          if (rect.width <= 0) return;
-          setSplit(((clientX - rect.left) / rect.width) * 100);
-        };
-        compStage.addEventListener('pointerdown', (e) => {
-          dragging = true;
-          compStage.setPointerCapture(e.pointerId);
-          updateFromPointer(e.clientX);
-        });
-        compStage.addEventListener('pointermove', (e) => {
-          if (dragging) updateFromPointer(e.clientX);
-        });
-        compStage.addEventListener('pointerup', () => {
-          dragging = false;
-        });
-        compStage.addEventListener('pointercancel', () => {
-          dragging = false;
-        });
-      }
-      compPresets.forEach((btn) => btn.addEventListener('click', () => setSplit(btn.dataset.split)));
-    })();
-  </script>
-  <script data-goatcounter="https://michelefaccoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>import '../scripts/shell';</script>
+  <script data-goatcounter="https://michelefaccoli.goatcounter.com/count" defer fetchpriority="low" referrerpolicy="strict-origin-when-cross-origin" src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

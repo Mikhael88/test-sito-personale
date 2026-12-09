@@ -13,25 +13,32 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
 ---
 
 <BaseLayout title={about.seoTitle} description={about.seoDescription} activeNav="about" ogImage={about.portraitImage}>
-  <section class="about-hero" aria-label="Profilo">
+  <section class="about-hero">
     <h1 class="about-statement">{about.statement}</h1>
 
     <div class="about-portrait">
       <div class="about-portrait__frame">
-        <img src={about.portraitImage} alt={about.portraitAlt} />
+        <img
+          src={about.portraitImage}
+          alt={about.portraitAlt}
+          width="600"
+          height="820"
+          fetchpriority="high"
+          decoding="async"
+        />
         <a class="about-portrait__tab" href="/work">{about.portraitLinkLabel}</a>
       </div>
       <span class="meta">{about.portraitCaption}</span>
     </div>
   </section>
 
-  <section class="about-details" aria-label="Dettagli e collaborazioni">
+  <section class="about-details">
     <div class="about-prose">
       {about.paragraphs.map((p) => (
         <p>{p}</p>
       ))}
 
-      <div class="about-block" style="padding-top: 16px;">
+      <div class="about-block about-block--spaced">
         <span class="meta">{about.territoryLabel}</span>
         <span>{about.territoryValue}</span>
       </div>
@@ -52,7 +59,7 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
         <ul class="about-list">
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={telHref}>{site.phone}</a></li>
-          <li><a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </div>

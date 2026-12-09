@@ -113,30 +113,6 @@ content:
         label: Sottotitolo pagina Materiale
         type: text
         required: true
-      - name: comparatorTitle
-        label: Etichetta ispettore 3D in chiusura
-        type: string
-        required: true
-      - name: comparatorMeshImage
-        label: Immagine Mesh wireframe (sinistra)
-        type: image
-        required: true
-      - name: comparatorMeshAlt
-        label: Alt immagine Mesh
-        type: string
-        required: true
-      - name: comparatorRenderImage
-        label: Immagine Render finale (destra)
-        type: image
-        required: true
-      - name: comparatorRenderAlt
-        label: Alt immagine Render
-        type: string
-        required: true
-      - name: comparatorCaption
-        label: Didascalia ispettore Mesh / Render
-        type: text
-        required: true
       - name: footerCtaTitle
         label: Titolo invito chiusura (pietra calda)
         type: string
@@ -487,7 +463,7 @@ content:
         type: rich-text
 
   - name: materiale
-    label: Materiale (GitHub, Workflow & Gumroad)
+    label: Materiale (GitHub & Strumenti)
     type: collection
     path: src/content/materiale
     format: yaml-frontmatter

@@ -31,7 +31,7 @@ gallery:
     src: /media/case-heltyair.webp
     alt: Vista esterna e ambientata del sistema VMC Heltyair
   - type: img
-    src: /media/case-heltyair-exploded.webp
+    src: /media/helty-mesh.webp
     alt: Vista esplosa tecnica con separazione per sotto-assiemi
   - type: img
     src: /media/case-heltyair-3d.webp

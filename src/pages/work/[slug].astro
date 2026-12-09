@@ -28,6 +28,7 @@ const { data } = entry;
   <article>
     <div class="cs-grid">
       <aside class="cs-info">
+        <a class="meta post-back" href="/work"><span aria-hidden="true">←</span> Torna a Work</a>
         <h1 class="cs-title">{data.title}</h1>
         <p class="cs-lead">{data.lead}</p>
         <p class="cs-overview">{data.overview}</p>
@@ -55,19 +56,38 @@ const { data } = entry;
       </aside>
 
       <div class="cs-media">
-        {data.gallery.map((item) => (
+        {data.gallery.map((item, idx) => (
           <figure class="cs-shot">
             {item.type === 'video' ? (
-              <video src={item.src} poster={item.poster} controls muted playsinline />
+              <video
+                src={item.src}
+                poster={item.poster}
+                width="1200"
+                height="750"
+                preload="none"
+                aria-label={item.alt}
+                loading={idx > 0 ? 'lazy' : undefined}
+                controls
+                muted
+                playsinline
+              />
             ) : (
-              <img src={item.src} alt={item.alt} />
+              <img
+                src={item.src}
+                alt={item.alt}
+                width="1200"
+                height="750"
+                decoding="async"
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                loading={idx > 0 ? 'lazy' : undefined}
+              />
             )}
           </figure>
         ))}
       </div>
     </div>
 
-    <section class="cs-story" aria-label="Processo e risultati">
+    <section class="cs-story">
       <div class="cs-story-grid">
         {data.story.map((col) => (
           <div class="cs-story-col">
@@ -99,12 +119,19 @@ const { data } = entry;
       <div class="cs-next__stage">
         <h2 class="cs-next__title">{nextEntry.data.title}</h2>
         <div class="cs-next__img">
-          <img src={nextEntry.data.coverImage} alt={`Anteprima ${nextEntry.data.title}`} />
+          <img
+            src={nextEntry.data.coverImage}
+            alt={`Anteprima ${nextEntry.data.title}`}
+            width="760"
+            height="475"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
 
       <div class="cs-next__foot">
-        <span class="meta" style="color: #F2F2F0;">Apri progetto →</span>
+        <span class="meta cs-next__cta">Apri progetto <span aria-hidden="true">→</span></span>
       </div>
     </a>
   </article>

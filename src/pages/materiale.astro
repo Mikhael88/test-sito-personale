@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const siteEntry = await getEntry('pages', 'site');
@@ -12,10 +12,22 @@ const items = (await getCollection('materiale')).sort((a, b) => a.data.order - b
 const featuredItems = items.filter((item) => item.data.featured);
 const listItems = items.filter((item) => !item.data.featured);
 
+const renderedFeatured = await Promise.all(
+  featuredItems.map(async (item) => ({
+    item,
+    hasBody: Boolean(item.body && item.body.trim().length > 0),
+    Content: (await render(item)).Content,
+  }))
+);
+
+const categoryDefs = [
+  { id: 'github', label: 'GitHub', count: items.filter((i) => i.data.category === 'github').length },
+  { id: 'gumroad', label: 'Kit Gumroad', count: items.filter((i) => i.data.category === 'gumroad').length },
+  { id: 'workflow', label: 'Workflow', count: items.filter((i) => i.data.category === 'workflow').length },
+].filter((c) => c.count > 0);
+
+const showFilters = categoryDefs.length > 1;
 const countAll = items.length;
-const countGithub = items.filter((i) => i.data.category === 'github').length;
-const countGumroad = items.filter((i) => i.data.category === 'gumroad').length;
-const countWorkflow = items.filter((i) => i.data.category === 'workflow').length;
 ---
 
 <BaseLayout title={`Materiale · ${site.brandName}`} description={site.materialePageLead} activeNav="materiale">
@@ -25,36 +37,42 @@ const countWorkflow = items.filter((i) => i.data.category === 'workflow').length
     <p class="page-lead">{site.materialePageLead}</p>
   </section>
 
-  <div class="filter-strip" role="group" aria-label="Filtra materiale">
-    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="all" aria-pressed="true">
-      Tutto<sup>{countAll}</sup>
-    </button>
-    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="github" aria-pressed="false">
-      GitHub<sup>{countGithub}</sup>
-    </button>
-    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="gumroad" aria-pressed="false">
-      Kit Gumroad<sup>{countGumroad}</sup>
-    </button>
-    <button type="button" class="tab-btn" data-filter-group="mat" data-filter="workflow" aria-pressed="false">
-      Workflow<sup>{countWorkflow}</sup>
-    </button>
-  </div>
+  {showFilters && (
+    <search aria-label="Filtra materiale">
+      <div class="filter-strip" role="group" aria-label="Filtra materiale">
+        <button type="button" class="tab-btn" data-filter-group="mat" data-filter="all" aria-pressed="true">
+          Tutto<sup>{countAll}</sup>
+        </button>
+        {categoryDefs.map((cat) => (
+          <button type="button" class="tab-btn" data-filter-group="mat" data-filter={cat.id} aria-pressed="false">
+            {cat.label}<sup>{cat.count}</sup>
+          </button>
+        ))}
+      </div>
+      <p class="visually-hidden" role="status" aria-live="polite" data-filter-status="mat"></p>
+    </search>
+  )}
 
-  {featuredItems.length > 0 && (
-    <section class="mat-featured" aria-label="Strumenti in evidenza">
-      {featuredItems.map((item) => (
+  {renderedFeatured.length > 0 && (
+    <section class:list={['mat-featured', { 'mat-featured--single': renderedFeatured.length === 1 }]}>
+      {renderedFeatured.map(({ item, hasBody, Content }) => (
         <article class="mat-card" data-item-group="mat" data-cat={item.data.category}>
           {item.data.coverImage && (
             <div class="mat-card__media">
-              <img src={item.data.coverImage} alt={item.data.title} />
+              <img src={item.data.coverImage} alt={item.data.title} width="960" height="600" loading="lazy" decoding="async" />
             </div>
           )}
           <span class="meta">{item.data.metaLabel} · {item.data.version}</span>
           <h2 class="note-card__title">{item.data.title}</h2>
           {item.data.codeSnippet && (
-            <pre class="mat-code"><code>{item.data.codeSnippet}</code></pre>
+            <pre class="mat-code" tabindex="0" role="region" aria-label={`Comando esempio ${item.data.title}`}><code>{item.data.codeSnippet}</code></pre>
           )}
           <p class="note-card__excerpt">{item.data.excerpt}</p>
+          {hasBody && (
+            <div class="mat-card__body">
+              <Content />
+            </div>
+          )}
           <a
             class="mat-link"
             href={item.data.linkHref}
@@ -69,7 +87,7 @@ const countWorkflow = items.filter((i) => i.data.category === 'workflow').length
   )}
 
   {listItems.length > 0 && (
-    <section class="archive-group" aria-label="Indice completo risorse">
+    <section class="archive-group">
       <div class="archive-group__head">
         <span class="meta">Indice risorse &amp; pipeline</span>
         <span class="meta">01 – {String(listItems.length).padStart(2, '0')}</span>
@@ -89,10 +107,11 @@ const countWorkflow = items.filter((i) => i.data.category === 'workflow').length
             <h3 class="index-row__title">{item.data.title}</h3>
             <p class="index-row__desc">{item.data.excerpt}</p>
           </div>
-          <span class="meta">{item.data.metaLabel}</span>
+          <span class="meta">{item.data.metaLabel} · {item.data.linkLabel}</span>
           <span class="meta index-row__year">{item.data.version}</span>
         </a>
       ))}
     </section>
   )}
+  {showFilters && <script>import '../scripts/filters';</script>}
 </BaseLayout>

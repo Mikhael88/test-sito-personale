@@ -1,0 +1,28 @@
+@layer reset, base, components, overrides, utilities;
+
+@layer overrides {
+  .closing {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 360px;
+  }
+
+  .closing-copy .meta,
+  .contact-col dt {
+    color: #2B2B28;
+  }
+
+  .contact-col a,
+  .closing-copy a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: transparent;
+    border-bottom: 0;
+    transition: text-decoration-color 140ms ease;
+  }
+
+  .contact-col a:hover,
+  .closing-copy a:hover {
+    text-decoration-color: currentColor;
+  }
+}

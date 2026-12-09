@@ -26,15 +26,9 @@
   "blogPageEyebrow": "Appunti dal campo",
   "blogPageTitle": "Come nascono i flussi veri.",
   "blogPageLead": "Ragionamenti, registrazioni di lavorazione e note tecniche su 3D, video di reparto e strumenti AI applicati.",
-  "materialePageEyebrow": "Repository & Risorse",
+  "materialePageEyebrow": "Open Source · GitHub",
   "materialePageTitle": "Materiale di lavoro.",
-  "materialePageLead": "Script pubblicati su GitHub, workflow documentati e pacchetti scaricabili (Gumroad) nati dall'uso quotidiano.",
-  "comparatorTitle": "ISPETTORE 3D · HELTYAIR",
-  "comparatorMeshImage": "/media/helty-mesh.webp",
-  "comparatorMeshAlt": "Geometria wireframe pulita del modulo tecnico Heltyair",
-  "comparatorRenderImage": "/media/helty-render.webp",
-  "comparatorRenderAlt": "Render finale del modulo tecnico Heltyair",
-  "comparatorCaption": "Trascina sul modello per vedere cosa sta sotto: dalla mesh pulita alla resa pronta per manuale, web e vendite.",
+  "materialePageLead": "Strumenti e add-on per Blender nati dall'uso quotidiano in produzione, pubblicati su GitHub.",
   "footerCtaTitle": "Hai un prodotto da far capire meglio?",
   "footerCtaSub": "Raccontami su cosa state lavorando in azienda. Ti dico con franchezza come lo affronterei e quali strumenti servono."
 }

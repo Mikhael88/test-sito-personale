@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michele Faccoli — Prodotto, 3D, Media e AI pratica per PMI</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body data-notes="off">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--champagne"></div>
+    <div class="ambient-orb ambient-orb--silk"></div>
+    <div class="ambient-orb ambient-orb--sand"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-bar">
+        <a class="brand-wrap" href="index.html" aria-current="page">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">
+            <span class="brand-name">Michele Faccoli</span>
+            <span class="brand-loc">Brescia · Prodotto, 3D &amp; AI</span>
+          </span>
+        </a>
+
+        <div class="header-right">
+          <nav class="header-nav" aria-label="Navigazione principale">
+            <a href="come-lavoro.html">Come lavoro</a>
+            <a href="appunti.html">Appunti</a>
+            <a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a>
+          </nav>
+
+          <div class="header-status">
+            <span class="dot-tint" aria-hidden="true"></span>
+            <span>Poche aziende in parallelo</span>
+          </div>
+
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="theme-opt-to-dark">
+              <span aria-hidden="true">&#9790;</span>
+              <span>Scuro</span>
+              <span class="sr-only">Passa al tema scuro</span>
+            </span>
+            <span class="theme-opt-to-light">
+              <span aria-hidden="true">&#9728;</span>
+              <span>Chiaro</span>
+              <span class="sr-only">Passa al tema chiaro</span>
+            </span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-menu-dialog">Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-menu-dialog" closedby="any" aria-labelledby="mobile-menu-title">
+    <div class="dialog-head">
+      <h1 id="mobile-menu-title">Menu</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" autofocus>Chiudi</button>
+      </form>
+    </div>
+    <ul class="dialog-nav-list">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="come-lavoro.html">Come lavoro</a></li>
+      <li><a href="appunti.html">Appunti</a></li>
+      <li><a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a></li>
+    </ul>
+    <a class="btn-primary" href="#confronto">Parliamo del vostro caso &rarr;</a>
+  </dialog>
+
+  <main id="main">
+    <!-- BLOCCO 1: HERO ASIMMETRICO 7/5 ("Luce & Materia") -->
+    <section class="hero-section">
+      <div class="wrap">
+        <p class="ux-note"><strong>Hero Luce &amp; Materia:</strong> griglia 7/5 con fondale diffusivo, zero formule commerciali o contrattuali esplicite, posizionamento schietto e plinth ritratto 4:5 in vetro satinato.</p>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="kicker-row">
+              <span class="dot-tint" aria-hidden="true"></span>
+              <span class="kicker-label">Poliglotta digitale B2B · Brescia &amp; Nord Italia</span>
+            </div>
+
+            <h1 class="hero-headline">
+              Tolgo attrito tra prodotto, grafica, marketing e ufficio.
+            </h1>
+
+            <p class="lead hero-lead">
+              Da quindici anni lavoro dentro aziende che fanno prodotti fisici, tra 3D tecnico, cataloghi, video e nuovi strumenti AI. Non sono un programmatore software e lo dico subito: lavoro fianco a fianco con chi è già in reparto usando ciò che risolve davvero il problema.
+            </p>
+            <p class="hero-subcopy">
+              Seguo pochissime aziende in parallelo tra Brescia, Nord Italia e lavoro ibrido, perché per sbloccare davvero i flussi bisogna conoscere prodotti, archivi e persone dal di dentro.
+            </p>
+
+            <div class="action-row">
+              <a class="btn-primary" href="#confronto">Parliamo del vostro caso</a>
+              <a class="btn-ghost" href="come-lavoro.html">
+                <span>Come lavoro nei reparti</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="availability-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <span>Disponibilità mirata: pochissime aziende seguite in profondità</span>
+            </div>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-stack">
+              <div class="portrait-plinth-back" aria-hidden="true"></div>
+              <figure class="portrait-card">
+                <div class="portrait-canvas">
+                  <div class="portrait-monogram">
+                    <span class="mark" aria-hidden="true">MF</span>
+                    <p>Ritratto reale 4:5 (pronto per scatto editoriale in studio).</p>
+                  </div>
+                  <div class="portrait-scrim" aria-hidden="true"></div>
+                  <div class="portrait-badge">Brescia Studio</div>
+                </div>
+                <figcaption class="portrait-caption">
+                  <span id="hero-media-caption">Ritratto · Brescia</span>
+                  <button type="button" class="btn-glass is-hidden" id="hero-video-trigger">
+                    <span aria-hidden="true">&#9654;</span>
+                    <span>Presentazione · 01:00</span>
+                  </button>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="video-dialog" closedby="any" aria-labelledby="video-dialog-title">
+      <div class="dialog-head">
+        <h1 id="video-dialog-title">Presentazione · 60 secondi</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" autofocus>Chiudi</button>
+        </form>
+      </div>
+      <div class="article-media" style="margin:0;">
+        <div class="article-media-box">
+          <div>
+            <p><strong>Player 16:9 (Facade leggera)</strong></p>
+            <p class="muted-copy" style="font-size:0.9rem;margin-top:6px;">L'embed YouTube/LinkedIn si carica solo dopo il click, zero peso iniziale.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- BLOCCO 2: FASCIA TIPOGRAFICA CLIENTI STORICI -->
+    <section class="clients-strip">
+      <div class="wrap">
+        <p class="ux-note"><strong>Aziende seguite:</strong> fascia tipografica statica (zero marquee), con i nomi reali delle realtà seguite negli anni.</p>
+        <span class="clients-strip-kicker">Aziende e marchi seguiti negli anni</span>
+        <ul class="clients-names">
+          <li>DND Martinelli</li>
+          <li>Altrenotti</li>
+          <li>Heltyair</li>
+          <li>Marmogranito</li>
+          <li>Prussiani Engineering</li>
+          <li>Intimissimi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOCCO 3: 3 STORIE DI MESTIERE (PANNELLI VETRO 8/4, SOLO FATTI REALI) -->
+    <section class="section-band">
+      <div class="wrap">
+        <p class="ux-note"><strong>Storie di mestiere:</strong> pannelli in vetro satinato 8/4 con fatti verificati e riquadro "Perché regge nel tempo", senza confronti svalutanti verso i clienti attivi.</p>
+
+        <div class="section-header">
+          <div class="kicker-row">
+            <span class="dot-tint" aria-hidden="true"></span>
+            <span class="kicker-label">Sul campo</span>
+          </div>
+          <h2 class="section-title">Tre lavori costruiti per reggere nel tempo</h2>
+          <p class="section-sub">
+            Non gallerie da sfogliare ma contesti industriali veri: da cataloghi con decine di migliaia di varianti a prodotti fisici da spiegare sul campo.
+          </p>
+        </div>
+
+        <div class="case-stack">
+          <article class="case-glass-card">
+            <div class="case-card-grid">
+              <div>
+                <div class="case-tags">
+                  <span class="chip-glass">Cataloghi grandi &amp; varianti</span>
+                  <span class="chip-glass chip-glass--soft">Pipeline 3D strutturata</span>
+                </div>
+                <span class="case-meta-line">01 / DND Martinelli · Maniglie e ferramenta</span>
+                <h3 class="case-title">Coerenza industriale su scala di oltre 20.000 immagini a catalogo.</h3>
+                <p class="case-body">
+                  Centinaia di modelli e finiture metalliche da mantenere uniformi tra catalogo, schede e ufficio grafico. Impostazione di una pipeline 3D ordinata su materiali, viste e varianti, integrata nei flussi reali di chi aggiorna la documentazione ogni stagione.
+                </p>
+              </div>
+              <div class="case-outcome-box">
+                <div class="case-outcome-head">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"></path>
+                  </svg>
+                  <span>Perché regge nel tempo</span>
+                </div>
+                <p class="case-outcome-text">
+                  Un sistema ordinato consente di aggiungere nuove finiture e linee senza dover ricostruire ogni volta il lavoro da capo.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-glass-card">
+            <div class="case-card-grid">
+              <div>
+                <div class="case-tags">
+                  <span class="chip-glass">Dal campione fisico al digitale</span>
+                </div>
+                <span class="case-meta-line">02 / Bausola · Ricostruzione da oggetto reale</span>
+                <h3 class="case-title">Dal campione fisico in reparto a una base visiva pronta per vendere.</h3>
+                <p class="case-body">
+                  Prodotti esistenti in azienda ma privi di file digitali puliti utilizzabili da grafica, schede tecniche e forza vendita. Ricostruzione fedele a partire da campioni fisici, rilievi e riferimenti fotografici per dare continuità a ogni reparto.
+                </p>
+              </div>
+              <div class="case-outcome-box">
+                <div class="case-outcome-head">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"></path>
+                  </svg>
+                  <span>Perché regge nel tempo</span>
+                </div>
+                <p class="case-outcome-text">
+                  Ogni nuovo materiale commerciale o tecnico parte da un asset già pronto invece di dover rifotografare l'oggetto ogni mese.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-glass-card">
+            <div class="case-card-grid">
+              <div>
+                <div class="case-tags">
+                  <span class="chip-glass">Configuratore 3D interattivo</span>
+                  <span class="chip-glass chip-glass--soft">Supporto tecnico</span>
+                </div>
+                <span class="case-meta-line">03 / Heltyair · Ventilazione meccanica VMC</span>
+                <h3 class="case-title">Rendere leggibili montaggio e manutenzione di un prodotto tecnico.</h3>
+                <p class="case-body">
+                  Sistemi di ventilazione con passaggi di installazione e componenti interni spesso difficili da trasmettere col solo manuale cartaceo. Realizzazione di uno strumento interattivo 3D per mostrare chiaramente installazione e manutenzione ordinaria.
+                </p>
+              </div>
+              <div class="case-outcome-box">
+                <div class="case-outcome-head">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"></path>
+                  </svg>
+                  <span>Perché regge nel tempo</span>
+                </div>
+                <p class="case-outcome-text">
+                  Riduce i dubbi ricorrenti tra installatori e clienti finali dando al team tecnico un supporto chiaro da mostrare subito.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCCO 4: SEZIONE PONTE PULL IMPLICITO -->
+    <section class="section-band">
+      <div class="wrap">
+        <div class="bridge-wrap">
+          <p class="ux-note"><strong>Sezione ponte:</strong> spiega perché avere un'unica persona dentro ai flussi tra 3D rigoroso e AI di reparto evita dieci fornitori scollegati.</p>
+          <span class="kicker-tint" style="display:block;margin-bottom:14px;">Continuità operativa</span>
+          <h2 class="bridge-statement">
+            Un unico tavolo, strumenti diversi: in un'azienda che produce, il lavoro su cataloghi, schede e media non finisce con una consegna singola.
+          </h2>
+          <p class="bridge-copy">
+            Quando serve precisione geometrica si usa il 3D rigoroso; quando serve velocità su bozze, presentazioni, manuali o adattamenti visivi si usano gli strumenti AI più adatti, insegnandoli anche a chi siede già in ufficio. Avere la stessa testa che conosce il vostro prodotto e attraversa questi strumenti evita di tenere in piedi dieci fornitori scollegati.
+          </p>
+
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-num tabular">01</span>
+              <h3>Presenza diretta</h3>
+              <p>Senza intermediari o passaggi a vuoto: si ragiona direttamente sui file reali di reparto.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num tabular">02</span>
+              <h3>Autonomia interna</h3>
+              <p>Ciò che funziona ogni giorno si imposta insieme a chi è già in ufficio, senza creare dipendenze.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num tabular">03</span>
+              <h3>Strumento su misura</h3>
+              <p>Niente codice custom o ERP: si sceglie ogni volta la strada più corta e affidabile tra 3D, media e AI.</p>
+            </div>
+          </div>
+
+          <a class="btn-ghost" href="come-lavoro.html">
+            <span>Approfondisci come lavoro</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCCO 5: ULTIMI 3 APPUNTI DAL CAMPO -->
+    <section class="section-band">
+      <div class="wrap">
+        <div class="notes-head">
+          <div>
+            <span class="kicker-label" style="display:block;margin-bottom:4px;">Appunti dal campo</span>
+            <h2 class="section-title" style="margin-bottom:0;">Note brevi da reparti reali</h2>
+          </div>
+          <a class="btn-ghost" href="appunti.html">
+            <span>Tutti gli appunti</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <ul class="notes-glass-list">
+          <li>
+            <a class="note-glass-row" href="appunto-esempio.html">
+              <div class="note-row-main">
+                <time class="note-date tabular" datetime="2026-11-20">20 Nov 2026</time>
+                <div>
+                  <div class="note-tags">
+                    <span>Ufficio &amp; AI</span>
+                    <span>&middot;</span>
+                    <span>Formazione</span>
+                  </div>
+                  <h3 class="note-title">Quando chiedono fuori quello che la grafica può fare in un prompt</h3>
+                  <p class="note-sub">Cosa cambia quando il team interno impara a risolvere al volo le piccole richieste di tutti i giorni.</p>
+                </div>
+              </div>
+              <span class="note-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="note-glass-row" href="appunto-esempio.html">
+              <div class="note-row-main">
+                <time class="note-date tabular" datetime="2026-11-12">12 Nov 2026</time>
+                <div>
+                  <div class="note-tags">
+                    <span class="tag-video">Video</span>
+                    <span>&middot;</span>
+                    <span>Metodo</span>
+                  </div>
+                  <h3 class="note-title">Adattare il problema all'85% della macchina batte il progetto perfetto</h3>
+                  <p class="note-sub">Perché conviene piegare un po' il flusso a ciò che gli strumenti fanno già bene in cinque minuti.</p>
+                </div>
+              </div>
+              <span class="note-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="note-glass-row" href="appunto-esempio.html">
+              <div class="note-row-main">
+                <time class="note-date tabular" datetime="2026-11-04">04 Nov 2026</time>
+                <div>
+                  <div class="note-tags">
+                    <span>Confini</span>
+                  </div>
+                  <h3 class="note-title">Non sono un programmatore, ed è il motivo per cui ti faccio risparmiare</h3>
+                  <p class="note-sub">Come distinguere in mezz'ora un problema da risolvere con strumenti pronti da un lavoro vero per una software house.</p>
+                </div>
+              </div>
+              <span class="note-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOCCO 6: CONFRONTO INIZIALE (PANNELLO VETRO SCOLPITO CON FORM ESSENZIALE 4 CAMPI) -->
+    <section class="section-band" id="confronto">
+      <div class="wrap">
+        <p class="ux-note"><strong>Chiusura &amp; Form essenziale:</strong> massimo 4 campi umani, zero menu preventivi/budget, consenso privacy obbligatorio e recapiti diretti in chiaro.</p>
+
+        <div class="glass-cta-panel">
+          <div class="kicker-row">
+            <span class="dot-tint" aria-hidden="true"></span>
+            <span class="kicker-label">Primo confronto</span>
+          </div>
+          <h2 class="section-title" style="max-width:24ch;">
+            Se avete un nodo aperto tra prodotto, grafica e ufficio, guardiamoci dentro insieme.
+          </h2>
+          <p class="lead" style="margin-bottom:26px;">
+            Una prima chiacchierata schietta di venti minuti per capire dove oggi si perde più tempo. Nessun preventivo standard o formula preconfezionata.
+          </p>
+
+          <form class="form-stack" id="wf-contact-form">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-name">Nome <span class="req">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Es. Marco Rossi">
+              </div>
+              <div class="field">
+                <label for="f-company">Azienda</label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Es. Rossi Meccanica Srl">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-reply">Email o telefono <span class="req">*</span></label>
+              <input id="f-reply" name="reply" type="text" required placeholder="Dove preferisci essere ricontattato">
+            </div>
+
+            <div class="field">
+              <label for="f-problem">Dove sentite di perdere più tempo oggi? <span class="req">*</span></label>
+              <textarea id="f-problem" name="message" required placeholder="Anche tre righe vanno benissimo: cataloghi, grafica, video, manuali, AI in ufficio..."></textarea>
+            </div>
+
+            <label class="checkbox-row" for="f-privacy">
+              <input id="f-privacy" type="checkbox" class="brand-checkbox" required>
+              <span>Ho letto l'<a class="action-link" href="chi-sono-contatti.html#privacy-nota">informativa privacy (/privacy)</a> e acconsento al contatto.</span>
+            </label>
+
+            <div>
+              <button type="submit" class="btn-primary" style="width:100%;">Scrivimi due righe &rarr;</button>
+            </div>
+
+            <div id="wf-form-feedback" class="form-feedback is-hidden" tabindex="-1">
+              <strong>Anteprima prototipo:</strong> nessuna email spedita da questo file locale. Nel sito Astro invierà tramite FormSubmit (<code>info@michelefaccoli.com</code>).
+            </div>
+          </form>
+
+          <div class="direct-contacts-strip">
+            <span>Preferisci un contatto diretto?</span>
+            <div class="footer-group">
+              <a class="action-link" href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a>
+              <span class="footer-sep">&middot;</span>
+              <a class="action-link" href="tel:+393286191696">+39 328 619 1696</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-group">
+          <span>P.IVA 03695740989</span>
+          <span class="footer-sep">&middot;</span>
+          <span>Brescia, Italia</span>
+          <span class="footer-sep">&middot;</span>
+          <a href="mailto:info@michelefaccoli.com">info@michelefaccoli.com</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="tel:+393286191696">+39 328 619 1696</a>
+        </div>
+        <div class="footer-group">
+          <a href="come-lavoro.html">Come lavoro</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="appunti.html">Appunti</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="chi-sono-contatti.html">Chi sono &amp; Contatti</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="https://www.linkedin.com/in/michelefaccoli" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="footer-sep">&middot;</span>
+          <a href="chi-sono-contatti.html#privacy-nota">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MICRO-DOCK PROTOTIPO -->
+  <details class="wf-dock">
+    <summary>Prototipo UX</summary>
+    <div class="wf-dock-body">
+      <div class="wf-dock-row">
+        <button type="button" class="wf-dock-btn" id="toggle-notes" aria-pressed="false">Note UX: OFF</button>
+      </div>
+      <div class="wf-dock-row">
+        <button type="button" class="wf-dock-btn" data-hero-mode="photo" aria-pressed="true">Hero: Solo Foto</button>
+        <button type="button" class="wf-dock-btn" data-hero-mode="video" aria-pressed="false">Hero: Foto + Video 60s</button>
+      </div>
+    </div>
+  </details>
+
+  <script src="wireframe.js"></script>
+</body>
+</html>
