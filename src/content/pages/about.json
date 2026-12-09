@@ -7,7 +7,7 @@
   "portraitCaption": "Laboratorio · Brescia, IT",
   "portraitLinkLabel": "Vedi i lavori ↗",
   "paragraphs": [
-    "Non sono un programmatore software e lo dichiaro subito come valore di onestà. Lavoro come poliglotta digitale a contatto con uffici tecnici, marketing e produzione per risolvere colli di bottiglia concreti usando gli strumenti più adatti già esistenti.",
+    "Da sempre la figura tra programmatori e artisti, tra imprenditori e venditori. Lavoro come poliglotta digitale a contatto con uffici tecnici, marketing e produzione per risolvere colli di bottiglia concreti usando gli strumenti più adatti già esistenti o realizzandoli ad hoc.",
     "Ogni prodotto fisico, catalogo o materiale cambia di continuo dentro l'azienda: seguire poche realtà alla volta permette di conoscerne davvero gli archivi, i file CAD, i campioni sul banco e le persone che poi quegli asset devono usarli ogni giorno.",
     "In parallelo testo pipeline 3D, Gaussian Splatting, script Blender e flussi AI applicati, pubblicando qui dentro appunti, registrazioni e strumenti scaricabili."
   ],
@@ -23,11 +23,12 @@
   "clientsTitle": "Aziende seguite",
   "clients": [
     "DND Martinelli",
-    "Heltyair",
-    "Bausola",
-    "Marmogranito",
+    "Cosmo Srl",
+    "Rizzoli Cucine",
     "Altrenotti",
-    "Prussiani Engineering",
+    "Bausola",
+    "Heltyair",
+    "Marmogranito",
     "Intimissimi"
   ]
 }
