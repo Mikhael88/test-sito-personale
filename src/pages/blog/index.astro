@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { editMedia, editText, renderTextHtml } from '../../editor/attrs';
 
 const siteEntry = await getEntry('pages', 'site');
 if (!siteEntry) {
@@ -12,10 +13,14 @@ const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
+const categoryDefs = [
+  { id: 'pipeline', label: 'Pipeline', count: posts.filter((p) => p.data.category === 'pipeline').length },
+  { id: 'video', label: 'Video', count: posts.filter((p) => p.data.category === 'video').length },
+  { id: 'metodo', label: 'Metodo', count: posts.filter((p) => p.data.category === 'metodo').length },
+].filter((c) => c.count > 0);
+
+const showFilters = categoryDefs.length > 1;
 const countAll = posts.length;
-const countPipeline = posts.filter((p) => p.data.category === 'pipeline').length;
-const countVideo = posts.filter((p) => p.data.category === 'video').length;
-const countMetodo = posts.filter((p) => p.data.category === 'metodo').length;
 
 const dateFmt = new Intl.DateTimeFormat('it-IT', {
   day: 'numeric',
@@ -26,46 +31,64 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
 
 <BaseLayout title={`Blog · ${site.brandName}`} description={site.blogPageLead} activeNav="blog">
   <section class="page-intro">
-    <span class="meta meta--wide">{site.blogPageEyebrow}</span>
-    <h1 class="page-title-xl">{site.blogPageTitle}</h1>
-    <p class="page-lead">{site.blogPageLead}</p>
+    <span
+      class="meta meta--wide"
+      {...editText('pages/site.json', 'blogPageEyebrow', 'text', 'blog.eyebrow')}
+      set:html={renderTextHtml(site.blogPageEyebrow, 'blog.eyebrow')}
+    />
+    <h1
+      class="page-title-xl"
+      {...editText('pages/site.json', 'blogPageTitle', 'text', 'blog.title')}
+      set:html={renderTextHtml(site.blogPageTitle, 'blog.title')}
+    />
+    <p
+      class="page-lead"
+      {...editText('pages/site.json', 'blogPageLead', 'text', 'blog.lead')}
+      set:html={renderTextHtml(site.blogPageLead, 'blog.lead')}
+    />
   </section>
 
-  <search aria-label="Filtra articoli">
-    <div class="filter-strip" role="group" aria-label="Filtra articoli">
-      <button type="button" class="tab-btn" data-filter-group="blog" data-filter="all" aria-pressed="true">
-        Tutti<sup>{countAll}</sup>
-      </button>
-      <button type="button" class="tab-btn" data-filter-group="blog" data-filter="pipeline" aria-pressed="false">
-        Pipeline<sup>{countPipeline}</sup>
-      </button>
-      <button type="button" class="tab-btn" data-filter-group="blog" data-filter="video" aria-pressed="false">
-        Video<sup>{countVideo}</sup>
-      </button>
-      <button type="button" class="tab-btn" data-filter-group="blog" data-filter="metodo" aria-pressed="false">
-        Metodo<sup>{countMetodo}</sup>
-      </button>
-    </div>
-    <p class="visually-hidden" role="status" aria-live="polite" data-filter-status="blog"></p>
-  </search>
+  {showFilters && (
+    <search aria-label="Filtra articoli">
+      <div class="filter-strip" role="group" aria-label="Filtra articoli">
+        <button type="button" class="tab-btn" data-filter-group="blog" data-filter="all" aria-pressed="true">
+          Tutti<sup>{countAll}</sup>
+        </button>
+        {categoryDefs.map((cat) => (
+          <button type="button" class="tab-btn" data-filter-group="blog" data-filter={cat.id} aria-pressed="false">
+            {cat.label}<sup>{cat.count}</sup>
+          </button>
+        ))}
+      </div>
+      <p class="visually-hidden" role="status" aria-live="polite" data-filter-status="blog"></p>
+    </search>
+  )}
 
   <section class="notes-grid">
     {posts.map((post) => (
       <a class="note-card" href={`/blog/${post.id}`} data-item-group="blog" data-cat={post.data.category}>
         {post.data.coverImage ? (
-          <div class="note-card__media">
+          <div class="note-card__media" {...editMedia(`blog/${post.id}.md`, 'coverImage', 'image')}>
             <img src={post.data.coverImage} alt={post.data.title} width="960" height="600" loading="lazy" decoding="async" />
           </div>
         ) : (
           <div class="note-card__quote">
             <span class="meta">Solo testo</span>
-            <blockquote>«{post.data.lead}»</blockquote>
+            <blockquote>«<span {...editText(`blog/${post.id}.md`, 'lead', 'text', `blog.list.${post.id}.lead`)} set:html={renderTextHtml(post.data.lead, `blog.list.${post.id}.lead`)} />»</blockquote>
             <span class="meta">Leggi appunto <span aria-hidden="true">→</span></span>
           </div>
         )}
-        <span class="meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{dateFmt.format(post.data.date)}</time> · {post.data.readingTime}</span>
-        <h2 class="note-card__title">{post.data.title}</h2>
-        <p class="note-card__excerpt">{post.data.excerpt}</p>
+        <span class="meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{dateFmt.format(post.data.date)}</time> · <span {...editText(`blog/${post.id}.md`, 'readingTime', 'text', `blog.list.${post.id}.readingTime`)}>{post.data.readingTime}</span></span>
+        <h2
+          class="note-card__title"
+          {...editText(`blog/${post.id}.md`, 'title', 'text', `blog.list.${post.id}.title`)}
+          set:html={renderTextHtml(post.data.title, `blog.list.${post.id}.title`)}
+        />
+        <p
+          class="note-card__excerpt"
+          {...editText(`blog/${post.id}.md`, 'excerpt', 'text', `blog.list.${post.id}.excerpt`)}
+          set:html={renderTextHtml(post.data.excerpt, `blog.list.${post.id}.excerpt`)}
+        />
         {post.data.tags.length > 0 && (
           <div class="note-tags">
             {post.data.tags.map((tag) => (
@@ -76,5 +99,5 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
       </a>
     ))}
   </section>
-  <script>import '../../scripts/filters';</script>
+  {showFilters && <script>import '../../scripts/filters';</script>}
 </BaseLayout>

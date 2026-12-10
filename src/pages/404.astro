@@ -6,7 +6,12 @@ const siteEntry = await getEntry('pages', 'site');
 const brandName = siteEntry?.data.brandName ?? 'Michele Faccoli';
 ---
 
-<BaseLayout title={`Pagina non trovata · ${brandName}`} hideFooter={true}>
+<BaseLayout
+  title={`Pagina non trovata · ${brandName}`}
+  description="La pagina richiesta non esiste o è stata spostata su michelefaccoli.com."
+  hideFooter={true}
+  noindex={true}
+>
   <section class="notfound-wrap">
     <span class="meta">Errore 404</span>
     <h1 class="page-title-xl">Pagina non trovata.</h1>

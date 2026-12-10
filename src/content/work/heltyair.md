@@ -8,7 +8,7 @@ sector: Climatizzazione
 tagsLine: 3D Tecnico · Esplosi · Visual
 year: "2025"
 accentColor: "#4E7FA6"
-excerpt: Ricostruzione 3D ed esplosi tecnici per spiegare la ventilazione meccanica dentro e fuori senza manuali.
+excerpt: Configuratore 3D Realtime per illustrare funzione, montaggio e manutenzione del sistema Flow 40 a utenti e montatori.
 lead: Rendere leggibile un sistema di ventilazione meccanica dentro e fuori, dall’assieme CAD all’esploso interattivo.
 overview: Ricostruzione e alleggerimento del modello meccanico originale per raccontare flussi d’aria, filtrazione e componenti interni senza manuali cartacei.
 coverImage: /media/case-heltyair.webp

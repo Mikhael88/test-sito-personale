@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { editMedia, editText, renderTextHtml } from '../../editor/attrs';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog')).sort(
@@ -25,6 +26,53 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
   month: 'long',
   year: 'numeric',
 });
+
+const postUrl = new URL(`/blog/${entry.id}/`, Astro.site).toString();
+const coverUrl = new URL(entry.data.coverImage ?? '/media/case-heltyair.webp', Astro.site).toString();
+const isoDate = entry.data.date.toISOString();
+
+const extraJsonLd = [
+  {
+    '@type': 'BlogPosting',
+    headline: entry.data.title,
+    description: entry.data.excerpt,
+    datePublished: isoDate,
+    dateModified: isoDate,
+    inLanguage: 'it-IT',
+    url: postUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': postUrl,
+    },
+    image: coverUrl,
+    keywords: entry.data.tags,
+    author: { '@id': 'https://michelefaccoli.com/#person' },
+    publisher: { '@id': 'https://michelefaccoli.com/#person' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://michelefaccoli.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: 'https://michelefaccoli.com/blog/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: entry.data.title,
+        item: postUrl,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -32,6 +80,9 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
   description={entry.data.excerpt}
   activeNav="blog"
   ogImage={entry.data.coverImage ?? '/media/case-heltyair.webp'}
+  ogType="article"
+  publishedTime={isoDate}
+  extraJsonLd={extraJsonLd}
 >
   <div class="post-progress" id="post-progress" aria-hidden="true"></div>
 
@@ -39,15 +90,30 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
     <header class="post-head">
       <a class="meta post-back" href="/blog"><span aria-hidden="true">←</span> Torna a Blog</a>
       <span class="meta">
-        <time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateFmt.format(entry.data.date)}</time> · {entry.data.readingTime} · {entry.data.category}
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateFmt.format(entry.data.date)}</time> · <span {...editText(`blog/${entry.id}.md`, 'readingTime', 'text', `blog.${entry.id}.readingTime`)}>{entry.data.readingTime}</span> · {entry.data.category}
       </span>
-      <h1 class="post-title">{entry.data.title}</h1>
-      <p class="post-lead">{entry.data.lead}</p>
+      <h1
+        class="post-title"
+        {...editText(`blog/${entry.id}.md`, 'title', 'text', `blog.${entry.id}.title`)}
+        set:html={renderTextHtml(entry.data.title, `blog.${entry.id}.title`)}
+      />
+      <p
+        class="post-lead"
+        {...editText(`blog/${entry.id}.md`, 'lead', 'text', `blog.${entry.id}.lead`)}
+        set:html={renderTextHtml(entry.data.lead, `blog.${entry.id}.lead`)}
+      />
     </header>
 
     {(entry.data.coverVideo || entry.data.coverImage) && (
       <div class="post-cover">
-        <div class="post-cover__frame">
+        <div
+          class="post-cover__frame"
+          {...editMedia(
+            `blog/${entry.id}.md`,
+            'coverImage',
+            entry.data.coverVideo ? 'video-poster' : 'image'
+          )}
+        >
           {entry.data.coverVideo ? (
             <video
               src={entry.data.coverVideo}
@@ -74,7 +140,7 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
       </div>
     )}
 
-    <div class="post-prose">
+    <div class="post-prose" {...editText(`blog/${entry.id}.md`, '__body', 'markdown', `blog.${entry.id}.body`)}>
       <Content />
     </div>
 

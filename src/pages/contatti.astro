@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/contatti.css';
+import { editText, renderTextHtml } from '../editor/attrs';
 
 const siteEntry = await getEntry('pages', 'site');
 const contactEntry = await getEntry('contactPage', 'contatti');
@@ -21,8 +22,17 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
 >
   <section class="contact-split" aria-labelledby="contact-heading">
     <div class="contact-left">
-      <h1 id="contact-heading" class="contact-title">{contact.title}</h1>
-      <p class="contact-note">{contact.note}</p>
+      <h1
+        id="contact-heading"
+        class="contact-title"
+        {...editText('pages/contatti.json', 'title', 'text', 'contatti.title')}
+        set:html={renderTextHtml(contact.title, 'contatti.title')}
+      />
+      <p
+        class="contact-note"
+        {...editText('pages/contatti.json', 'note', 'text', 'contatti.note')}
+        set:html={renderTextHtml(contact.note, 'contatti.note')}
+      />
     </div>
 
     <form class="contact-form" action={contact.formAction} method="POST">
@@ -30,7 +40,12 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       <input type="hidden" name="_subject" value="Nuovo contatto da michelefaccoli.com">
 
       <div class="field">
-        <label class="meta" for="contact-name">{contact.labelName}</label>
+        <label
+          class="meta"
+          for="contact-name"
+          {...editText('pages/contatti.json', 'labelName', 'text', 'contatti.labelName')}
+          set:html={renderTextHtml(contact.labelName, 'contatti.labelName')}
+        />
         <input
           id="contact-name"
           type="text"
@@ -45,7 +60,12 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       </div>
 
       <div class="field">
-        <label class="meta" for="contact-company">{contact.labelCompany}</label>
+        <label
+          class="meta"
+          for="contact-company"
+          {...editText('pages/contatti.json', 'labelCompany', 'text', 'contatti.labelCompany')}
+          set:html={renderTextHtml(contact.labelCompany, 'contatti.labelCompany')}
+        />
         <input
           id="contact-company"
           type="text"
@@ -57,7 +77,12 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       </div>
 
       <div class="field">
-        <label class="meta" for="contact-reply">{contact.labelContact}</label>
+        <label
+          class="meta"
+          for="contact-reply"
+          {...editText('pages/contatti.json', 'labelContact', 'text', 'contatti.labelContact')}
+          set:html={renderTextHtml(contact.labelContact, 'contatti.labelContact')}
+        />
         <input
           id="contact-reply"
           type="text"
@@ -76,7 +101,12 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       </div>
 
       <div class="field">
-        <label class="meta" for="contact-message">{contact.labelMessage}</label>
+        <label
+          class="meta"
+          for="contact-message"
+          {...editText('pages/contatti.json', 'labelMessage', 'text', 'contatti.labelMessage')}
+          set:html={renderTextHtml(contact.labelMessage, 'contatti.labelMessage')}
+        />
         <textarea
           id="contact-message"
           name="message"
@@ -97,27 +127,39 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
           data-error="err-privacy"
         >
         <label for="contact-privacy">
-          {contact.privacyText}{' '}
+          <span
+            {...editText('pages/contatti.json', 'privacyText', 'text', 'contatti.privacyText')}
+            set:html={renderTextHtml(contact.privacyText, 'contatti.privacyText')}
+          />{' '}
           <a href="/privacy">Leggi informativa privacy</a>.
         </label>
         <span id="err-privacy" class="field-error">Conferma la presa visione dell'informativa privacy.</span>
       </div>
 
-      <button type="submit" class="contact-submit">{contact.submitLabel}</button>
+      <button
+        type="submit"
+        class="contact-submit"
+        {...editText('pages/contatti.json', 'submitLabel', 'text', 'contatti.submitLabel')}
+        set:html={renderTextHtml(contact.submitLabel, 'contatti.submitLabel')}
+      />
     </form>
   </section>
 
   <section class="contact-band">
     <div>
-      <p class="contact-band__big">{contact.bandBig}</p>
+      <p
+        class="contact-band__big"
+        {...editText('pages/contatti.json', 'bandBig', 'text', 'contatti.bandBig')}
+        set:html={renderTextHtml(contact.bandBig, 'contatti.bandBig')}
+      />
     </div>
 
     <div class="about-block">
       <span class="meta">Recapiti diretti</span>
       <ul class="about-list">
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a href={telHref}>{site.phone}</a></li>
-        <li>{site.cityCountry} · P.IVA {site.vatNumber}</li>
+        <li><a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'contatti.email')}>{site.email}</a></li>
+        <li><a href={telHref} {...editText('pages/site.json', 'phone', 'text', 'contatti.phone')}>{site.phone}</a></li>
+        <li><span {...editText('pages/site.json', 'cityCountry', 'text', 'contatti.cityCountry')}>{site.cityCountry}</span> · P.IVA {site.vatNumber}</li>
       </ul>
     </div>
 

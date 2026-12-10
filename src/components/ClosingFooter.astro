@@ -1,5 +1,6 @@
 ---
 import '../styles/closing-footer.css';
+import { editText, renderTextHtml } from '../editor/attrs';
 
 interface SiteData {
   brandName: string;
@@ -25,23 +26,31 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
   <div class="closing-main">
     <a class="closing-cta" href="/contatti">
       <div class="closing-cta__top">
-        <h2 class="closing-big">{site.footerCtaTitle}</h2>
+        <h2
+          class="closing-big"
+          {...editText('pages/site.json', 'footerCtaTitle', 'text', 'footer.ctaTitle')}
+          set:html={renderTextHtml(site.footerCtaTitle, 'footer.ctaTitle')}
+        />
         <svg class="closing-arrow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <path d="M14 50L50 14M50 14H20M50 14V44" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
         </svg>
       </div>
-      <p class="closing-sub">{site.footerCtaSub}</p>
+      <p
+        class="closing-sub"
+        {...editText('pages/site.json', 'footerCtaSub', 'text', 'footer.ctaSub')}
+        set:html={renderTextHtml(site.footerCtaSub, 'footer.ctaSub')}
+      />
     </a>
 
     <div>
       <dl class="closing-contacts">
         <div class="contact-col">
           <dt class="meta">Email</dt>
-          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dd><a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'footer.email')}>{site.email}</a></dd>
         </div>
         <div class="contact-col">
           <dt class="meta">Telefono</dt>
-          <dd><a href={telHref}>{site.phone}</a></dd>
+          <dd><a href={telHref} {...editText('pages/site.json', 'phone', 'text', 'footer.phone')}>{site.phone}</a></dd>
         </div>
         <div class="contact-col">
           <dt class="meta">Rete &amp; Codice</dt>
@@ -52,7 +61,7 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
         </div>
         <div class="contact-col">
           <dt class="meta">Sede</dt>
-          <dd>{site.cityCountry}</dd>
+          <dd {...editText('pages/site.json', 'cityCountry', 'text', 'footer.cityCountry')}>{site.cityCountry}</dd>
         </div>
       </dl>
 

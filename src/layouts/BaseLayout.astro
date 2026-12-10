@@ -1,7 +1,11 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { getEntry } from 'astro:content';
 import '../styles/site.css';
 import ClosingFooter from '../components/ClosingFooter.astro';
+import stylesData from '../content/pages/styles.json';
+import { buildStyleOverridesCss, type StyleOverridesMap } from '../editor/styles-runtime';
 
 interface Props {
   title?: string;
@@ -9,6 +13,10 @@ interface Props {
   activeNav?: 'work' | 'about' | 'blog' | 'materiale' | 'contatti';
   hideFooter?: boolean;
   ogImage?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
 const siteEntry = await getEntry('pages', 'site');
@@ -16,6 +24,8 @@ if (!siteEntry) {
   throw new Error('Contenuto src/content/pages/site.json mancante.');
 }
 const site = siteEntry.data;
+const aboutEntry = await getEntry('aboutPage', 'about');
+const knowsAbout = aboutEntry?.data.areas ?? [];
 
 const {
   title = site.siteTitle,
@@ -23,21 +33,38 @@ const {
   activeNav,
   hideFooter = false,
   ogImage = '/media/case-heltyair.webp',
+  noindex = false,
+  ogType = 'website',
+  publishedTime,
+  extraJsonLd = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL(ogImage, Astro.site).toString();
+
+let activeStyles = stylesData as StyleOverridesMap;
+if (import.meta.env.DEV) {
+  try {
+    const devStylesPath = path.resolve(process.cwd(), 'src/content/pages/styles.json');
+    activeStyles = JSON.parse(fs.readFileSync(devStylesPath, 'utf8')) as StyleOverridesMap;
+  } catch {
+    activeStyles = {};
+  }
+}
+const overrideCss = buildStyleOverridesCss(activeStyles);
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
+      '@id': 'https://michelefaccoli.com/#person',
       name: site.brandName,
       url: 'https://michelefaccoli.com',
       email: site.email,
       telephone: site.phone,
       jobTitle: 'Poliglotta digitale per PMI manifatturiere e B2B',
+      ...(knowsAbout.length > 0 ? { knowsAbout } : {}),
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Brescia',
@@ -47,11 +74,14 @@ const jsonLd = {
     },
     {
       '@type': 'ProfessionalService',
+      '@id': 'https://michelefaccoli.com/#business',
       name: `${site.brandName} · Prodotto, 3D & AI`,
       url: 'https://michelefaccoli.com',
       email: site.email,
       telephone: site.phone,
       taxID: site.vatNumber,
+      founder: { '@id': 'https://michelefaccoli.com/#person' },
+      provider: { '@id': 'https://michelefaccoli.com/#person' },
       areaServed: ['Brescia', 'Lombardia', 'Nord Italia'],
       address: {
         '@type': 'PostalAddress',
@@ -59,6 +89,16 @@ const jsonLd = {
         addressCountry: 'IT',
       },
     },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://michelefaccoli.com/#website',
+      url: 'https://michelefaccoli.com/',
+      name: site.brandName,
+      description: site.siteDescription,
+      inLanguage: 'it-IT',
+      publisher: { '@id': 'https://michelefaccoli.com/#person' },
+    },
+    ...extraJsonLd,
   ],
 };
 ---
@@ -72,15 +112,28 @@ const jsonLd = {
   <meta name="description" content={description}>
   <meta name="text-scale" content="scale">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="canonical" href={canonicalUrl}>
+  {noindex ? (
+    <meta name="robots" content="noindex, follow">
+  ) : (
+    <link rel="canonical" href={canonicalUrl}>
+  )}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:site_name" content={site.brandName}>
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
-  <meta property="og:url" content={canonicalUrl}>
+  {!noindex && <meta property="og:url" content={canonicalUrl}>}
   <meta property="og:image" content={ogImageUrl}>
+  {ogType === 'article' && publishedTime && (
+    <meta property="article:published_time" content={publishedTime}>
+  )}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImageUrl}>
+  {overrideCss && <style id="mf-style-overrides" set:html={overrideCss} />}
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script type="speculationrules">
     {

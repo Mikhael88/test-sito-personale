@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { editMedia, editText, renderLinesHtml, renderTextHtml, styleBox } from '../editor/attrs';
 
 const siteEntry = await getEntry('pages', 'site');
 if (!siteEntry) {
@@ -16,19 +17,25 @@ const featuredWork = allWork
 
 <BaseLayout title={site.siteTitle} description={site.siteDescription}>
   <section class="hero">
-    <h1 class="hero-headline">
-      {site.heroLines.map((line, i) => (
-        <>
-          {line}
-          {i < site.heroLines.length - 1 && <br />}
-        </>
-      ))}
-    </h1>
+    <h1
+      class="hero-headline"
+      {...editText('pages/site.json', 'heroLines', 'lines', 'home.heroLines')}
+      set:html={renderLinesHtml(site.heroLines, 'home.heroLines')}
+    />
 
-    <p class="hero-bio">
-      {site.heroBioLead}
-      <strong>{site.heroBioHighlight}</strong>
-      {site.heroBioTail}
+    <p class="hero-bio" {...styleBox('home.heroBio')}>
+      <span
+        {...editText('pages/site.json', 'heroBioLead', 'text', 'home.heroBioLead', 'home.heroBio')}
+        set:html={renderTextHtml(site.heroBioLead.trim(), 'home.heroBioLead')}
+      />{' '}
+      <strong
+        {...editText('pages/site.json', 'heroBioHighlight', 'text', 'home.heroBioHighlight', 'home.heroBio')}
+        set:html={renderTextHtml(site.heroBioHighlight.trim(), 'home.heroBioHighlight')}
+      />{' '}
+      <span
+        {...editText('pages/site.json', 'heroBioTail', 'text', 'home.heroBioTail', 'home.heroBio')}
+        set:html={renderTextHtml(site.heroBioTail.trim(), 'home.heroBioTail')}
+      />
     </p>
   </section>
 
@@ -45,16 +52,31 @@ const featuredWork = allWork
             <path d="M1 1C5 1 6 5 6 12V16C6 19 8 20 9 20C8 20 6 21 6 24V28C6 35 5 39 1 39" stroke="currentColor" stroke-width="1.1"/>
           </svg>
           <span class="work-main">
-            <h2 class="work-title">{entry.data.title}</h2>
+            <h2
+              class="work-title"
+              {...editText(`work/${entry.id}.md`, 'title', 'text', `home.work.${entry.id}.title`)}
+              set:html={renderTextHtml(entry.data.title, `home.work.${entry.id}.title`)}
+            />
             <span class="work-desc-wrap">
-              <span class="work-desc">{entry.data.excerpt}</span>
+              <span
+                class="work-desc"
+                {...editText(`work/${entry.id}.md`, 'excerpt', 'text', `home.work.${entry.id}.excerpt`)}
+                set:html={renderTextHtml(entry.data.excerpt, `home.work.${entry.id}.excerpt`)}
+              />
             </span>
           </span>
           <span class="work-meta">
-            <span class="work-meta__sector">{entry.data.sector}</span>
-            <span>{entry.data.tagsLine}</span>
+            <span
+              class="work-meta__sector"
+              {...editText(`work/${entry.id}.md`, 'sector', 'text', `home.work.${entry.id}.sector`)}
+              set:html={renderTextHtml(entry.data.sector, `home.work.${entry.id}.sector`)}
+            />
+            <span
+              {...editText(`work/${entry.id}.md`, 'tagsLine', 'text', `home.work.${entry.id}.tagsLine`)}
+              set:html={renderTextHtml(entry.data.tagsLine, `home.work.${entry.id}.tagsLine`)}
+            />
           </span>
-          <span class="work-thumb">
+          <span class="work-thumb" {...editMedia(`work/${entry.id}.md`, 'coverImage', entry.data.coverVideo ? 'video-poster' : 'image')}>
             {entry.data.coverVideo ? (
               <video
                 src={entry.data.coverVideo}
@@ -85,7 +107,11 @@ const featuredWork = allWork
     </div>
 
     <div class="archive-more">
-      <a href="/work">{site.homeArchiveLinkLabel}</a>
+      <a
+        href="/work"
+        {...editText('pages/site.json', 'homeArchiveLinkLabel', 'text', 'home.archiveLink')}
+        set:html={renderTextHtml(site.homeArchiveLinkLabel, 'home.archiveLink')}
+      />
     </div>
   </section>
 </BaseLayout>

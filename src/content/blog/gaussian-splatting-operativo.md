@@ -1,5 +1,5 @@
 ---
-title: "Gaussian Splatting operativo: dal banco alla scena."
+title: "3D scanning operativo: dal banco alla scena."
 date: 2026-12-03
 readingTime: 4 min
 category: pipeline

@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { editMedia, editText, renderTextHtml } from '../editor/attrs';
 
 const siteEntry = await getEntry('pages', 'site');
 if (!siteEntry) {
@@ -32,9 +33,21 @@ const countAll = items.length;
 
 <BaseLayout title={`Materiale · ${site.brandName}`} description={site.materialePageLead} activeNav="materiale">
   <section class="page-intro">
-    <span class="meta">{site.materialePageEyebrow}</span>
-    <h1 class="page-title-xl">{site.materialePageTitle}</h1>
-    <p class="page-lead">{site.materialePageLead}</p>
+    <span
+      class="meta"
+      {...editText('pages/site.json', 'materialePageEyebrow', 'text', 'materiale.eyebrow')}
+      set:html={renderTextHtml(site.materialePageEyebrow, 'materiale.eyebrow')}
+    />
+    <h1
+      class="page-title-xl"
+      {...editText('pages/site.json', 'materialePageTitle', 'text', 'materiale.title')}
+      set:html={renderTextHtml(site.materialePageTitle, 'materiale.title')}
+    />
+    <p
+      class="page-lead"
+      {...editText('pages/site.json', 'materialePageLead', 'text', 'materiale.lead')}
+      set:html={renderTextHtml(site.materialePageLead, 'materiale.lead')}
+    />
   </section>
 
   {showFilters && (
@@ -58,18 +71,34 @@ const countAll = items.length;
       {renderedFeatured.map(({ item, hasBody, Content }) => (
         <article class="mat-card" data-item-group="mat" data-cat={item.data.category}>
           {item.data.coverImage && (
-            <div class="mat-card__media">
+            <div class="mat-card__media" {...editMedia(`materiale/${item.id}.md`, 'coverImage', 'image')}>
               <img src={item.data.coverImage} alt={item.data.title} width="960" height="600" loading="lazy" decoding="async" />
             </div>
           )}
-          <span class="meta">{item.data.metaLabel} · {item.data.version}</span>
-          <h2 class="note-card__title">{item.data.title}</h2>
+          <span class="meta">
+            <span
+              {...editText(`materiale/${item.id}.md`, 'metaLabel', 'text', `materiale.${item.id}.metaLabel`)}
+              set:html={renderTextHtml(item.data.metaLabel, `materiale.${item.id}.metaLabel`)}
+            /> · <span
+              {...editText(`materiale/${item.id}.md`, 'version', 'text', `materiale.${item.id}.version`)}
+              set:html={renderTextHtml(item.data.version, `materiale.${item.id}.version`)}
+            />
+          </span>
+          <h2
+            class="note-card__title"
+            {...editText(`materiale/${item.id}.md`, 'title', 'text', `materiale.${item.id}.title`)}
+            set:html={renderTextHtml(item.data.title, `materiale.${item.id}.title`)}
+          />
           {item.data.codeSnippet && (
             <pre class="mat-code" tabindex="0" role="region" aria-label={`Comando esempio ${item.data.title}`}><code>{item.data.codeSnippet}</code></pre>
           )}
-          <p class="note-card__excerpt">{item.data.excerpt}</p>
+          <p
+            class="note-card__excerpt"
+            {...editText(`materiale/${item.id}.md`, 'excerpt', 'text', `materiale.${item.id}.excerpt`)}
+            set:html={renderTextHtml(item.data.excerpt, `materiale.${item.id}.excerpt`)}
+          />
           {hasBody && (
-            <div class="mat-card__body">
+            <div class="mat-card__body" {...editText(`materiale/${item.id}.md`, '__body', 'markdown', `materiale.${item.id}.body`)}>
               <Content />
             </div>
           )}
@@ -78,9 +107,9 @@ const countAll = items.length;
             href={item.data.linkHref}
             target={item.data.linkHref.startsWith('http') ? '_blank' : undefined}
             rel={item.data.linkHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-          >
-            {item.data.linkLabel}
-          </a>
+            {...editText(`materiale/${item.id}.md`, 'linkLabel', 'text', `materiale.${item.id}.linkLabel`)}
+            set:html={renderTextHtml(item.data.linkLabel, `materiale.${item.id}.linkLabel`)}
+          />
         </article>
       ))}
     </section>
@@ -104,11 +133,23 @@ const countAll = items.length;
         >
           <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
           <div>
-            <h3 class="index-row__title">{item.data.title}</h3>
-            <p class="index-row__desc">{item.data.excerpt}</p>
+            <h3
+              class="index-row__title"
+              {...editText(`materiale/${item.id}.md`, 'title', 'text', `materiale.list.${item.id}.title`)}
+              set:html={renderTextHtml(item.data.title, `materiale.list.${item.id}.title`)}
+            />
+            <p
+              class="index-row__desc"
+              {...editText(`materiale/${item.id}.md`, 'excerpt', 'text', `materiale.list.${item.id}.excerpt`)}
+              set:html={renderTextHtml(item.data.excerpt, `materiale.list.${item.id}.excerpt`)}
+            />
           </div>
           <span class="meta">{item.data.metaLabel} · {item.data.linkLabel}</span>
-          <span class="meta index-row__year">{item.data.version}</span>
+          <span
+            class="meta index-row__year"
+            {...editText(`materiale/${item.id}.md`, 'version', 'text', `materiale.list.${item.id}.version`)}
+            set:html={renderTextHtml(item.data.version, `materiale.list.${item.id}.version`)}
+          />
         </a>
       ))}
     </section>

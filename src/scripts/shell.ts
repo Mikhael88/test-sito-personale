@@ -128,3 +128,67 @@ if (workVideos.length > 0) {
     }
   });
 }
+
+const initMarkAnimations = (event?: Event): void => {
+  const customDetail = (event as CustomEvent<{ replayEl?: HTMLElement }> | undefined)?.detail;
+  const replayRoot = customDetail?.replayEl;
+  if (replayRoot) {
+    replayRoot.querySelectorAll<HTMLElement>('.mf-mark[data-mf-mark]').forEach((el) => {
+      delete el.dataset.mfMarkInit;
+      el.classList.remove('is-drawn', 'mf-mark--anim');
+    });
+  }
+
+  const marks = Array.from(document.querySelectorAll<HTMLElement>('.mf-mark[data-mf-mark]'));
+  if (marks.length === 0) return;
+
+  if (reducedMotionQuery.matches || typeof IntersectionObserver === 'undefined') {
+    marks.forEach((el) => {
+      el.classList.remove('mf-mark--anim');
+      el.classList.add('is-drawn');
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const target = entry.target as HTMLElement;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            target.classList.add('is-drawn');
+          });
+        });
+        observer.unobserve(target);
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  marks.forEach((el, idx) => {
+    if (el.dataset.mfNoAnim === '1') {
+      el.dataset.mfMarkInit = '1';
+      el.classList.remove('mf-mark--anim');
+      el.classList.add('is-drawn');
+      return;
+    }
+    if (el.dataset.mfMarkInit === '1') return;
+    el.dataset.mfMarkInit = '1';
+    el.classList.add('mf-mark--anim');
+    const delay = replayRoot && replayRoot.contains(el) ? 20 : Math.min(600, 160 + idx * 140);
+    el.style.setProperty('--mf-delay', `${delay}ms`);
+    observer.observe(el);
+  });
+};
+
+initMarkAnimations();
+window.addEventListener('mf-marks-updated', (e) => initMarkAnimations(e));
+reducedMotionQuery.addEventListener('change', (event) => {
+  if (event.matches) {
+    document.querySelectorAll<HTMLElement>('.mf-mark--anim').forEach((el) => {
+      el.classList.remove('mf-mark--anim');
+      el.classList.add('is-drawn');
+    });
+  }
+});

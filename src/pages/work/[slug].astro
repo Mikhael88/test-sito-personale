@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { editMedia, editText, renderTextHtml } from '../../editor/attrs';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -17,6 +18,50 @@ const { entry, nextEntry } = Astro.props;
 const siteEntry = await getEntry('pages', 'site');
 const brandName = siteEntry?.data.brandName ?? 'Michele Faccoli';
 const { data } = entry;
+
+const workUrl = new URL(`/work/${entry.id}/`, Astro.site).toString();
+const coverUrl = new URL(data.coverImage, Astro.site).toString();
+
+const extraJsonLd = [
+  {
+    '@type': 'CreativeWork',
+    name: data.title,
+    description: data.lead,
+    inLanguage: 'it-IT',
+    url: workUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': workUrl,
+    },
+    image: coverUrl,
+    about: data.sector,
+    keywords: data.tagsLine,
+    creator: { '@id': 'https://michelefaccoli.com/#person' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://michelefaccoli.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Work',
+        item: 'https://michelefaccoli.com/work/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: data.title,
+        item: workUrl,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -24,30 +69,50 @@ const { data } = entry;
   description={data.lead}
   activeNav="work"
   ogImage={data.coverImage}
+  extraJsonLd={extraJsonLd}
 >
   <article>
     <div class="cs-grid">
       <aside class="cs-info">
         <a class="meta post-back" href="/work"><span aria-hidden="true">←</span> Torna a Work</a>
-        <h1 class="cs-title">{data.title}</h1>
-        <p class="cs-lead">{data.lead}</p>
-        <p class="cs-overview">{data.overview}</p>
+        <h1
+          class="cs-title"
+          {...editText(`work/${entry.id}.md`, 'title', 'text', `work.${entry.id}.title`)}
+          set:html={renderTextHtml(data.title, `work.${entry.id}.title`)}
+        />
+        <p
+          class="cs-lead"
+          {...editText(`work/${entry.id}.md`, 'lead', 'text', `work.${entry.id}.lead`)}
+          set:html={renderTextHtml(data.lead, `work.${entry.id}.lead`)}
+        />
+        <p
+          class="cs-overview"
+          {...editText(`work/${entry.id}.md`, 'overview', 'text', `work.${entry.id}.overview`)}
+          set:html={renderTextHtml(data.overview, `work.${entry.id}.overview`)}
+        />
 
         <dl class="cs-dl">
-          {data.details.map((row) => (
+          {data.details.map((row, i) => (
             <div class="cs-dl-row">
-              <dt class="meta">{row.label}</dt>
+              <dt
+                class="meta"
+                {...editText(`work/${entry.id}.md`, `details.${i}.label`, 'text', `work.${entry.id}.detail.${i}.label`)}
+                set:html={renderTextHtml(row.label, `work.${entry.id}.detail.${i}.label`)}
+              />
               <dd>
                 {row.href ? (
                   <a
                     href={row.href}
                     target={row.href.startsWith('http') ? '_blank' : undefined}
                     rel={row.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {row.value}
-                  </a>
+                    {...editText(`work/${entry.id}.md`, `details.${i}.value`, 'text', `work.${entry.id}.detail.${i}.value`)}
+                    set:html={renderTextHtml(row.value, `work.${entry.id}.detail.${i}.value`)}
+                  />
                 ) : (
-                  row.value
+                  <span
+                    {...editText(`work/${entry.id}.md`, `details.${i}.value`, 'text', `work.${entry.id}.detail.${i}.value`)}
+                    set:html={renderTextHtml(row.value, `work.${entry.id}.detail.${i}.value`)}
+                  />
                 )}
               </dd>
             </div>
@@ -57,7 +122,14 @@ const { data } = entry;
 
       <div class="cs-media">
         {data.gallery.map((item, idx) => (
-          <figure class="cs-shot">
+          <figure
+            class="cs-shot"
+            {...editMedia(
+              `work/${entry.id}.md`,
+              item.type === 'video' ? `gallery.${idx}.poster` : `gallery.${idx}.src`,
+              item.type === 'video' ? 'video-poster' : 'image'
+            )}
+          >
             {item.type === 'video' ? (
               <video
                 src={item.src}
@@ -89,10 +161,17 @@ const { data } = entry;
 
     <section class="cs-story">
       <div class="cs-story-grid">
-        {data.story.map((col) => (
+        {data.story.map((col, i) => (
           <div class="cs-story-col">
-            <span class="meta">{col.label}</span>
-            <p>{col.text}</p>
+            <span
+              class="meta"
+              {...editText(`work/${entry.id}.md`, `story.${i}.label`, 'text', `work.${entry.id}.story.${i}.label`)}
+              set:html={renderTextHtml(col.label, `work.${entry.id}.story.${i}.label`)}
+            />
+            <p
+              {...editText(`work/${entry.id}.md`, `story.${i}.text`, 'text', `work.${entry.id}.story.${i}.text`)}
+              set:html={renderTextHtml(col.text, `work.${entry.id}.story.${i}.text`)}
+            />
           </div>
         ))}
       </div>
@@ -103,7 +182,11 @@ const { data } = entry;
           {data.outcomes.map((outcome, idx) => (
             <div class="cs-outcome">
               <span class="meta">{String(idx + 1).padStart(2, '0')}</span>
-              <span class="cs-outcome__text">{outcome}</span>
+              <span
+                class="cs-outcome__text"
+                {...editText(`work/${entry.id}.md`, `outcomes.${idx}`, 'text', `work.${entry.id}.outcome.${idx}`)}
+                set:html={renderTextHtml(outcome, `work.${entry.id}.outcome.${idx}`)}
+              />
             </div>
           ))}
         </div>

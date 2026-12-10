@@ -5,7 +5,7 @@ featured: true
 status: pubblicato
 category: pipeline
 sector: Maniglieria Design
-tagsLine: Pipeline 3D · Batch Render · Python
+tagsLine: Pipeline 3D · Configuratore 2D/3D
 year: "2025"
 accentColor: "#6E6A61"
 excerpt: Automazione batch in Blender e setup luce coerenti per centinaia di varianti tra finiture e maniglie.

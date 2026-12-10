@@ -1,0 +1,53 @@
+{
+  "home.heroLines": {
+    "marks": [
+      {
+        "text": "PROBLEMA",
+        "accent": "strike",
+        "accentColor": "#C84B24",
+        "speed": 1250
+      },
+      {
+        "text": "GIUSTA",
+        "accent": "circle",
+        "accentColor": "#EAB308"
+      }
+    ]
+  },
+  "footer.ctaTitle": {
+    "maxWidth": 875,
+    "textWrap": "normal",
+    "marks": [
+      {
+        "text": "digitale",
+        "color": "#171717",
+        "accent": "highlight",
+        "length": 90,
+        "anim": "pulse"
+      }
+    ]
+  },
+  "about.statement": {
+    "fontSize": 70,
+    "maxWidth": 984,
+    "textWrap": "normal",
+    "textAlign": "left",
+    "marks": [
+      {
+        "text": "strumenti",
+        "accent": "underline",
+        "accentColor": "#EAB308",
+        "strokeWidth": 7.5,
+        "speed": 450
+      }
+    ]
+  },
+  "blog.list.gaussian-splatting-operativo.excerpt": {
+    "maxWidth": 473,
+    "textWrap": "normal"
+  },
+  "materiale.title": {
+    "maxWidth": 885,
+    "textWrap": "normal"
+  }
+}

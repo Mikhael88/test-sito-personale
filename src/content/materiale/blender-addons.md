@@ -1,5 +1,5 @@
 ---
-title: "blender-addons — Mikhael Addons Suite"
+title: "blender-addons — BlenDo Addons Suite"
 order: 1
 featured: true
 category: github

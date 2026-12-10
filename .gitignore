@@ -23,3 +23,6 @@ assets/img/card-ai-test.svg
 dist/
 .astro/
 aesthetic-lab/
+
+# Launcher editor locale Windows
+Modifica-Sito.bat

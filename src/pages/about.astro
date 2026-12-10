@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { editMedia, editText, renderTextHtml } from '../editor/attrs';
 
 const siteEntry = await getEntry('pages', 'site');
 const aboutEntry = await getEntry('aboutPage', 'about');
@@ -14,10 +15,14 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
 
 <BaseLayout title={about.seoTitle} description={about.seoDescription} activeNav="about" ogImage={about.portraitImage}>
   <section class="about-hero">
-    <h1 class="about-statement">{about.statement}</h1>
+    <h1
+      class="about-statement"
+      {...editText('pages/about.json', 'statement', 'text', 'about.statement')}
+      set:html={renderTextHtml(about.statement, 'about.statement')}
+    />
 
     <div class="about-portrait">
-      <div class="about-portrait__frame">
+      <div class="about-portrait__frame" {...editMedia('pages/about.json', 'portraitImage', 'image')}>
         <img
           src={about.portraitImage}
           alt={about.portraitAlt}
@@ -26,30 +31,56 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
           fetchpriority="high"
           decoding="async"
         />
-        <a class="about-portrait__tab" href="/work">{about.portraitLinkLabel}</a>
+        <a
+          class="about-portrait__tab"
+          href="/work"
+          {...editText('pages/about.json', 'portraitLinkLabel', 'text', 'about.portraitLinkLabel')}
+          set:html={renderTextHtml(about.portraitLinkLabel, 'about.portraitLinkLabel')}
+        />
       </div>
-      <span class="meta">{about.portraitCaption}</span>
+      <span
+        class="meta"
+        {...editText('pages/about.json', 'portraitCaption', 'text', 'about.portraitCaption')}
+        set:html={renderTextHtml(about.portraitCaption, 'about.portraitCaption')}
+      />
     </div>
   </section>
 
   <section class="about-details">
     <div class="about-prose">
-      {about.paragraphs.map((p) => (
-        <p>{p}</p>
+      {about.paragraphs.map((p, i) => (
+        <p
+          {...editText('pages/about.json', `paragraphs.${i}`, 'text', `about.paragraph.${i}`)}
+          set:html={renderTextHtml(p, `about.paragraph.${i}`)}
+        />
       ))}
 
       <div class="about-block about-block--spaced">
-        <span class="meta">{about.territoryLabel}</span>
-        <span>{about.territoryValue}</span>
+        <span
+          class="meta"
+          {...editText('pages/about.json', 'territoryLabel', 'text', 'about.territoryLabel')}
+          set:html={renderTextHtml(about.territoryLabel, 'about.territoryLabel')}
+        />
+        <span
+          {...editText('pages/about.json', 'territoryValue', 'text', 'about.territoryValue')}
+          set:html={renderTextHtml(about.territoryValue, 'about.territoryValue')}
+        />
       </div>
     </div>
 
     <div class="about-col">
       <div class="about-block">
-        <span class="meta">{about.areasTitle}</span>
+        <span
+          class="meta"
+          {...editText('pages/about.json', 'areasTitle', 'text', 'about.areasTitle')}
+          set:html={renderTextHtml(about.areasTitle, 'about.areasTitle')}
+        />
         <ul class="about-list">
-          {about.areas.map((item) => (
-            <li>{item}</li>
+          {about.areas.map((item, i) => (
+            <li
+              {...editText('pages/about.json', `areas.${i}`, 'text', `about.area.${i}`)}
+              set:html={renderTextHtml(item, `about.area.${i}`)}
+            />
           ))}
         </ul>
       </div>
@@ -57,8 +88,8 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       <div class="about-block">
         <span class="meta">Contatto diretto</span>
         <ul class="about-list">
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={telHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'about.email')}>{site.email}</a></li>
+          <li><a href={telHref} {...editText('pages/site.json', 'phone', 'text', 'about.phone')}>{site.phone}</a></li>
           <li><a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
@@ -66,10 +97,17 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
 
     <div class="about-col">
       <div class="about-block">
-        <span class="meta">{about.clientsTitle}</span>
+        <span
+          class="meta"
+          {...editText('pages/about.json', 'clientsTitle', 'text', 'about.clientsTitle')}
+          set:html={renderTextHtml(about.clientsTitle, 'about.clientsTitle')}
+        />
         <ul class="about-list">
-          {about.clients.map((client) => (
-            <li>{client}</li>
+          {about.clients.map((client, i) => (
+            <li
+              {...editText('pages/about.json', `clients.${i}`, 'text', `about.client.${i}`)}
+              set:html={renderTextHtml(client, `about.client.${i}`)}
+            />
           ))}
         </ul>
       </div>

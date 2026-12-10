@@ -5,7 +5,7 @@ featured: true
 status: pubblicato
 category: 3d
 sector: Pietra Naturale
-tagsLine: Shader Fisici · Lighting · Catalogo
+tagsLine: Shader Fisici · Configuratore 3D Parametrico
 year: "2024"
 accentColor: "#8C7A62"
 excerpt: Calibrazione di materiali fisici e luce radente per restituire grana e venature naturali delle lastre.

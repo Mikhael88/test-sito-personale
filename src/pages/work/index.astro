@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { editText, renderTextHtml } from '../../editor/attrs';
 
 const siteEntry = await getEntry('pages', 'site');
 if (!siteEntry) {
@@ -20,9 +21,21 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
 
 <BaseLayout title={`Work · ${site.brandName}`} description={site.workPageLead} activeNav="work">
   <section class="page-intro">
-    <span class="meta">{site.workPageEyebrow}</span>
-    <h1 class="page-title-xl">{site.workPageTitle}</h1>
-    <p class="page-lead">{site.workPageLead}</p>
+    <span
+      class="meta"
+      {...editText('pages/site.json', 'workPageEyebrow', 'text', 'work.eyebrow')}
+      set:html={renderTextHtml(site.workPageEyebrow, 'work.eyebrow')}
+    />
+    <h1
+      class="page-title-xl"
+      {...editText('pages/site.json', 'workPageTitle', 'text', 'work.title')}
+      set:html={renderTextHtml(site.workPageTitle, 'work.title')}
+    />
+    <p
+      class="page-lead"
+      {...editText('pages/site.json', 'workPageLead', 'text', 'work.lead')}
+      set:html={renderTextHtml(site.workPageLead, 'work.lead')}
+    />
   </section>
 
   <search aria-label="Filtra lavori">
@@ -53,11 +66,27 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
       <a class="index-row" href={`/work/${entry.id}`} data-item-group="work" data-cat={entry.data.category}>
         <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
         <div>
-          <h2 class="index-row__title">{entry.data.title}</h2>
-          <p class="index-row__desc">{entry.data.excerpt}</p>
+          <h2
+            class="index-row__title"
+            {...editText(`work/${entry.id}.md`, 'title', 'text', `work.list.${entry.id}.title`)}
+            set:html={renderTextHtml(entry.data.title, `work.list.${entry.id}.title`)}
+          />
+          <p
+            class="index-row__desc"
+            {...editText(`work/${entry.id}.md`, 'excerpt', 'text', `work.list.${entry.id}.excerpt`)}
+            set:html={renderTextHtml(entry.data.excerpt, `work.list.${entry.id}.excerpt`)}
+          />
         </div>
-        <span class="meta">{entry.data.tagsLine}</span>
-        <span class="meta index-row__year">{entry.data.year}</span>
+        <span
+          class="meta"
+          {...editText(`work/${entry.id}.md`, 'tagsLine', 'text', `work.list.${entry.id}.tagsLine`)}
+          set:html={renderTextHtml(entry.data.tagsLine, `work.list.${entry.id}.tagsLine`)}
+        />
+        <span
+          class="meta index-row__year"
+          {...editText(`work/${entry.id}.md`, 'year', 'text', `work.list.${entry.id}.year`)}
+          set:html={renderTextHtml(entry.data.year, `work.list.${entry.id}.year`)}
+        />
       </a>
     ))}
   </section>
@@ -73,11 +102,27 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
         <a class="index-row" href={`/work/${entry.id}`} data-item-group="work" data-cat={entry.data.category}>
           <span class="work-num">{String(idx + 1).padStart(2, '0')}</span>
           <div>
-            <h2 class="index-row__title">{entry.data.title}</h2>
-            <p class="index-row__desc">{entry.data.excerpt}</p>
+            <h2
+              class="index-row__title"
+              {...editText(`work/${entry.id}.md`, 'title', 'text', `work.list.${entry.id}.title`)}
+              set:html={renderTextHtml(entry.data.title, `work.list.${entry.id}.title`)}
+            />
+            <p
+              class="index-row__desc"
+              {...editText(`work/${entry.id}.md`, 'excerpt', 'text', `work.list.${entry.id}.excerpt`)}
+              set:html={renderTextHtml(entry.data.excerpt, `work.list.${entry.id}.excerpt`)}
+            />
           </div>
-          <span class="meta">{entry.data.tagsLine}</span>
-          <span class="meta index-row__year">{entry.data.year}</span>
+          <span
+            class="meta"
+            {...editText(`work/${entry.id}.md`, 'tagsLine', 'text', `work.list.${entry.id}.tagsLine`)}
+            set:html={renderTextHtml(entry.data.tagsLine, `work.list.${entry.id}.tagsLine`)}
+          />
+          <span
+            class="meta index-row__year"
+            {...editText(`work/${entry.id}.md`, 'year', 'text', `work.list.${entry.id}.year`)}
+            set:html={renderTextHtml(entry.data.year, `work.list.${entry.id}.year`)}
+          />
         </a>
       ))}
     </section>

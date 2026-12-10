@@ -11,24 +11,23 @@
   "linkedinUrl": "https://www.linkedin.com/in/michelefaccoli",
   "githubUrl": "https://github.com/Mikhael88",
   "heroLines": [
-    "Sviluppo prodotti,",
-    "ricerca continua",
-    "e sistemi visivi",
-    "che funzionano."
+    "OGNI PROBLEMA HA",
+    "DIVERSE SOLUZIONI, QUI",
+    "TROVI QUELLA GIUSTA!"
   ],
-  "heroBioLead": "Che si tratti di un assieme meccanico, un video di prodotto, un configuratore o una pipeline AI: lavoro a stretto contatto con chi progetta e produce per trasformare complessità reale in ",
+  "heroBioLead": "Da quindici anni lavoro tra ufficio tecnico, grafica, marketing e produzione. Studio le realtà aziendali che si affidano a me per progettare",
   "heroBioHighlight": "un unico sistema",
-  "heroBioTail": " chiaro, veloce e utilizzabile sul campo.",
+  "heroBioTail": "che metta in connessione i vari reparti perché possano comunicare davvero.",
   "homeArchiveLinkLabel": "Vedi tutti i lavori •",
   "workPageEyebrow": "Archivio progetti",
   "workPageTitle": "Selected Work.",
   "workPageLead": "Progetti reali tra prodotto fisico, 3D tecnico, video di reparto e automazione dei cataloghi.",
   "blogPageEyebrow": "Appunti dal campo",
   "blogPageTitle": "Come nascono i flussi veri.",
-  "blogPageLead": "Ragionamenti, registrazioni di lavorazione e note tecniche su 3D, video di reparto e strumenti AI applicati.",
+  "blogPageLead": "Ragionamenti, registrazioni e note tecniche su 3D, software e strumenti AI applicati.",
   "materialePageEyebrow": "Open Source · GitHub",
-  "materialePageTitle": "Materiale di lavoro.",
-  "materialePageLead": "Strumenti e add-on per Blender nati dall'uso quotidiano in produzione, pubblicati su GitHub.",
-  "footerCtaTitle": "Hai un prodotto da far capire meglio?",
+  "materialePageTitle": "Materiale in condivisione.",
+  "materialePageLead": "Strumenti e add-on nati dall'uso quotidiano in produzione, pubblicati su GitHub.",
+  "footerCtaTitle": "Vuoi investire sul digitale ma non sai da dove cominciare?",
   "footerCtaSub": "Raccontami su cosa state lavorando in azienda. Ti dico con franchezza come lo affronterei e quali strumenti servono."
 }
