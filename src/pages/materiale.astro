@@ -67,7 +67,7 @@ const countAll = items.length;
   )}
 
   {renderedFeatured.length > 0 && (
-    <section class:list={['mat-featured', { 'mat-featured--single': renderedFeatured.length === 1 }]}>
+    <section class:list={['mat-featured', { 'mat-featured--single': renderedFeatured.length === 1 }]} data-filter-section="mat">
       {renderedFeatured.map(({ item, hasBody, Content }) => (
         <article class="mat-card" data-item-group="mat" data-cat={item.data.category}>
           {item.data.coverImage && (
@@ -116,7 +116,7 @@ const countAll = items.length;
   )}
 
   {listItems.length > 0 && (
-    <section class="archive-group">
+    <section class="archive-group" data-filter-section="mat">
       <div class="archive-group__head">
         <span class="meta">Indice risorse &amp; pipeline</span>
         <span class="meta">01 – {String(listItems.length).padStart(2, '0')}</span>
@@ -154,5 +154,10 @@ const countAll = items.length;
       ))}
     </section>
   )}
+
+  <div class="filter-empty" data-filter-empty="mat" hidden>
+    <p class="filter-empty__text">Nessuna risorsa in questa categoria al momento.</p>
+    <button type="button" class="filter-empty__reset" data-filter-reset="mat">Mostra tutti</button>
+  </div>
   {showFilters && <script>import '../scripts/filters';</script>}
 </BaseLayout>

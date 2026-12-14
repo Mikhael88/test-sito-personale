@@ -56,7 +56,7 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
     <p class="visually-hidden" role="status" aria-live="polite" data-filter-status="work"></p>
   </search>
 
-  <section class="archive-group">
+  <section class="archive-group" data-filter-section="work">
     <div class="archive-group__head">
       <span class="meta">Pubblicati</span>
       <span class="meta">01 – {String(publishedWork.length).padStart(2, '0')}</span>
@@ -92,7 +92,7 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
   </section>
 
   {researchWork.length > 0 && (
-    <section class="archive-group archive-group--compact">
+    <section class="archive-group archive-group--compact" data-filter-section="work">
       <div class="archive-group__head">
         <span class="meta">In ricerca attiva</span>
         <span class="meta">01 – {String(researchWork.length).padStart(2, '0')}</span>
@@ -127,5 +127,10 @@ const countPipeline = allWork.filter((item) => item.data.category === 'pipeline'
       ))}
     </section>
   )}
+
+  <div class="filter-empty" data-filter-empty="work" hidden>
+    <p class="filter-empty__text">Nessun progetto in questa categoria al momento.</p>
+    <button type="button" class="filter-empty__reset" data-filter-reset="work">Mostra tutti</button>
+  </div>
   <script>import '../../scripts/filters';</script>
 </BaseLayout>

@@ -64,7 +64,7 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
     </search>
   )}
 
-  <section class="notes-grid">
+  <section class="notes-grid" data-filter-section="blog">
     {posts.map((post) => (
       <a class="note-card" href={`/blog/${post.id}`} data-item-group="blog" data-cat={post.data.category}>
         {post.data.coverImage ? (
@@ -99,5 +99,10 @@ const dateFmt = new Intl.DateTimeFormat('it-IT', {
       </a>
     ))}
   </section>
+
+  <div class="filter-empty" data-filter-empty="blog" hidden>
+    <p class="filter-empty__text">Nessun articolo in questa categoria al momento.</p>
+    <button type="button" class="filter-empty__reset" data-filter-reset="blog">Mostra tutti</button>
+  </div>
   {showFilters && <script>import '../../scripts/filters';</script>}
 </BaseLayout>

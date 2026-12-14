@@ -25,4 +25,14 @@
   .closing-copy a:hover {
     text-decoration-color: currentColor;
   }
+
+  .closing .copy-btn:not([data-copy-state]) {
+    border-color: rgba(23, 23, 23, 0.34);
+    color: #2B2B28;
+  }
+
+  .closing .copy-btn:not([data-copy-state]):hover {
+    color: var(--fg);
+    border-color: var(--fg);
+  }
 }

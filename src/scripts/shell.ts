@@ -102,7 +102,12 @@ const workVideos = Array.from(document.querySelectorAll<HTMLVideoElement>('.work
 if (workVideos.length > 0) {
   const playVideo = (video: HTMLVideoElement): void => {
     if (reducedMotionQuery.matches) return;
-    video.play().catch(() => {});
+    video.play().catch((err: unknown) => {
+      if (err instanceof DOMException && (err.name === 'AbortError' || err.name === 'NotAllowedError')) {
+        return;
+      }
+      console.warn('[video] Errore avvio anteprima:', err);
+    });
   };
 
   const pauseVideo = (video: HTMLVideoElement): void => {
@@ -192,3 +197,109 @@ reducedMotionQuery.addEventListener('change', (event) => {
     });
   }
 });
+
+function getCopyLiveRegion(): HTMLElement {
+  const existing = document.getElementById('copy-status-live');
+  if (existing) return existing;
+
+  const region = document.createElement('div');
+  region.id = 'copy-status-live';
+  region.className = 'visually-hidden';
+  region.setAttribute('aria-live', 'polite');
+  region.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(region);
+  return region;
+}
+
+async function copyTextToClipboard(value: string): Promise<boolean> {
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch (err) {
+      console.warn('[copy] Clipboard API fallita, passo al fallback DOM:', err);
+    }
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = value;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.insetBlockStart = '-9999px';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+
+  try {
+    textarea.select();
+    textarea.setSelectionRange(0, value.length);
+    const ok = document.execCommand('copy');
+    if (!ok) {
+      console.error('[copy] Fallback execCommand("copy") ha restituito false.');
+    }
+    return ok;
+  } catch (err) {
+    console.error('[copy] Copia automatica fallita:', err);
+    return false;
+  } finally {
+    textarea.remove();
+  }
+}
+
+function triggerLabelMorph(label: HTMLElement, nextText: string): void {
+  label.classList.remove('is-morphing');
+  label.textContent = nextText;
+  void label.offsetWidth;
+  label.classList.add('is-morphing');
+}
+
+function initCopyButtons(): void {
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-copy-text]'));
+  if (buttons.length === 0) return;
+
+  const liveRegion = getCopyLiveRegion();
+  const resetTimers = new WeakMap<HTMLButtonElement, number>();
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const textToCopy = btn.dataset.copyText?.trim();
+      if (!textToCopy) {
+        console.error('[copy] Attributo data-copy-text vuoto.');
+        return;
+      }
+
+      const prevTimer = resetTimers.get(btn);
+      if (prevTimer !== undefined) {
+        window.clearTimeout(prevTimer);
+      }
+
+      const labelEl = btn.querySelector<HTMLElement>('.copy-btn__label') ?? btn;
+      const defaultLabel = btn.dataset.copyDefault || 'Copia';
+      const doneLabel = btn.dataset.copyDone || 'Copiata ✓';
+      const failLabel = btn.dataset.copyFail || 'Copia manuale';
+
+      const ok = await copyTextToClipboard(textToCopy);
+      if (ok) {
+        btn.dataset.copyState = 'done';
+        triggerLabelMorph(labelEl, doneLabel);
+        liveRegion.textContent = 'Indirizzo copiato negli appunti.';
+      } else {
+        btn.dataset.copyState = 'error';
+        triggerLabelMorph(labelEl, failLabel);
+        liveRegion.textContent = 'Copia automatica non disponibile: seleziona e copia l\'indirizzo manualmente.';
+      }
+
+      const timer = window.setTimeout(() => {
+        delete btn.dataset.copyState;
+        triggerLabelMorph(labelEl, defaultLabel);
+        resetTimers.delete(btn);
+      }, 2200);
+      resetTimers.set(btn, timer);
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCopyButtons, { once: true });
+} else {
+  initCopyButtons();
+}

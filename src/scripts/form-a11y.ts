@@ -1,6 +1,17 @@
 type FormControl = HTMLInputElement | HTMLTextAreaElement;
 
 const CONTROL_SELECTOR = 'input:not([type="hidden"]):not([name="_honey"]), textarea';
+const MIN_FILL_MS = 3000;
+
+function decodeFormEndpoint(encoded: string | undefined): string {
+  if (!encoded) return '';
+  try {
+    const decoded = atob(encoded).trim();
+    return decoded.startsWith('https://formsubmit.co/') ? decoded : '';
+  } catch {
+    return '';
+  }
+}
 
 function updateDescribedBy(el: FormControl, errorId: string | undefined, showError: boolean): void {
   if (!errorId) return;
@@ -39,10 +50,48 @@ function initContactFormA11y(): void {
 
   const controls = Array.from(form.querySelectorAll<FormControl>(CONTROL_SELECTOR));
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const honeyInput = form.querySelector<HTMLInputElement>('input[name="_honey"]');
+  const guardError = document.getElementById('err-form-guard');
   const liveRegion = getOrCreateLiveRegion();
   const supportsUserInvalid =
     typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:user-invalid)');
   const interacted = new WeakMap<FormControl, boolean>();
+  const resolvedEndpoint = decodeFormEndpoint(form.dataset.formEndpoint) || form.getAttribute('action') || '';
+  const loadedAt = Date.now();
+  let hasHumanInteraction = false;
+
+  const hideGuardError = (): void => {
+    if (!guardError) return;
+    guardError.hidden = true;
+    guardError.style.display = '';
+    guardError.textContent = '';
+  };
+
+  const showGuardError = (message: string): void => {
+    if (guardError) {
+      guardError.textContent = message;
+      guardError.hidden = false;
+      guardError.style.display = 'block';
+    }
+    liveRegion.textContent = message;
+  };
+
+  const armFormAction = (): void => {
+    if (!hasHumanInteraction) {
+      hasHumanInteraction = true;
+      if (resolvedEndpoint && !form.getAttribute('action')) {
+        form.setAttribute('action', resolvedEndpoint);
+      }
+    }
+    if (guardError && !guardError.hidden) {
+      hideGuardError();
+    }
+  };
+
+  form.addEventListener('pointerdown', armFormAction, { passive: true });
+  form.addEventListener('keydown', armFormAction, { passive: true });
+  form.addEventListener('input', armFormAction, { passive: true });
+  form.addEventListener('focusin', armFormAction, { passive: true });
 
   for (const el of controls) {
     el.setAttribute('aria-invalid', 'false');
@@ -103,14 +152,42 @@ function initContactFormA11y(): void {
       }
     }
     liveRegion.textContent = '';
+    hideGuardError();
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-disabled');
     }
   });
 
-  form.addEventListener('submit', () => {
+  form.addEventListener('submit', (event) => {
     if (!form.checkValidity()) return;
+
+    if (honeyInput && honeyInput.value.trim().length > 0) {
+      event.preventDefault();
+      return;
+    }
+
+    if (!resolvedEndpoint) {
+      event.preventDefault();
+      return;
+    }
+
+    if (Date.now() - loadedAt < MIN_FILL_MS) {
+      event.preventDefault();
+      showGuardError('Attendi ancora un secondo e riprova a inviare.');
+      return;
+    }
+
+    if (!hasHumanInteraction) {
+      event.preventDefault();
+      return;
+    }
+
+    hideGuardError();
+    if (!form.getAttribute('action')) {
+      form.setAttribute('action', resolvedEndpoint);
+    }
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.setAttribute('aria-disabled', 'true');
@@ -118,9 +195,12 @@ function initContactFormA11y(): void {
   });
 
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted && submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.removeAttribute('aria-disabled');
+    if (event.persisted) {
+      hideGuardError();
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-disabled');
+      }
     }
   });
 }

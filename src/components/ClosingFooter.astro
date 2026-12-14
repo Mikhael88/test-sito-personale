@@ -46,7 +46,20 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       <dl class="closing-contacts">
         <div class="contact-col">
           <dt class="meta">Email</dt>
-          <dd><a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'footer.email')}>{site.email}</a></dd>
+          <dd class="copy-row">
+            <a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'footer.email')}>{site.email}</a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={site.email}
+              data-copy-default="Copia"
+              data-copy-done="Copiata ✓"
+              data-copy-fail="Copia manuale"
+              aria-label={`Copia indirizzo email ${site.email}`}
+            >
+              <span class="copy-btn__label">Copia</span>
+            </button>
+          </dd>
         </div>
         <div class="contact-col">
           <dt class="meta">Telefono</dt>

@@ -7,7 +7,7 @@
 
   .field input,
   .field textarea {
-    border-bottom: 1.5px solid #6E6E6A;
+    border-bottom: 1.5px solid var(--muted);
     font-size: max(1rem, 1em);
     min-block-size: 48px;
   }
@@ -67,6 +67,12 @@
 
   .field-check .field-error {
     flex-basis: 100%;
+  }
+
+  .contact-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
   }
 
   @media (forced-colors: active) {

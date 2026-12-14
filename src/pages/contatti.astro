@@ -12,6 +12,7 @@ if (!siteEntry || !contactEntry) {
 const site = siteEntry.data;
 const contact = contactEntry.data;
 const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
+const encodedFormAction = Buffer.from(contact.formAction, 'utf8').toString('base64');
 ---
 
 <BaseLayout
@@ -35,9 +36,10 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
       />
     </div>
 
-    <form class="contact-form" action={contact.formAction} method="POST">
+    <form class="contact-form" method="POST" data-form-endpoint={encodedFormAction}>
       <input type="text" name="_honey" class="contact-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="_subject" value="Nuovo contatto da michelefaccoli.com">
+      <input type="hidden" name="_blacklist" value="tan-through, casino, viagra, cialis, crypto giveaway, bitcoin investment, forex signals, guest post, buy backlinks, seo package, porn, escort, loan offer, payday loan, weight loss pills, slots online, betting tips">
 
       <div class="field">
         <label
@@ -136,12 +138,17 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
         <span id="err-privacy" class="field-error">Conferma la presa visione dell'informativa privacy.</span>
       </div>
 
+      <p id="err-form-guard" class="field-error" role="status" hidden></p>
+
       <button
         type="submit"
         class="contact-submit"
         {...editText('pages/contatti.json', 'submitLabel', 'text', 'contatti.submitLabel')}
         set:html={renderTextHtml(contact.submitLabel, 'contatti.submitLabel')}
       />
+      <noscript>
+        <p class="field-error" style="display:block">Per inviare il modulo abilita JavaScript oppure scrivi direttamente a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </noscript>
     </form>
   </section>
 
@@ -157,7 +164,20 @@ const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
     <div class="about-block">
       <span class="meta">Recapiti diretti</span>
       <ul class="about-list">
-        <li><a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'contatti.email')}>{site.email}</a></li>
+        <li class="copy-row">
+          <a href={`mailto:${site.email}`} {...editText('pages/site.json', 'email', 'text', 'contatti.email')}>{site.email}</a>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text={site.email}
+            data-copy-default="Copia"
+            data-copy-done="Copiata ✓"
+            data-copy-fail="Copia manuale"
+            aria-label={`Copia indirizzo email ${site.email}`}
+          >
+            <span class="copy-btn__label">Copia</span>
+          </button>
+        </li>
         <li><a href={telHref} {...editText('pages/site.json', 'phone', 'text', 'contatti.phone')}>{site.phone}</a></li>
         <li><span {...editText('pages/site.json', 'cityCountry', 'text', 'contatti.cityCountry')}>{site.cityCountry}</span> · P.IVA {site.vatNumber}</li>
       </ul>
